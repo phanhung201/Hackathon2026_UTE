@@ -11,14 +11,58 @@ VALID_MODES = frozenset({"placeholder", "stars", "partial"})
 
 
 def _partial_mask(value: str, label: str = "", subtype: str | None = None) -> str:
-    """Partially mask a sensitive string while preserving small recognizable hints."""
+    """Partially mask a sensitive string while preserving format-specific recognizable hints."""
     if not value:
         return "***"
 
-    if subtype == "email" or ("@" in value and "." in value.split("@", 1)[-1]):
+    if subtype == "email" or ("@" in value and "." in value.split("@", 1)[-1] and "://" not in value):
         local, domain = value.split("@", 1)
         prefix = local[0] if local else ""
         return f"{prefix}***@{domain}"
+
+    if subtype == "credit_card":
+        digits = re.sub(r"\D", "", value)
+        last4 = digits[-4:] if len(digits) >= 4 else value[-4:]
+        if "-" in value:
+            return f"****-****-****-{last4}"
+        if " " in value:
+            return f"**** **** **** {last4}"
+        return f"************{last4}"
+
+    if subtype == "bank_account":
+        if len(value) <= 4:
+            return "***"
+        return f"{'*' * (len(value) - 4)}{value[-4:]}"
+
+    if subtype == "phone":
+        if len(value) <= 6:
+            return "***"
+        return f"{value[:3]}****{value[-3:]}"
+
+    if subtype in {"cccd", "passport", "tax_id", "mssv"}:
+        if len(value) <= 4:
+            return "***"
+        if len(value) <= 7:
+            return f"{value[:2]}***{value[-2:]}"
+        return f"{value[:3]}{'*' * (len(value) - 6)}{value[-3:]}"
+
+    if subtype in {"api_key", "secret_assignment", "private_key"}:
+        if len(value) <= 4:
+            return "***"
+        return f"{value[:4]}***"
+
+    if subtype == "db_uri" and "://" in value:
+        scheme, rest = value.split("://", 1)
+        if "@" in rest:
+            _, host_part = rest.split("@", 1)
+            return f"{scheme}://***:***@{host_part}"
+        return f"{scheme}://***"
+
+    if subtype == "ip_port":
+        parts = value.split(".")
+        if len(parts) == 4:
+            last = parts[3]
+            return f"{parts[0]}.*.*.{last}"
 
     length = len(value)
     if length <= 4:

@@ -5,8 +5,10 @@ from __future__ import annotations
 from typing import Iterable
 
 from .regex_detector import (
+    DOMAIN_LABELS_VI,
     LABEL_PRIORITY,
     STANDARD_LABELS,
+    SUBTYPE_DOMAINS,
     detect_by_regex,
     merge_entities,
     normalize_label,
@@ -16,6 +18,8 @@ from .text_masker import mask_text, unmask_text
 
 __all__ = [
     "STANDARD_LABELS",
+    "SUBTYPE_DOMAINS",
+    "DOMAIN_LABELS_VI",
     "LABEL_PRIORITY",
     "normalize_label",
     "detect_by_regex",
