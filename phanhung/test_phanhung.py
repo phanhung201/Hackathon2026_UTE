@@ -15,11 +15,11 @@ from phanhung import (
 
 class TestNormalizeLabel(unittest.TestCase):
     def test_case_insensitive_and_bio_prefix(self):
-        self.assertEqual(normalize_label("person"), "Person")
-        self.assertEqual(normalize_label("CREDENTIAL"), "Credential")
-        self.assertEqual(normalize_label("B-Person"), "Person")
-        self.assertEqual(normalize_label("I-ID_Person"), "ID_Person")
-        self.assertEqual(normalize_label("b-server_info"), "server_info")
+        self.assertEqual(normalize_label("person"), "PERSON")
+        self.assertEqual(normalize_label("CREDENTIAL"), "CREDENTIAL")
+        self.assertEqual(normalize_label("B-Person"), "PERSON")
+        self.assertEqual(normalize_label("I-ID_Person"), "ID_PERSON")
+        self.assertEqual(normalize_label("b-server_info"), "SERVER_INFO")
         self.assertEqual(normalize_label("CustomLabel"), "CustomLabel")
 
 
@@ -29,14 +29,14 @@ class TestRegexDetector(unittest.TestCase):
         entities = detect_by_regex(text)
         by_sub = {(e["label"], e["subtype"]): e["text"] for e in entities}
 
-        self.assertEqual(by_sub.get(("Person", "email")), "hung.phan@company.com.vn")
-        phones = [e["text"] for e in entities if e["label"] == "Person" and e["subtype"] == "phone"]
+        self.assertEqual(by_sub.get(("PERSON", "email")), "hung.phan@company.com.vn")
+        phones = [e["text"] for e in entities if e["label"] == "PERSON" and e["subtype"] == "phone"]
         self.assertEqual(phones, ["0912345678", "+84 987 654 321"])
 
     def test_detect_id_person_cccd_cmnd_only(self):
         text = "CCCD: 079201001234, CMND cũ 123456789, mã tỉnh 001234567890."
         entities = detect_by_regex(text)
-        id_entities = [e for e in entities if e["label"] == "ID_Person"]
+        id_entities = [e for e in entities if e["label"] == "ID_PERSON"]
         self.assertEqual(
             [e["text"] for e in id_entities],
             ["079201001234", "123456789", "001234567890"],
@@ -53,7 +53,7 @@ class TestRegexDetector(unittest.TestCase):
             "và API http://internal.abc.local:8080/v1, IP dự phòng 192.168.1.10:3000."
         )
         entities = detect_by_regex(text)
-        server_items = [e for e in entities if e["label"] == "server_info"]
+        server_items = [e for e in entities if e["label"] == "SERVER_INFO"]
         subtypes = {e["subtype"] for e in server_items}
         self.assertIn("db_uri", subtypes)
         self.assertIn("internal_host", subtypes)
@@ -67,7 +67,7 @@ class TestRegexDetector(unittest.TestCase):
             "password=\"MySecret@2026\""
         )
         entities = detect_by_regex(text)
-        creds = [e for e in entities if e["label"] == "Credential"]
+        creds = [e for e in entities if e["label"] == "CREDENTIAL"]
         texts = [e["text"] for e in creds]
         self.assertIn("sk-proj1234567890abcdef", texts)
         self.assertIn("AIzaSyA12345678901234567890", texts)
@@ -76,7 +76,7 @@ class TestRegexDetector(unittest.TestCase):
     def test_detect_financial(self):
         text = "Thẻ 4111-2222-3333-4444 và STK VCB: 012345678901."
         entities = detect_by_regex(text)
-        fin = [e for e in entities if e["label"] == "Financial"]
+        fin = [e for e in entities if e["label"] == "FINANCIAL"]
         self.assertEqual(
             [e["text"] for e in fin],
             ["4111-2222-3333-4444", "012345678901"],
@@ -87,15 +87,15 @@ class TestMergeEntities(unittest.TestCase):
     def test_merge_ai_without_spans_and_priority_resolution(self):
         text = "Anh Hùng dùng key sk-1234567890abcdefghij tại 123 Lê Lợi."
         ai_entities = [
-            {"text": "Anh Hùng", "label": "B-Person"},
+            {"text": "Anh Hùng", "label": "B-PERSON"},
             {"text": "123 Lê Lợi", "label": "address"},
-            {"text": "sk-1234567890abcdefghij", "label": "internal"},  # Lower priority than Credential
+            {"text": "sk-1234567890abcdefghij", "label": "ADDRESS"},  # Lower priority than CREDENTIAL
         ]
         merged = merge_entities(text, ai_entities)
         by_text = {e["text"]: e for e in merged}
-        self.assertEqual(by_text["Anh Hùng"]["label"], "Person")
-        self.assertEqual(by_text["123 Lê Lợi"]["label"], "Address")
-        self.assertEqual(by_text["sk-1234567890abcdefghij"]["label"], "Credential")
+        self.assertEqual(by_text["Anh Hùng"]["label"], "PERSON")
+        self.assertEqual(by_text["123 Lê Lợi"]["label"], "ADDRESS")
+        self.assertEqual(by_text["sk-1234567890abcdefghij"]["label"], "CREDENTIAL")
 
 
 class TestRiskAnalyzer(unittest.TestCase):
@@ -106,27 +106,27 @@ class TestRiskAnalyzer(unittest.TestCase):
 
     def test_warning_level(self):
         entities = [
-            {"text": "Nguyễn Văn A", "label": "Person"},
-            {"text": "123 Lê Lợi", "label": "Address"},
+            {"text": "Nguyễn Văn A", "label": "PERSON"},
+            {"text": "123 Lê Lợi", "label": "ADDRESS"},
         ]
         risk = analyze_risk(entities)
         self.assertEqual(risk["level"], "WARNING")
         self.assertEqual(risk["level_vi"], "Cảnh báo")
-        self.assertEqual(risk["counts"], {"Person": 1, "Address": 1})
+        self.assertEqual(risk["counts"], {"PERSON": 1, "ADDRESS": 1})
 
     def test_danger_by_credential_or_server_info(self):
-        risk_cred = analyze_risk([{"text": "sk-xxx", "label": "Credential"}])
+        risk_cred = analyze_risk([{"text": "sk-xxx", "label": "CREDENTIAL"}])
         self.assertEqual(risk_cred["level"], "DANGER")
         self.assertEqual(risk_cred["level_vi"], "Nguy hiểm")
 
-        risk_srv = analyze_risk([{"text": "10.0.0.1:8080", "label": "server_info"}])
+        risk_srv = analyze_risk([{"text": "10.0.0.1:8080", "label": "SERVER_INFO"}])
         self.assertEqual(risk_srv["level"], "DANGER")
 
     def test_danger_by_three_distinct_labels(self):
         entities = [
-            {"text": "A", "label": "Person"},
-            {"text": "B", "label": "Address"},
-            {"text": "0123456789", "label": "Financial"},
+            {"text": "A", "label": "PERSON"},
+            {"text": "B", "label": "ADDRESS"},
+            {"text": "0123456789", "label": "FINANCIAL"},
         ]
         risk = analyze_risk(entities)
         self.assertEqual(risk["level"], "DANGER")
@@ -137,9 +137,9 @@ class TestTextMasker(unittest.TestCase):
     def test_placeholder_reuses_tag_and_unmasks_cleanly(self):
         text = "Gửi Hùng và Hùng xác nhận sđt 0912345678."
         entities = [
-            {"text": "Hùng", "label": "Person", "start": 4, "end": 8},
-            {"text": "Hùng", "label": "Person", "start": 12, "end": 16},
-            {"text": "0912345678", "label": "Person", "start": 30, "end": 40, "subtype": "phone"},
+            {"text": "Hùng", "label": "PERSON", "start": 4, "end": 8},
+            {"text": "Hùng", "label": "PERSON", "start": 12, "end": 16},
+            {"text": "0912345678", "label": "PERSON", "start": 30, "end": 40, "subtype": "phone"},
         ]
         res = mask_text(text, entities, mode="placeholder")
         self.assertEqual(res["masked_text"], "Gửi [PERSON_1] và [PERSON_1] xác nhận sđt [PERSON_2].")
@@ -164,9 +164,9 @@ class TestTextMasker(unittest.TestCase):
 
     def test_selective_labels_and_indices(self):
         text = "Tên: Hùng, Email: hung@abc.com, Key: sk-1234567890abcdefghij."
-        entities = merge_entities(text, [{"text": "Hùng", "label": "Person", "start": 5, "end": 9}])
+        entities = merge_entities(text, [{"text": "Hùng", "label": "PERSON", "start": 5, "end": 9}])
 
-        only_cred = mask_text(text, entities, mode="stars", selected_labels=["Credential"])
+        only_cred = mask_text(text, entities, mode="stars", selected_labels=["CREDENTIAL"])
         self.assertEqual(only_cred["masked_text"], "Tên: Hùng, Email: hung@abc.com, Key: ***.")
 
         only_first = mask_text(text, entities, mode="stars", selected_indices=[0])
@@ -176,7 +176,7 @@ class TestTextMasker(unittest.TestCase):
 class TestEndToEndPipeline(unittest.TestCase):
     def test_analyze_and_mask(self):
         text = "Nhân viên Hùng (hung@abc.com) truy cập 192.168.1.5:5432 với password=SecretPass123."
-        ai_entities = [{"text": "Hùng", "label": "Person"}]
+        ai_entities = [{"text": "Hùng", "label": "PERSON"}]
         result = analyze_and_mask(text, ai_entities=ai_entities, mode="placeholder")
 
         self.assertEqual(result["risk"]["level"], "DANGER")

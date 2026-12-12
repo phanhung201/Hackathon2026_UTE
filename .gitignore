@@ -24,3 +24,6 @@ dist/
 # Model AI nặng (>100MB, không push trực tiếp lên GitHub)
 AI/
 *.safetensors
+
+# File debug AI/Regex phục vụ quá trình code
+debug_logs/

@@ -1,3 +1,4 @@
+from datetime import datetime
 import json
 from pathlib import Path
 from fastapi import FastAPI, File, Form, Response, UploadFile
@@ -11,7 +12,46 @@ from lehuan.input_extractor import (
     redact_pdf_bytes,
     redact_xlsx_bytes,
 )
-from phanhung import analyze_and_mask, unmask_text
+from phanhung import analyze_and_mask, detect_by_regex, unmask_text
+
+# Bật True để xuất 2 file debug (AI & Regex đọc được gì) phục vụ quá trình dev; tắt False khi demo chính thức
+DEBUG_SAVE_DETECTIONS = True
+DEBUG_DIR = Path(__file__).resolve().parent / "debug_logs"
+
+
+def _save_debug_detections(
+    filename: str,
+    extracted_text: str,
+    ai_entities: list[dict] | None,
+    regex_entities: list[dict],
+) -> None:
+    if not DEBUG_SAVE_DETECTIONS:
+        return
+    DEBUG_DIR.mkdir(exist_ok=True)
+    ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    ai_payload = {
+        "timestamp": ts,
+        "filename": filename,
+        "extracted_text": extracted_text,
+        "ai_loaded": ai_entities is not None,
+        "count": len(ai_entities or []),
+        "entities": ai_entities or [],
+    }
+    regex_payload = {
+        "timestamp": ts,
+        "filename": filename,
+        "extracted_text": extracted_text,
+        "count": len(regex_entities),
+        "entities": regex_entities,
+    }
+
+    (DEBUG_DIR / "ai_detected.json").write_text(
+        json.dumps(ai_payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    (DEBUG_DIR / "regex_detected.json").write_text(
+        json.dumps(regex_payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
 
 app = FastAPI(title="ABC Company DLP Guard API")
 
@@ -150,8 +190,14 @@ async def api_unmask_text(req: UnmaskRequest):
 @app.post("/scan-file")
 async def scan_file(file: UploadFile = File(...)):
     file_bytes = await file.read()
-    extracted = extract_text(file_bytes, filename=file.filename or "image.png")
-    result = analyze_and_mask(extracted, ai_entities=predict_ai_entities(extracted))
+    filename = file.filename or "image.png"
+    extracted = extract_text(file_bytes, filename=filename)
+
+    ai_entities = predict_ai_entities(extracted)
+    regex_entities = detect_by_regex(extracted)
+    _save_debug_detections(filename, extracted, ai_entities, regex_entities)
+
+    result = analyze_and_mask(extracted, ai_entities=ai_entities)
 
     # Trả thêm field "findings" để tương thích ngược với extension hiện tại
     findings = [

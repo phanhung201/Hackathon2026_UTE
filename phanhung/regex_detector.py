@@ -6,34 +6,32 @@ import re
 from typing import Iterable
 
 STANDARD_LABELS: tuple[str, ...] = (
-    "Person",
-    "Address",
-    "ID_Person",
-    "internal",
-    "Financial",
-    "server_info",
-    "Credential",
+    "PERSON",
+    "ADDRESS",
+    "ID_PERSON",
+    "FINANCIAL",
+    "SERVER_INFO",
+    "CREDENTIAL",
 )
 
 LABEL_ALIASES: dict[str, str] = {label.lower(): label for label in STANDARD_LABELS}
 
 LABEL_PRIORITY: dict[str, int] = {
-    "Credential": 7,
-    "server_info": 6,
-    "Financial": 5,
-    "ID_Person": 4,
-    "internal": 3,
-    "Address": 2,
-    "Person": 1,
+    "CREDENTIAL": 6,
+    "SERVER_INFO": 5,
+    "FINANCIAL": 4,
+    "ID_PERSON": 3,
+    "ADDRESS": 2,
+    "PERSON": 1,
 }
 
 _BIO_PREFIX_RE = re.compile(r"^[BIES]-", re.IGNORECASE)
 
 # Compiled regex rules: (label, subtype, pattern, group_index)
 _RAW_RULES: list[tuple[str, str, re.Pattern[str], int]] = [
-    # --- Credential ---
+    # --- CREDENTIAL ---
     (
-        "Credential",
+        "CREDENTIAL",
         "api_key",
         re.compile(
             r"(?:"
@@ -48,7 +46,7 @@ _RAW_RULES: list[tuple[str, str, re.Pattern[str], int]] = [
         0,
     ),
     (
-        "Credential",
+        "CREDENTIAL",
         "secret_assignment",
         re.compile(
             r"(?i)\b(?:password|passwd|pwd|mat_khau|mật\s*khẩu|api_key|apikey|secret|access_token|token)"
@@ -56,15 +54,15 @@ _RAW_RULES: list[tuple[str, str, re.Pattern[str], int]] = [
         ),
         1,
     ),
-    # --- server_info ---
+    # --- SERVER_INFO ---
     (
-        "server_info",
+        "SERVER_INFO",
         "db_uri",
         re.compile(r"(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis)://[^\s'\"<>]+", re.IGNORECASE),
         0,
     ),
     (
-        "server_info",
+        "SERVER_INFO",
         "internal_host",
         re.compile(
             r"(?:"
@@ -77,7 +75,7 @@ _RAW_RULES: list[tuple[str, str, re.Pattern[str], int]] = [
         0,
     ),
     (
-        "server_info",
+        "SERVER_INFO",
         "ip_port",
         re.compile(
             r"(?<!\d)"
@@ -88,15 +86,15 @@ _RAW_RULES: list[tuple[str, str, re.Pattern[str], int]] = [
         ),
         0,
     ),
-    # --- Financial ---
+    # --- FINANCIAL ---
     (
-        "Financial",
+        "FINANCIAL",
         "credit_card",
         re.compile(r"(?<!\d)(?:\d{4}[-\s]?){3}\d{4}(?!\d)"),
         0,
     ),
     (
-        "Financial",
+        "FINANCIAL",
         "bank_account",
         re.compile(
             r"(?i)\b(?:stk|số\s*tài\s*khoản|so\s*tai\s*khoan|tài\s*khoản|account"
@@ -106,9 +104,9 @@ _RAW_RULES: list[tuple[str, str, re.Pattern[str], int]] = [
         ),
         1,
     ),
-    # --- ID_Person (CCCD / CMND only) ---
+    # --- ID_PERSON (CCCD / CMND only) ---
     (
-        "ID_Person",
+        "ID_PERSON",
         "cccd",
         re.compile(
             r"(?i)\b(?:cccd|cmnd|căn\s*cước(?:\s*công\s*dân)?|chứng\s*minh(?:\s*nhân\s*dân)?)"
@@ -118,20 +116,20 @@ _RAW_RULES: list[tuple[str, str, re.Pattern[str], int]] = [
         1,
     ),
     (
-        "ID_Person",
+        "ID_PERSON",
         "cccd",
         re.compile(r"(?<!\d)(?:00[1-9]|0[1-8]\d|09[0-6])\d{9}(?!\d)"),
         0,
     ),
-    # --- Person (Email & VN Phone) ---
+    # --- PERSON (Email & VN Phone) ---
     (
-        "Person",
+        "PERSON",
         "email",
         re.compile(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"),
         0,
     ),
     (
-        "Person",
+        "PERSON",
         "phone",
         re.compile(r"(?<!\d)(?:\+?84[\s.-]?|0)(?:3|5|7|8|9)\d(?:[\s.-]?\d){7}(?!\d)"),
         0,
@@ -140,7 +138,7 @@ _RAW_RULES: list[tuple[str, str, re.Pattern[str], int]] = [
 
 
 def normalize_label(label: str) -> str:
-    """Normalize a label name to one of the 7 standard labels when possible."""
+    """Normalize a label name to one of the 6 standard AI labels when possible."""
     if not isinstance(label, str):
         return str(label)
     cleaned = label.strip()

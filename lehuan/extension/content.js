@@ -1,3 +1,34 @@
+// Đổi dòng này nếu bạn chạy lại cloudflared hoặc đổi sang server khác
+const API_BASE_URL = "https://corporations-frog-tracker-grove.trycloudflare.com";
+const LOCAL_FALLBACK_URL = "http://localhost:8000";
+
+async function fetchDlpApi(path, formData) {
+    try {
+        const res = await fetch(`${API_BASE_URL}${path}`, {
+            method: "POST",
+            body: formData,
+        });
+        // Nếu Cloudflare Tunnel bị sập (502/503/530) -> tự fallback sang localhost
+        if (API_BASE_URL !== LOCAL_FALLBACK_URL && (res.status === 530 || res.status === 502 || res.status === 503)) {
+            console.warn(`[DLP Guard] Tunnel lỗi HTTP ${res.status}, tự chuyển sang ${LOCAL_FALLBACK_URL}...`);
+            return await fetch(`${LOCAL_FALLBACK_URL}${path}`, {
+                method: "POST",
+                body: formData,
+            });
+        }
+        return res;
+    } catch (err) {
+        if (API_BASE_URL !== LOCAL_FALLBACK_URL) {
+            console.warn(`[DLP Guard] Không gọi được ${API_BASE_URL}, tự chuyển sang ${LOCAL_FALLBACK_URL}...`);
+            return await fetch(`${LOCAL_FALLBACK_URL}${path}`, {
+                method: "POST",
+                body: formData,
+            });
+        }
+        throw err;
+    }
+}
+
 let isBypassingDlp = false;
 
 const SUPPORTED_EXTS = [".docx", ".pdf", ".xlsx", ".txt", ".csv", ".json", ".env", ".log", ".md", ".py", ".js"];
@@ -94,10 +125,7 @@ async function fetchRedactedFile(originalFile, blockedTexts) {
     formData.append("file", originalFile, origName);
     formData.append("blocked_texts", JSON.stringify(blockedTexts));
 
-    const res = await fetch("http://localhost:8000/redact-file", {
-        method: "POST",
-        body: formData,
-    });
+    const res = await fetchDlpApi("/redact-file", formData);
 
     if (!res.ok) {
         const errText = await res.text();
@@ -251,10 +279,7 @@ async function scanImageFile(file, targetEl, mode) {
     showStatusToast("🔍 Đang quét dữ liệu nhạy cảm bằng AI...");
 
     try {
-        const res = await fetch("http://localhost:8000/scan-file", {
-            method: "POST",
-            body: formData,
-        });
+        const res = await fetchDlpApi("/scan-file", formData);
         if (!res.ok) {
             const errText = await res.text();
             throw new Error(`HTTP ${res.status}: ${errText}`);
@@ -269,7 +294,7 @@ async function scanImageFile(file, targetEl, mode) {
     } catch (err) {
         hideStatusToast();
         console.error("Không kết nối được DLP server:", err);
-        alert("Lỗi kết nối DLP server (http://localhost:8000): " + err.message);
+        alert(`Lỗi kết nối DLP server (${API_BASE_URL}): ` + err.message);
     }
 }
 

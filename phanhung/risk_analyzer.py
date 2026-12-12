@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from .regex_detector import STANDARD_LABELS, normalize_label
 
-_CRITICAL_LABELS = frozenset({"Credential", "server_info"})
+_CRITICAL_LABELS = frozenset({"CREDENTIAL", "SERVER_INFO"})
 
 
 def analyze_risk(entities: list[dict]) -> dict:
@@ -38,16 +38,16 @@ def analyze_risk(entities: list[dict]) -> dict:
         }
 
     reasons: list[str] = []
-    has_credential = counts.get("Credential", 0) > 0
-    has_server_info = counts.get("server_info", 0) > 0
+    has_credential = counts.get("CREDENTIAL", 0) > 0
+    has_server_info = counts.get("SERVER_INFO", 0) > 0
 
     if has_credential:
         reasons.append(
-            f"Phát hiện {counts['Credential']} thông tin xác thực/bí mật (Credential) có nguy cơ lộ quyền truy cập."
+            f"Phát hiện {counts['CREDENTIAL']} thông tin xác thực/bí mật (CREDENTIAL) có nguy cơ lộ quyền truy cập."
         )
     if has_server_info:
         reasons.append(
-            f"Phát hiện {counts['server_info']} thông tin hạ tầng/máy chủ (server_info) có thể làm lộ hệ thống nội bộ."
+            f"Phát hiện {counts['SERVER_INFO']} thông tin hạ tầng/máy chủ (SERVER_INFO) có thể làm lộ hệ thống nội bộ."
         )
     if distinct_labels >= 3:
         reasons.append(

@@ -4,7 +4,8 @@
     "version": "1.0",
     "description": "Cảnh báo thông tin nhạy cảm trong ảnh trước khi gửi lên AI",
     "host_permissions": [
-        "http://localhost:8000/*"
+        "http://localhost:8000/*",
+        "https://*.trycloudflare.com/*"
     ],
     "content_scripts": [
         {

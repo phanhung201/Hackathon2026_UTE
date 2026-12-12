@@ -4,7 +4,6 @@ RISK_MAP = {
     "CREDENTIAL": "CRITICAL",
     "SERVER_INFO": "CRITICAL",
     "ID_PERSON": "CRITICAL",
-    "INTERNAL": "HIGH",
     "FINANCIAL": "HIGH",
     "PERSON": "MEDIUM",
     "ADDRESS": "MEDIUM",
@@ -18,7 +17,7 @@ SURNAMES = (
     "Trương|Đinh|Hà|Kiều|Mai|Lương|Đoàn|Lâm|Châu|Cao|Thái"
 )
 
-# Thứ tự quan trọng: quét ADDRESS & INTERNAL trước để tránh PERSON bắt nhầm tên đường/dự án
+# Thứ tự quan trọng: quét ADDRESS trước để tránh PERSON bắt nhầm tên đường
 REGEX_RULES = [
     # 1. CREDENTIAL: API key, token, webhook, JWT, biến môi trường, mật khẩu
     ("CREDENTIAL", r"\b(?:sk-[a-zA-Z0-9_-]{8,}|sk_live_[a-zA-Z0-9]{8,}|pk_[a-zA-Z0-9]{8,}|ghp_[a-zA-Z0-9]{8,}|glpat-[a-zA-Z0-9_-]{8,}|jnk_[a-zA-Z0-9]{8,}|dpl_[a-zA-Z0-9]{8,}|pypi-[a-zA-Z0-9_-]{8,}|tk_[a-zA-Z0-9]{8,}|stg_[a-zA-Z0-9]{8,}|svc_[a-zA-Z0-9_-]{8,})\b", 0),
@@ -45,32 +44,10 @@ REGEX_RULES = [
     ("ADDRESS", r"(?:Địa chỉ|Nơi ở|Trụ sở|Văn phòng|thường trú tại)\s*[:\-]?\s*([^\n;|]+?)(?=\s+(?:báo|đang|cần|nên)\b|\n|;|\||$)", re.IGNORECASE),
     ("ADDRESS", r"\b(?:Lô\s+[A-Z0-9]+|\d+[A-Z0-9/]*)\s+[^,\n;]+,\s*(?:Khu|Phường|P\.)\s+[^,\n]+,\s*(?:Quận|Q\.|Huyện)\s+[^,\n]+(?:,\s*(?:TP\.?\s*(?:HCM|Hồ\s+Chí\s+Minh)|Hà\s+Nội|Đà\s+Nẵng))?", 0),
 
-    # 6. INTERNAL: Tên dự án, mã tài liệu nội bộ
-    ("INTERNAL", rf"\b(?:[Dd]ự án|Project)\s+[{VN_UPPER}][^\n,:;.()|]{{1,35}}", 0),
-    ("INTERNAL", r"\b(?:SEC-OPS|SAD)-\d{4}(?:-[A-Za-z0-9]+)*\b", 0),
-
-    # 7. PERSON: Theo ngữ cảnh hoặc theo họ người Việt
+    # 6. PERSON: Theo ngữ cảnh hoặc theo họ người Việt
     ("PERSON", r"(?:phụ\s*trách|khách\s*hàng|nhân\s*viên|họ\s*tên|người\s+yêu\s+cầu|người\s+thực\s+hiện|bên\s+giao|bên\s+nhận|từ)\s*[:\-]\s*([^\n(\-|;]+)", re.IGNORECASE),
     ("PERSON", r"Thân,\s*([^\n]+)", 0),
     ("PERSON", rf"\b(?:{SURNAMES})(?:\s+[{VN_UPPER}][{VN_LOWER}]+){{1,3}}\b", 0),
-]
-
-INTERNAL_KEYWORDS = [
-    "Orion Core",
-    "Lotus Gateway",
-    "Sapphire Monitor",
-    "Titan Billing",
-    "Atlas HR",
-    "Cobalt Vault",
-    "ERP Garuda",
-    "Portal Kappa",
-    "Insight Prism",
-    "Payroll Hera",
-    "Mercury Ledger",
-    "Lạc Hồng Pay",
-    "Nova Pay",
-    "Helios Analytics",
-    "Loyalty Echo",
 ]
 
 
@@ -104,15 +81,5 @@ def scan_sensitive_data(text: str):
             if val not in seen_texts:
                 seen_texts.add(val)
                 findings.append({"text": val, "label": label, "risk": RISK_MAP[label]})
-
-    for kw in INTERNAL_KEYWORDS:
-        for m in re.finditer(re.escape(kw), text, flags=re.IGNORECASE):
-            val = m.group()
-            span = (m.start(), m.end())
-            if not _overlaps(span, occupied_spans):
-                occupied_spans.append(span)
-                if val not in seen_texts:
-                    seen_texts.add(val)
-                    findings.append({"text": val, "label": "INTERNAL", "risk": "HIGH"})
 
     return findings
