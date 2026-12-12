@@ -8,6 +8,7 @@ function isOwnDlpWebApp() {
     return (
         host === "localhost:8000" ||
         host === "127.0.0.1:8000" ||
+        document.title.includes("hid-repla") ||
         document.title.includes("ABC DLP Guard")
     );
 }

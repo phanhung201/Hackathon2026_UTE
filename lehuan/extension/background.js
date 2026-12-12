@@ -7,13 +7,13 @@ function setupContextMenus() {
     chrome.contextMenus.removeAll(() => {
         chrome.contextMenus.create({
             id: MENU_OPEN_WEB,
-            title: "ABC DLP Guard — Open Web Scanner",
+            title: "hid-repla — Open Web Scanner",
             contexts: ["page", "frame", "image", "link", "editable"],
         });
 
         chrome.contextMenus.create({
             id: MENU_SCAN_SELECTION,
-            title: "ABC DLP Guard — Scan Selected Text",
+            title: "hid-repla — Scan Selected Text",
             contexts: ["selection"],
         });
     });
