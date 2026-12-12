@@ -1,8 +1,27 @@
 {
     "manifest_version": 3,
     "name": "ABC Company DLP Guard",
-    "version": "1.0",
-    "description": "Cảnh báo thông tin nhạy cảm trong ảnh trước khi gửi lên AI",
+    "version": "1.1",
+    "description": "Detect and redact sensitive information in files, images, and text before sending to public AI platforms",
+    "permissions": [
+        "contextMenus"
+    ],
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "action": {
+        "default_title": "Open ABC DLP Guard Web",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        }
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
     "host_permissions": [
         "http://localhost:8000/*",
         "https://*.trycloudflare.com/*"

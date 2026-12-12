@@ -47,11 +47,7 @@ def analyze_risk(entities: list[dict]) -> dict:
         )
     if has_server_info:
         reasons.append(
-<<<<<<< HEAD
             f"Phát hiện {counts['SERVER_INFO']} thông tin hạ tầng/máy chủ (SERVER_INFO) có thể làm lộ hệ thống nội bộ."
-=======
-            f"Phát hiện {counts['Server_Info']} thông tin hạ tầng/máy chủ (server_info) có thể làm lộ hệ thống nội bộ."
->>>>>>> dc4ea73 (cap nhat giao dien)
         )
     if distinct_labels >= 3:
         reasons.append(

@@ -1,292 +1,555 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ABC Company — DLP Guard</title>
+  <title>ABC DLP Guard — Sensitive Data Protection</title>
   <style>
     :root {
-      --bg: #F5F1E8;
-      --surface: #FBF9F4;
-      --surface-alt: #EFEAE0;
-      --border: #D8D0C0;
-      --text: #2C2621;
-      --muted: #6E655B;
-      --accent: #8B5E3C;
-      --accent-hover: #734C2F;
-      --accent-text: #FBF9F4;
-
-      --crit-bg: #F9EAEA;
-      --crit-fg: #A63A3A;
-      --high-bg: #FDF2E6;
-      --high-fg: #B56A24;
-      --med-bg: #FBF6E2;
-      --med-fg: #8E7423;
-      --low-bg: #EAF4ED;
-      --low-fg: #3D6B4C;
+      --bg: #f1f5f9;
+      --bg-glow-1: rgba(239, 68, 68, 0.08);
+      --bg-glow-2: rgba(59, 130, 246, 0.08);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #dc2626;
+      --accent-hover: #b91c1c;
+      --accent-soft: #fee2e2;
+      --primary-btn: #0f172a;
+      --primary-btn-hover: #1e293b;
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      --pill-person-bg: #dbeafe; --pill-person-fg: #1d4ed8;
+      --pill-address-bg: #dcfce7; --pill-address-fg: #15803d;
+      --pill-id-bg: #fce7f3; --pill-id-fg: #be185d;
+      --pill-financial-bg: #fef3c7; --pill-financial-fg: #b45309;
+      --pill-server-bg: #ffedd5; --pill-server-fg: #c2410c;
+      --pill-cred-bg: #fee2e2; --pill-cred-fg: #b91c1c;
     }
 
-    * { box-sizing: border-box; }
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --bg-glow-1: rgba(239, 68, 68, 0.14);
+      --bg-glow-2: rgba(99, 102, 241, 0.12);
+      --surface: rgba(24, 24, 27, 0.88);
+      --surface-2: #27272a;
+      --border: #3f3f46;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --accent-soft: #450a0a;
+      --primary-btn: #ef4444;
+      --primary-btn-hover: #dc2626;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      --pill-person-bg: #172554; --pill-person-fg: #93c5fd;
+      --pill-address-bg: #052e16; --pill-address-fg: #86efac;
+      --pill-id-bg: #500724; --pill-id-fg: #f9a8d4;
+      --pill-financial-bg: #451a03; --pill-financial-fg: #fcd34d;
+      --pill-server-bg: #431407; --pill-server-fg: #fdba74;
+      --pill-cred-bg: #450a0a; --pill-cred-fg: #fca5a5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      margin: 0;
-      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--bg-glow-1), transparent 38%),
+        radial-gradient(circle at 88% 15%, var(--bg-glow-2), transparent 36%);
       color: var(--text);
-      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .container {
-      max-width: 1120px;
+      width: 100%;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 24px 20px 48px;
+      padding: 28px 20px 44px;
+      flex: 1;
     }
 
     header {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-end;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
-      margin-bottom: 20px;
       gap: 16px;
+      margin-bottom: 24px;
       flex-wrap: wrap;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-
-    .brand p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .tabs {
+    .brand {
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 14px;
     }
 
-    .tab-btn {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .tab-btn:hover {
-      background: #E7E0D2;
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
-    }
-
-    .panel {
-      display: none;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    .grid-2 {
+    .shield {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    @media (max-width: 820px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 16px;
-    }
-
-    .card-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin: 0 0 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    textarea, input[type="text"], select {
-      width: 100%;
-      background: #FFFFFF;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      padding: 10px 12px;
-      font-family: inherit;
-      font-size: 13.5px;
-      resize: vertical;
-    }
-
-    textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .controls {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      background: var(--accent);
-      color: var(--accent-text);
-      border: 1px solid var(--accent);
-      border-radius: 2px;
-      padding: 8px 16px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: #E5DDD0;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      border-radius: 2px;
-      border: 1px solid transparent;
-      text-transform: uppercase;
-    }
-
-    .badge-CRITICAL { background: var(--crit-bg); color: var(--crit-fg); border-color: #E5C2C2; }
-    .badge-HIGH { background: var(--high-bg); color: var(--high-fg); border-color: #EBD2B7; }
-    .badge-MEDIUM { background: var(--med-bg); color: var(--med-fg); border-color: #E2D6A8; }
-    .badge-LOW { background: var(--low-bg); color: var(--low-fg); border-color: #BBD6C3; }
-
-    .entity-list {
-      margin-top: 10px;
-      max-height: 250px;
-      overflow-y: auto;
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      border-radius: 2px;
-    }
-
-    .entity-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--surface-alt);
-      font-size: 13px;
-      gap: 10px;
-    }
-
-    .entity-item:last-child {
-      border-bottom: none;
-    }
-
-    .entity-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .entity-text {
-      font-family: Consolas, monospace;
-      background: var(--surface-alt);
-      padding: 2px 6px;
-      border-radius: 2px;
-      word-break: break-all;
-    }
-
-    .entity-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
       flex-shrink: 0;
     }
 
-    .label-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 6px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      color: var(--muted);
+    .brand h1 {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
-    .empty-state {
-      padding: 18px;
-      text-align: center;
-      color: var(--muted);
+    .brand p {
       font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
-    .file-drop {
-      border: 1px dashed var(--accent);
-      background: var(--surface-alt);
-      padding: 18px;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      backdrop-filter: blur(10px);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .theme-btn:hover { background: var(--surface-2); }
+    .theme-btn:active { transform: scale(0.97); }
+
+    /* Label Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 999px;
+      gap: 4px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab.active {
+      background: var(--primary-btn);
+      color: #ffffff;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      margin-bottom: 18px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 20px;
+      padding: 42px 24px;
       text-align: center;
-      border-radius: 2px;
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .dropzone-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-grid;
+      place-items: center;
       margin-bottom: 12px;
     }
 
-    .status-line {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 8px;
+    .dropzone h3 { font-size: 16px; margin-bottom: 6px; }
+    .dropzone p { font-size: 13px; color: var(--muted); }
+
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 15px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease;
     }
 
-    pre.code-box {
-      background: #FFFFFF;
+    textarea:focus { border-color: var(--accent); }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
       border: 1px solid var(--border);
-      border-radius: 2px;
-      padding: 10px 12px;
-      font-family: Consolas, monospace;
-      font-size: 12.5px;
+      background: var(--surface-2);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--primary-btn);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover { background: var(--primary-btn-hover); }
+
+    .btn-danger {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-danger:hover { background: var(--accent-hover); }
+
+    select {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .risk-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin: 18px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .risk-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .risk-DANGER { background: var(--pill-cred-bg); color: var(--pill-cred-fg); }
+    .risk-WARNING { background: var(--pill-financial-bg); color: var(--pill-financial-fg); }
+    .risk-SAFE { background: var(--pill-address-bg); color: var(--pill-address-fg); }
+
+    .findings-list {
+      display: grid;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .finding-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .finding-item:hover { border-color: var(--accent); }
+
+    .finding-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .tag-PERSON { background: var(--pill-person-bg); color: var(--pill-person-fg); }
+    .tag-ADDRESS { background: var(--pill-address-bg); color: var(--pill-address-fg); }
+    .tag-ID_PERSON { background: var(--pill-id-bg); color: var(--pill-id-fg); }
+    .tag-FINANCIAL { background: var(--pill-financial-bg); color: var(--pill-financial-fg); }
+    .tag-SERVER_INFO { background: var(--pill-server-bg); color: var(--pill-server-fg); }
+    .tag-CREDENTIAL { background: var(--pill-cred-bg); color: var(--pill-cred-fg); }
+
+    .src-badge {
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .val-code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      word-break: break-all;
+    }
+
+    .image-compare-section {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .image-compare-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .image-compare-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      min-width: 0;
+    }
+
+    .image-compare-filename {
+      font-weight: 400;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 420px;
+    }
+
+    .image-compare-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .show-labels-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .show-labels-toggle input {
+      width: 16px;
+      height: 16px;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+
+    .btn-success {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      background: #059669;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .preview-box {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      background: var(--surface-2);
+    }
+
+    .preview-box-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .status-dot-red {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ef4444;
+      display: inline-block;
+    }
+
+    .status-dot-green {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    .preview-box img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .redacted-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .redacted-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .output-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      font-size: 14px;
+      line-height: 1.65;
       white-space: pre-wrap;
       word-break: break-word;
-      margin: 0;
-      max-height: 220px;
-      overflow-y: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 14px 20px 28px;
+      font-size: 12px;
+      color: var(--muted);
     }
   </style>
 </head>
@@ -294,289 +557,552 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1>ABC Company — DLP Guard</h1>
-        <p>Phát hiện, che giấu và khôi phục dữ liệu nhạy cảm</p>
+        <div class="shield">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14l-3.5-3.5 1.41-1.41L11 13.17l4.59-4.58L17 10l-6 6z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>ABC DLP Guard</h1>
+          <p>Quét &amp; che dữ liệu nhạy cảm bằng AI + Regex trước khi gửi lên AI công cộng</p>
+        </div>
       </div>
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="tab-text">Quét văn bản</button>
-        <button class="tab-btn" data-tab="tab-unmask">Khôi phục (Unmask)</button>
-        <button class="tab-btn" data-tab="tab-file">Quét &amp; Che tài liệu</button>
+
+      <div class="header-actions">
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span>AI + Regex Ready</span>
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">Light Mode</span>
+        </button>
       </div>
     </header>
 
-    <!-- TAB 1: QUÉT VĂN BẢN -->
-    <section id="tab-text" class="panel active">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">Văn bản đầu vào</div>
-          <textarea id="input-text" rows="10" placeholder="Dán nội dung cần kiểm tra dữ liệu nhạy cảm vào đây..."></textarea>
-          <div class="controls">
-            <select id="mask-mode" style="width: auto; min-width: 170px;">
-              <option value="placeholder">Chế độ: Placeholder ([PERSON_1])</option>
-              <option value="stars">Chế độ: Dấu sao (****)</option>
-              <option value="partial">Chế độ: Che một phần</option>
-            </select>
-            <button id="btn-scan-text" class="btn">Quét &amp; Che</button>
-          </div>
-          <div id="text-status" class="status-line"></div>
-        </div>
+    <div class="legend">
+      <span class="tag tag-PERSON">PERSON</span>
+      <span class="tag tag-ADDRESS">ADDRESS</span>
+      <span class="tag tag-ID_PERSON">ID_PERSON</span>
+      <span class="tag tag-FINANCIAL">FINANCIAL</span>
+      <span class="tag tag-SERVER_INFO">SERVER_INFO</span>
+      <span class="tag tag-CREDENTIAL">CREDENTIAL</span>
+    </div>
 
-        <div class="card">
-          <div class="card-title">
-            <span>Văn bản đã che</span>
-            <span id="risk-badge"></span>
-          </div>
-          <textarea id="masked-text" rows="10" readonly placeholder="Kết quả sau khi che sẽ hiển thị ở đây..."></textarea>
-          <div class="controls">
-            <button id="btn-copy-masked" class="btn btn-secondary">Sao chép kết quả</button>
-            <button id="btn-send-unmask" class="btn btn-secondary">Đưa sang tab Khôi phục</button>
-          </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="file">File Redaction</button>
+      <button class="tab" data-tab="text">Text Mask &amp; Unmask</button>
+    </div>
+
+    <!-- TAB 1: FILE -->
+    <section id="tab-file" class="card">
+      <div class="dropzone" id="dropzone">
+        <div class="dropzone-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
         </div>
+        <h3>Drop your file here or click to browse</h3>
+        <p>Supports Images (PNG, JPG, WebP), Word (.docx), PDF (.pdf), Excel (.xlsx), Text &amp; Code (.txt, .json, .env)</p>
+        <input type="file" id="file-input" class="hidden" accept="image/*,.docx,.pdf,.xlsx,.txt,.csv,.json,.env,.log,.md,.py,.js" />
       </div>
 
-      <div class="grid-2" style="margin-top: 16px;">
-        <div class="card">
-          <div class="card-title">
-            <span>Thực thể phát hiện</span>
-            <button id="btn-remask-selected" class="btn btn-secondary" style="padding: 4px 10px; font-size: 12px;">Áp dụng lại các mục đã chọn</button>
+      <div id="file-result" class="hidden">
+        <div class="risk-bar">
+          <div>
+            <strong id="file-name">document.png</strong>
+            <span id="file-count" style="font-size:13px;color:var(--muted);margin-left:8px;"></span>
           </div>
-          <div id="text-entities" class="entity-list">
-            <div class="empty-state">Chưa có dữ liệu quét.</div>
+          <span id="file-risk-badge" class="risk-badge risk-SAFE">SAFE</span>
+        </div>
+
+        <div class="findings-list" id="file-findings"></div>
+
+        <div class="row-between">
+          <div class="btn-group">
+            <button class="btn" id="btn-select-all" type="button">Select All</button>
+            <button class="btn" id="btn-unselect-all" type="button">Clear Selection</button>
+          </div>
+          <div class="btn-group">
+            <button class="btn" id="btn-reset-file" type="button">Reset</button>
+            <button class="btn btn-danger" id="btn-redact-download" type="button">Mask &amp; Download</button>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-title">Bảng ánh xạ (Mapping JSON)</div>
-          <pre id="mapping-preview" class="code-box">{}</pre>
+        <div id="image-preview-wrap" class="image-compare-section hidden">
+          <div class="image-compare-header">
+            <div class="image-compare-title">
+              <span>🖼️ Image</span>
+              <span id="compare-filename" class="image-compare-filename"></span>
+            </div>
+            <div class="image-compare-controls">
+              <label class="show-labels-toggle">
+                <input type="checkbox" id="toggle-show-labels" checked />
+                <span>Show labels</span>
+              </label>
+              <button class="btn btn-success" id="btn-download-safe-img" type="button">⬇ Download Redacted Image</button>
+            </div>
+          </div>
+
+          <div class="preview-grid">
+            <div class="preview-box">
+              <div class="preview-box-title">
+                <span class="status-dot-red"></span>
+                <span>Original Image</span>
+              </div>
+              <img id="img-original" alt="Original" />
+            </div>
+            <div class="preview-box">
+              <div class="preview-box-title">
+                <span class="status-dot-green"></span>
+                <span>Safe Image</span>
+              </div>
+              <div class="redacted-stage">
+                <img id="img-redacted" alt="Safe Redacted" />
+                <canvas id="img-label-overlay"></canvas>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: KHÔI PHỤC -->
-    <section id="tab-unmask" class="panel">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">Văn bản đã che</div>
-          <textarea id="unmask-input" rows="8" placeholder="Dán văn bản chứa placeholder (ví dụ [PERSON_1])..."></textarea>
-          <div class="card-title" style="margin-top: 12px;">Mapping JSON</div>
-          <textarea id="unmask-mapping" rows="6" placeholder='{"[PERSON_1]": "Nguyễn Văn A"}'></textarea>
-          <div class="controls">
-            <button id="btn-unmask" class="btn">Khôi phục văn bản</button>
-          </div>
-        </div>
+    <!-- TAB 2: TEXT -->
+    <section id="tab-text" class="card hidden">
+      <p class="section-title">Input Text / Prompt</p>
+      <textarea id="text-input" placeholder="Paste text or prompt here to detect &amp; mask sensitive data..."></textarea>
 
-        <div class="card">
-          <div class="card-title">Văn bản gốc sau khi khôi phục</div>
-          <textarea id="unmask-output" rows="16" readonly placeholder="Kết quả khôi phục sẽ hiển thị ở đây..."></textarea>
+      <div class="row-between">
+        <div class="btn-group">
+          <select id="mask-mode">
+            <option value="placeholder">Mode: Placeholder ([PERSON_1])</option>
+            <option value="stars">Mode: Stars (***)</option>
+            <option value="partial">Mode: Partial (Ngu****An)</option>
+          </select>
+          <button class="btn" id="btn-sample" type="button">Load Sample</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn" id="btn-clear-text" type="button">Clear</button>
+          <button class="btn btn-primary" id="btn-scan-text" type="button">Scan &amp; Mask</button>
         </div>
       </div>
-    </section>
 
-    <!-- TAB 3: QUÉT & CHE TÀI LIỆU -->
-    <section id="tab-file" class="panel">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">Tải lên tài liệu hoặc hình ảnh</div>
-          <div class="file-drop">
-            <input type="file" id="file-input" />
-            <div class="status-line">Hỗ trợ: PNG, JPG, PDF, DOCX, XLSX, TXT, ENV, JSON...</div>
-          </div>
-          <div class="controls">
-            <button id="btn-scan-file" class="btn">Quét tài liệu</button>
-            <button id="btn-redact-file" class="btn btn-secondary" disabled>Tải về file đã che</button>
-          </div>
-          <div id="file-status" class="status-line"></div>
-
-          <div class="card-title" style="margin-top: 16px;">
-            <span>Thực thể cần che trong file</span>
-            <span id="file-risk-badge"></span>
-          </div>
-          <div id="file-entities" class="entity-list">
-            <div class="empty-state">Chưa quét tài liệu nào.</div>
-          </div>
+      <div id="text-result" class="hidden">
+        <div class="risk-bar">
+          <span id="text-summary" style="font-size:13px;font-weight:600;"></span>
+          <span id="text-risk-badge" class="risk-badge risk-SAFE">SAFE</span>
         </div>
 
-        <div class="card">
-          <div class="card-title">Nội dung trích xuất từ tài liệu</div>
-          <textarea id="file-extracted" rows="20" readonly placeholder="Nội dung OCR / trích xuất từ file sẽ hiển thị ở đây..."></textarea>
+        <div class="findings-list" id="text-entities" style="margin-bottom:14px;"></div>
+
+        <p class="section-title">Masked Output (Safe to send to AI)</p>
+        <div class="output-box" id="masked-output"></div>
+        <div class="row-between" style="justify-content:flex-end;">
+          <button class="btn" id="btn-copy-masked" type="button">Copy Masked</button>
+        </div>
+
+        <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--border);">
+          <p class="section-title">Unmask AI Response (Restore Original Data)</p>
+          <textarea id="ai-reply-input" style="min-height:92px;" placeholder="Paste AI response containing [PERSON_1], [FINANCIAL_1]... to restore original values..."></textarea>
+          <div class="row-between" style="justify-content:flex-end;">
+            <button class="btn btn-primary" id="btn-unmask" type="button">Unmask Response</button>
+          </div>
+          <div id="unmask-output" class="output-box hidden" style="margin-top:12px;"></div>
         </div>
       </div>
     </section>
   </div>
 
-  <script>
-    // Tab switching
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
-    });
+  <footer>
+    AI cũng có thể mắc sai lầm. Vui lòng kiểm tra lại các thông tin nhạy cảm trước khi gửi.
+  </footer>
 
-    function renderRiskBadge(el, risk) {
-      if (!risk || !risk.level) { el.innerHTML = ""; return; }
-      el.innerHTML = `<span class="badge badge-${risk.level}">${risk.level} (${risk.score ?? 0})</span>`;
+  <script>
+    const API_BASE = window.location.origin.startsWith("http") ? "" : "http://localhost:8000";
+    let currentFile = null;
+    let currentFindings = [];
+    let currentMapping = {};
+    let currentImageBoxes = null;
+    let currentRedactedUrl = null;
+    let currentOriginalUrl = null;
+
+    const LABEL_COLORS = {
+      PERSON: "#2563eb",
+      ADDRESS: "#16a34a",
+      ID_PERSON: "#9333ea",
+      FINANCIAL: "#d97706",
+      SERVER_INFO: "#ea580c",
+      CREDENTIAL: "#dc2626",
+    };
+
+    function getCheckedIndicesSet() {
+      return new Set(
+        Array.from(document.querySelectorAll("#file-findings input:checked")).map((c) => Number(c.dataset.idx))
+      );
     }
 
-    let lastScanResult = null;
+    function drawLabelOverlay() {
+      const canvas = document.getElementById("img-label-overlay");
+      const ctx = canvas.getContext("2d");
+      const showLabels = document.getElementById("toggle-show-labels").checked;
 
-    async function runScanText(selectedIndices = null) {
-      const text = document.getElementById("input-text").value;
-      const mode = document.getElementById("mask-mode").value;
-      const status = document.getElementById("text-status");
-      if (!text.trim()) {
-        status.textContent = "Vui lòng nhập văn bản trước khi quét.";
+      if (!currentImageBoxes || !currentImageBoxes.width || !currentImageBoxes.height) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
         return;
       }
 
-      status.textContent = "Đang quét...";
+      canvas.width = currentImageBoxes.width;
+      canvas.height = currentImageBoxes.height;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!showLabels) return;
+
+      const checkedSet = getCheckedIndicesSet();
+      const lineWidth = Math.max(2, Math.round(canvas.width / 420));
+      const fontSize = Math.max(12, Math.round(canvas.width / 70));
+      ctx.font = `700 ${fontSize}px "Segoe UI", Arial, sans-serif`;
+      ctx.textBaseline = "top";
+
+      for (const box of currentImageBoxes.boxes || []) {
+        if (!checkedSet.has(box.index)) continue;
+        const color = LABEL_COLORS[String(box.label || "").toUpperCase()] || "#dc2626";
+        const bw = Math.max(1, box.x2 - box.x1);
+        const bh = Math.max(1, box.y2 - box.y1);
+
+        // Viền khung màu quanh vùng đã làm mờ
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineWidth;
+        ctx.strokeRect(box.x1, box.y1, bw, bh);
+
+        // Thẻ tên nhãn phía trên khung
+        const tag = String(box.label || "");
+        const padX = Math.max(4, Math.round(fontSize * 0.35));
+        const padY = Math.max(2, Math.round(fontSize * 0.18));
+        const textW = ctx.measureText(tag).width;
+        const pillW = textW + padX * 2;
+        const pillH = fontSize + padY * 2;
+        const pillX = Math.max(0, Math.min(box.x1, canvas.width - pillW));
+        const pillY = box.y1 - pillH >= 0 ? box.y1 - pillH : box.y1;
+
+        ctx.fillStyle = color;
+        ctx.fillRect(pillX, pillY, pillW, pillH);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(tag, pillX + padX, pillY + padY);
+      }
+    }
+
+    async function refreshRedactedImagePreview() {
+      if (!currentFile || !currentFile.type.startsWith("image/")) return;
+      const checked = Array.from(document.querySelectorAll("#file-findings input:checked")).map(
+        (c) => currentFindings[Number(c.dataset.idx)]
+      );
+      const blockedTexts = checked.map((f) => f.text);
+      const blockedSpans = checked
+        .filter((f) => typeof f.start === "number" && typeof f.end === "number")
+        .map((f) => ({ start: f.start, end: f.end, text: f.text }));
+
       try {
-        const res = await fetch("/scan-text", {
+        const fd = new FormData();
+        fd.append("file", currentFile, currentFile.name);
+        fd.append("blocked_texts", JSON.stringify(blockedTexts));
+        fd.append("blocked_spans", JSON.stringify(blockedSpans));
+        const res = await fetch(`${API_BASE}/redact-file`, { method: "POST", body: fd });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        if (currentRedactedUrl) URL.revokeObjectURL(currentRedactedUrl);
+        currentRedactedUrl = URL.createObjectURL(blob);
+
+        const imgRedacted = document.getElementById("img-redacted");
+        imgRedacted.onload = () => drawLabelOverlay();
+        imgRedacted.src = currentRedactedUrl;
+        document.getElementById("image-preview-wrap").classList.remove("hidden");
+        drawLabelOverlay();
+      } catch (err) {
+        console.error("Preview redaction failed:", err);
+      }
+    }
+
+    document.getElementById("toggle-show-labels").onchange = drawLabelOverlay;
+    document.getElementById("btn-download-safe-img").onclick = () => {
+      if (!currentRedactedUrl || !currentFile) return;
+      const a = document.createElement("a");
+      a.href = currentRedactedUrl;
+      a.download = `safe_${currentFile.name.replace(/\.[^.]+$/, "")}.png`;
+      a.click();
+    };
+
+    // Theme toggle
+    const html = document.documentElement;
+    const themeBtn = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+
+    function setTheme(theme) {
+      html.setAttribute("data-theme", theme);
+      localStorage.setItem("dlp_web_theme", theme);
+      const isDark = theme === "dark";
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
+      themeLabel.textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+    setTheme(localStorage.getItem("dlp_web_theme") || "dark");
+    themeBtn.onclick = () => setTheme(html.getAttribute("data-theme") === "dark" ? "light" : "dark");
+
+    // Tabs
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        document.getElementById("tab-file").classList.toggle("hidden", target !== "file");
+        document.getElementById("tab-text").classList.toggle("hidden", target !== "text");
+      };
+    });
+
+    function tagClass(label) {
+      const upper = String(label || "").toUpperCase();
+      const valid = ["PERSON", "ADDRESS", "ID_PERSON", "FINANCIAL", "SERVER_INFO", "CREDENTIAL"];
+      return valid.includes(upper) ? `tag-${upper}` : "tag-PERSON";
+    }
+
+    // File upload
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("file-input");
+
+    dropzone.onclick = () => fileInput.click();
+    dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add("dragover"); };
+    dropzone.ondragleave = () => dropzone.classList.remove("dragover");
+    dropzone.ondrop = (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    };
+    fileInput.onchange = () => {
+      if (fileInput.files[0]) handleFile(fileInput.files[0]);
+    };
+
+    async function handleFile(file) {
+      currentFile = file;
+      const resultBox = document.getElementById("file-result");
+      const list = document.getElementById("file-findings");
+      document.getElementById("image-preview-wrap").classList.add("hidden");
+      resultBox.classList.remove("hidden");
+      document.getElementById("file-name").textContent = file.name;
+      document.getElementById("file-count").textContent = "Scanning with AI + Regex...";
+      list.innerHTML = "";
+
+      const fd = new FormData();
+      fd.append("file", file, file.name);
+      try {
+        const res = await fetch(`${API_BASE}/scan-file`, { method: "POST", body: fd });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        currentFindings = data.findings || [];
+        currentImageBoxes = data.image_boxes || null;
+        const level = data.risk?.level || "SAFE";
+        const badge = document.getElementById("file-risk-badge");
+        badge.textContent = level;
+        badge.className = `risk-badge risk-${level}`;
+        document.getElementById("file-count").textContent = `${currentFindings.length} items detected`;
+
+        if (currentFindings.length === 0) {
+          list.innerHTML = `<div style="padding:14px;color:var(--muted);font-size:13px;">No sensitive data detected in this file.</div>`;
+        } else {
+          currentFindings.forEach((f, idx) => {
+            const label = document.createElement("label");
+            label.className = "finding-item";
+            const srcText = f.source === "ai" && typeof f.score === "number"
+              ? `AI ${Math.round(f.score * 100)}%`
+              : (f.source || "Regex").toUpperCase();
+            label.innerHTML = `
+              <input type="checkbox" checked data-idx="${idx}" />
+              <span class="tag ${tagClass(f.label)}">${f.label}</span>
+              <span class="val-code"></span>
+              <span class="src-badge">${srcText}</span>
+            `;
+            label.querySelector(".val-code").textContent = f.text;
+            label.querySelector("input").onchange = () => {
+              if (currentFile && currentFile.type.startsWith("image/")) {
+                refreshRedactedImagePreview();
+              }
+            };
+            list.appendChild(label);
+          });
+        }
+
+        // Tự động hiển thị so sánh Ảnh gốc vs Ảnh an toàn + nhãn màu ngay sau khi quét ảnh
+        if (file.type.startsWith("image/")) {
+          if (currentOriginalUrl) URL.revokeObjectURL(currentOriginalUrl);
+          currentOriginalUrl = URL.createObjectURL(file);
+          document.getElementById("compare-filename").textContent = file.name;
+          document.getElementById("img-original").src = currentOriginalUrl;
+          await refreshRedactedImagePreview();
+        }
+      } catch (err) {
+        document.getElementById("file-count").textContent = "Scan failed";
+        alert("Could not connect to DLP server: " + err.message);
+      }
+    }
+
+    document.getElementById("btn-select-all").onclick = () => {
+      document.querySelectorAll("#file-findings input").forEach((c) => (c.checked = true));
+      refreshRedactedImagePreview();
+    };
+    document.getElementById("btn-unselect-all").onclick = () => {
+      document.querySelectorAll("#file-findings input").forEach((c) => (c.checked = false));
+      refreshRedactedImagePreview();
+    };
+    document.getElementById("btn-reset-file").onclick = () => {
+      currentFile = null;
+      currentImageBoxes = null;
+      fileInput.value = "";
+      document.getElementById("file-result").classList.add("hidden");
+      document.getElementById("image-preview-wrap").classList.add("hidden");
+    };
+
+    document.getElementById("btn-redact-download").onclick = async () => {
+      if (!currentFile) return;
+      const btn = document.getElementById("btn-redact-download");
+      const checked = Array.from(document.querySelectorAll("#file-findings input:checked")).map(
+        (c) => currentFindings[Number(c.dataset.idx)]
+      );
+      const blockedTexts = checked.map((f) => f.text);
+      const blockedSpans = checked
+        .filter((f) => typeof f.start === "number" && typeof f.end === "number")
+        .map((f) => ({ start: f.start, end: f.end, text: f.text }));
+
+      btn.disabled = true;
+      btn.textContent = "Processing...";
+      try {
+        const fd = new FormData();
+        fd.append("file", currentFile, currentFile.name);
+        fd.append("blocked_texts", JSON.stringify(blockedTexts));
+        fd.append("blocked_spans", JSON.stringify(blockedSpans));
+        const res = await fetch(`${API_BASE}/redact-file`, { method: "POST", body: fd });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+
+        if (currentFile.type.startsWith("image/")) {
+          document.getElementById("img-original").src = URL.createObjectURL(currentFile);
+          document.getElementById("img-redacted").src = url;
+          document.getElementById("image-preview-wrap").classList.remove("hidden");
+        }
+
+        const ext = (currentFile.name.match(/\.[^.]+$/) || [".png"])[0];
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `safe_redacted${ext}`;
+        a.click();
+      } catch (err) {
+        alert("Redaction failed: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Mask & Download";
+      }
+    };
+
+    // Text scan & unmask
+    document.getElementById("btn-sample").onclick = () => {
+      document.getElementById("text-input").value =
+        "Nhân viên Nguyễn Minh Quân (CCCD 079096008812, SĐT 0987 654 321) ở 128 Nguyễn Trãi, Phường 7, Quận 5, TP.HCM.\n" +
+        "Lương: 38.000.000 VNĐ, STK Techcombank: 19034567890123.\n" +
+        "Server nội bộ: 10.20.31.7:5432, API key: sk-proj-9Xk2Lm8Pq4Vz7Tn1Wq.\n" +
+        "Ghi chú công khai: DNS 8.8.8.8, giá iPhone 34 triệu đồng.";
+    };
+
+    document.getElementById("btn-clear-text").onclick = () => {
+      document.getElementById("text-input").value = "";
+      document.getElementById("text-result").classList.add("hidden");
+    };
+
+    async function runTextScan() {
+      const text = document.getElementById("text-input").value.trim();
+      if (!text) return;
+      const btn = document.getElementById("btn-scan-text");
+      btn.disabled = true;
+      btn.textContent = "Scanning...";
+      try {
+        const res = await fetch(`${API_BASE}/scan-text`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text, mode, selected_indices: selectedIndices })
+          body: JSON.stringify({ text, mode: document.getElementById("mask-mode").value }),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        lastScanResult = data;
+        currentMapping = data.mapping || {};
+        const level = data.risk?.level || "SAFE";
+        const badge = document.getElementById("text-risk-badge");
+        badge.textContent = level;
+        badge.className = `risk-badge risk-${level}`;
+        const ents = data.entities || [];
+        document.getElementById("text-summary").textContent =
+          `${ents.length} sensitive item(s) detected (${data.risk?.level_vi || level})`;
 
-        document.getElementById("masked-text").value = data.masked_text || "";
-        document.getElementById("mapping-preview").textContent = JSON.stringify(data.mapping || {}, null, 2);
-        renderRiskBadge(document.getElementById("risk-badge"), data.risk);
+        const entBox = document.getElementById("text-entities");
+        entBox.innerHTML = "";
+        ents.forEach((e) => {
+          const row = document.createElement("div");
+          row.className = "finding-item";
+          row.style.cursor = "default";
+          const srcText = e.source === "ai" && typeof e.score === "number"
+            ? `AI ${Math.round(e.score * 100)}%`
+            : (e.source || "Regex").toUpperCase();
+          row.innerHTML = `
+            <span class="tag ${tagClass(e.label)}">${e.label}</span>
+            <span class="val-code"></span>
+            <span class="src-badge">${srcText}</span>
+          `;
+          row.querySelector(".val-code").textContent = e.text;
+          entBox.appendChild(row);
+        });
 
-        const listEl = document.getElementById("text-entities");
-        const entities = data.entities || [];
-        if (entities.length === 0) {
-          listEl.innerHTML = '<div class="empty-state">Không phát hiện dữ liệu nhạy cảm.</div>';
-        } else {
-          listEl.innerHTML = entities.map((e, idx) => {
-            const checked = selectedIndices === null || selectedIndices.includes(idx) ? "checked" : "";
-            return `
-              <div class="entity-item">
-                <label class="entity-left">
-                  <input type="checkbox" class="text-ent-cb" data-idx="${idx}" ${checked} />
-                  <span class="entity-text">${escapeHtml(e.text)}</span>
-                </label>
-                <div class="entity-meta">
-                  <span class="label-tag">${escapeHtml(e.label)}</span>
-                  <span class="label-tag">${escapeHtml(e.source || "regex")}</span>
-                </div>
-              </div>`;
-          }).join("");
-        }
-        status.textContent = `Hoàn tất: phát hiện ${entities.length} thực thể.`;
+        document.getElementById("masked-output").textContent = data.masked_text || text;
+        document.getElementById("ai-reply-input").value = data.masked_text || "";
+        document.getElementById("unmask-output").classList.add("hidden");
+        document.getElementById("text-result").classList.remove("hidden");
       } catch (err) {
-        status.textContent = "Lỗi khi gọi API: " + err.message;
+        alert("Could not connect to DLP server: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Scan & Mask";
       }
     }
 
-    document.getElementById("btn-scan-text").addEventListener("click", () => runScanText(null));
-    document.getElementById("btn-remask-selected").addEventListener("click", () => {
-      const indices = Array.from(document.querySelectorAll(".text-ent-cb:checked")).map(cb => Number(cb.dataset.idx));
-      runScanText(indices);
-    });
+    document.getElementById("btn-scan-text").onclick = runTextScan;
 
-    document.getElementById("btn-copy-masked").addEventListener("click", () => {
-      const val = document.getElementById("masked-text").value;
-      if (val) navigator.clipboard.writeText(val);
-    });
+    document.getElementById("btn-copy-masked").onclick = async () => {
+      await navigator.clipboard.writeText(document.getElementById("masked-output").textContent);
+      const btn = document.getElementById("btn-copy-masked");
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy Masked"), 1500);
+    };
 
-    document.getElementById("btn-send-unmask").addEventListener("click", () => {
-      document.getElementById("unmask-input").value = document.getElementById("masked-text").value;
-      document.getElementById("unmask-mapping").value = document.getElementById("mapping-preview").textContent;
-      document.querySelector('[data-tab="tab-unmask"]').click();
-    });
-
-    // Unmask
-    document.getElementById("btn-unmask").addEventListener("click", async () => {
-      const text = document.getElementById("unmask-input").value;
-      let mapping = {};
+    document.getElementById("btn-unmask").onclick = async () => {
+      const text = document.getElementById("ai-reply-input").value;
+      if (!text) return;
       try {
-        mapping = JSON.parse(document.getElementById("unmask-mapping").value || "{}");
-      } catch {
-        alert("Mapping JSON không hợp lệ.");
-        return;
-      }
-      const res = await fetch("/unmask-text", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, mapping })
-      });
-      const data = await res.json();
-      document.getElementById("unmask-output").value = data.restored_text || "";
-    });
-
-    // Scan & Redact File
-    let currentFile = null;
-    document.getElementById("btn-scan-file").addEventListener("click", async () => {
-      const input = document.getElementById("file-input");
-      const status = document.getElementById("file-status");
-      if (!input.files || !input.files[0]) {
-        status.textContent = "Vui lòng chọn một file.";
-        return;
-      }
-      currentFile = input.files[0];
-      const form = new FormData();
-      form.append("file", currentFile);
-
-      status.textContent = "Đang trích xuất và quét tài liệu...";
-      try {
-        const res = await fetch("/scan-file", { method: "POST", body: form });
+        const res = await fetch(`${API_BASE}/unmask-text`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, mapping: currentMapping }),
+        });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-
-        document.getElementById("file-extracted").value = data.extracted_text || "";
-        renderRiskBadge(document.getElementById("file-risk-badge"), data.risk);
-
-        const entities = data.entities || [];
-        const listEl = document.getElementById("file-entities");
-        if (entities.length === 0) {
-          listEl.innerHTML = '<div class="empty-state">Không phát hiện dữ liệu nhạy cảm.</div>';
-        } else {
-          listEl.innerHTML = entities.map(e => `
-            <div class="entity-item">
-              <label class="entity-left">
-                <input type="checkbox" class="file-ent-cb" value="${escapeAttr(e.text)}" checked />
-                <span class="entity-text">${escapeHtml(e.text)}</span>
-              </label>
-              <span class="label-tag">${escapeHtml(e.label)}</span>
-            </div>`).join("");
-        }
-        document.getElementById("btn-redact-file").disabled = false;
-        status.textContent = `Đã quét xong: ${entities.length} thực thể.`;
+        const out = document.getElementById("unmask-output");
+        out.textContent = data.restored_text || text;
+        out.classList.remove("hidden");
       } catch (err) {
-        status.textContent = "Lỗi quét file: " + err.message;
+        alert("Unmask failed: " + err.message);
       }
-    });
+    };
 
-    document.getElementById("btn-redact-file").addEventListener("click", async () => {
-      if (!currentFile) return;
-      const blocked = Array.from(document.querySelectorAll(".file-ent-cb:checked")).map(cb => cb.value);
-      const form = new FormData();
-      form.append("file", currentFile);
-      form.append("blocked_texts", JSON.stringify(blocked));
-
-      const res = await fetch("/redact-file", { method: "POST", body: form });
-      if (!res.ok) {
-        alert("Lỗi khi che tài liệu.");
-        return;
-      }
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "redacted_" + currentFile.name;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
-    }
-    function escapeAttr(str) {
-      return escapeHtml(str);
+    // Tự động điền và quét nếu mở từ menu chuột phải "Scan Selected Text"
+    const params = new URLSearchParams(location.search);
+    if (params.get("text")) {
+      document.querySelector('.tab[data-tab="text"]').click();
+      document.getElementById("text-input").value = params.get("text");
+      runTextScan();
     }
   </script>
 </body>

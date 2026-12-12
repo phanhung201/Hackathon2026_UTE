@@ -3,6 +3,7 @@ import json
 import os
 import urllib.request
 from pathlib import Path
+import re
 from fastapi import FastAPI, File, Form, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
@@ -10,12 +11,85 @@ from pydantic import BaseModel
 
 from lehuan.input_extractor import (
     extract_text,
+    get_image_entity_boxes,
     redact_docx_bytes,
     redact_image_bytes,
     redact_pdf_bytes,
+    redact_text_by_spans_or_terms,
     redact_xlsx_bytes,
 )
-from phanhung import analyze_and_mask, detect_by_regex, unmask_text
+from phanhung import (
+    analyze_and_mask,
+    analyze_risk,
+    detect_by_regex,
+    mask_text,
+    merge_entities,
+    normalize_label,
+    unmask_text,
+)
+from phanhung.validators import (
+    contains_boilerplate,
+    ip_is_sensitive,
+    is_date_like,
+    is_placeholder_secret,
+    is_province_only,
+    is_title_only,
+    looks_like_address,
+    looks_like_secret,
+)
+
+# Công tắc bật/tắt AI và Regex độc lập để dễ test từng phần
+USE_AI = True
+USE_REGEX = True
+
+# Ngưỡng độ tin cậy riêng cho từng nhãn AI (giảm false positive)
+AI_LABEL_THRESHOLDS: dict[str, float] = {
+    "CREDENTIAL": 0.85,
+    "SERVER_INFO": 0.85,
+    "ID_PERSON": 0.85,
+    "FINANCIAL": 0.85,
+    "ADDRESS": 0.80,
+    "PERSON": 0.78,
+}
+AI_MAX_SPAN_LEN = 65
+
+_DOC_NUMBER_RE = re.compile(r"^\d{1,6}/[A-ZĐ]{2,}(?:-[A-ZĐ0-9]+)*$", re.IGNORECASE)
+_IPV4_LIKE_RE = re.compile(r"^(?:\d{1,3}\.){3}\d{1,3}(?::\d{1,5})?$")
+_TRIM_PUNCT = " \t\r\n.,;:!?()[]{}<>\"'`"
+
+
+def _is_noisy_ai_entity(text: str, label: str, full_text: str = "", start: int = 0) -> bool:
+    """Lọc các dự đoán nhiễu/rác/sai bối cảnh từ model AI bằng shared validators."""
+    cleaned = text.strip()
+    if len(cleaned) < 3 or len(cleaned) > AI_MAX_SPAN_LEN:
+        return True
+    if not any(ch.isalnum() for ch in cleaned):
+        return True
+    if contains_boilerplate(cleaned) or is_title_only(cleaned):
+        return True
+
+    if label == "PERSON":
+        if is_province_only(cleaned) or is_date_like(cleaned):
+            return True
+    elif label == "ADDRESS":
+        if not looks_like_address(cleaned) or is_date_like(cleaned):
+            return True
+    elif label == "ID_PERSON":
+        if is_date_like(cleaned) or _DOC_NUMBER_RE.match(cleaned) or _IPV4_LIKE_RE.match(cleaned):
+            return True
+        if len(re.sub(r"[^A-Za-z0-9]", "", cleaned)) < 6:
+            return True
+    elif label == "SERVER_INFO":
+        if is_date_like(cleaned):
+            return True
+        if _IPV4_LIKE_RE.match(cleaned) and not ip_is_sensitive(cleaned, full_text, start):
+            return True
+    elif label == "CREDENTIAL":
+        if is_placeholder_secret(cleaned) or not looks_like_secret(cleaned):
+            return True
+
+    return False
+
 
 # Bật True để xuất 2 file debug (AI & Regex đọc được gì) phục vụ quá trình dev; tắt False khi demo chính thức
 DEBUG_SAVE_DETECTIONS = True
@@ -37,7 +111,8 @@ def _save_debug_detections(
         "timestamp": ts,
         "filename": filename,
         "extracted_text": extracted_text,
-        "ai_loaded": ai_entities is not None,
+        "use_ai": USE_AI,
+        "ai_loaded": bool(USE_AI and _ai_pipeline is not None),
         "count": len(ai_entities or []),
         "entities": ai_entities or [],
     }
@@ -98,7 +173,7 @@ def _load_ai_pipeline():
 
 
 _ai_pipeline = None
-DEFAULT_AI_AGENT_URL = "https://corporations-frog-tracker-grove.trycloudflare.com/predict"
+DEFAULT_AI_AGENT_URL = "https://owns-thereby-dramatically-amongst.trycloudflare.com/predict"
 
 
 def _predict_remote_ai_entities(text: str, min_score: float = 0.5) -> list[dict] | None:
@@ -149,8 +224,59 @@ def _predict_remote_ai_entities(text: str, min_score: float = 0.5) -> list[dict]
     return entities
 
 
-def predict_ai_entities(text: str, min_score: float = 0.5) -> list[dict] | None:
-    """Chạy model AI NER trên văn bản (ưu tiên AI Agent từ xa, fallback về local AI/)."""
+def _iter_ai_chunks(text: str, max_chars: int = 250) -> list[tuple[int, str]]:
+    """Chia văn bản theo từng dòng / cụm dòng ngắn (<= 250 ký tự) để OCR không bị tràn span giữa các dòng."""
+    chunks: list[tuple[int, str]] = []
+    pos = 0
+    cur_start: int | None = None
+    cur_end = 0
+
+    for line in text.splitlines(keepends=True):
+        line_start = pos
+        line_end = pos + len(line)
+        pos = line_end
+
+        if not line.strip():
+            if cur_start is not None:
+                chunks.append((cur_start, text[cur_start:cur_end]))
+                cur_start = None
+            continue
+
+        # Nếu 1 dòng đơn dài hơn max_chars -> cắt theo khoảng trắng có stride nhẹ
+        if len(line) > max_chars:
+            if cur_start is not None:
+                chunks.append((cur_start, text[cur_start:cur_end]))
+                cur_start = None
+            sub_pos = line_start
+            while sub_pos < line_end:
+                sub_end = min(sub_pos + max_chars, line_end)
+                if sub_end < line_end:
+                    sp = text.rfind(" ", sub_pos, sub_end)
+                    if sp > sub_pos + max_chars // 2:
+                        sub_end = sp
+                chunks.append((sub_pos, text[sub_pos:sub_end]))
+                sub_pos = sub_end if sub_end > sub_pos else sub_pos + max_chars
+            continue
+
+        if cur_start is None:
+            cur_start = line_start
+            cur_end = line_end
+        elif line_end - cur_start <= max_chars:
+            cur_end = line_end
+        else:
+            chunks.append((cur_start, text[cur_start:cur_end]))
+            cur_start = line_start
+            cur_end = line_end
+
+    if cur_start is not None:
+        chunks.append((cur_start, text[cur_start:cur_end]))
+    return chunks
+
+
+def predict_ai_entities(text: str, min_score: float = 0.75) -> list[dict] | None:
+    """Chạy model AI NER (ưu tiên AI Agent từ xa, fallback về local AI/ theo từng cụm dòng ngắn)."""
+    if not USE_AI:
+        return None
     if not text or not text.strip():
         return []
 
@@ -167,26 +293,32 @@ def predict_ai_entities(text: str, min_score: float = 0.5) -> list[dict] | None:
     if nlp is None:
         return None
 
+    chunks = _iter_ai_chunks(text, max_chars=250)
+    if not chunks:
+        return []
+
+    chunk_texts = [c for _off, c in chunks]
+    try:
+        import torch
+
+        with torch.inference_mode():
+            batch_outputs = nlp(chunk_texts, batch_size=8)
+    except Exception:
+        batch_outputs = nlp(chunk_texts, batch_size=8)
+
+    # Khi chỉ có 1 chunk, một số phiên bản transformers trả về list[dict] thay vì list[list[dict]]
+    if len(chunk_texts) == 1 and batch_outputs and isinstance(batch_outputs[0], dict):
+        batch_outputs = [batch_outputs]
+
     entities: list[dict] = []
-    chunk_size = 1000
-    stride = 150
-    n = len(text)
-    offset = 0
-
-    while offset < n:
-        end_pos = min(offset + chunk_size, n)
-        if end_pos < n:
-            split_at = text.rfind("\n", offset, end_pos)
-            if split_at == -1:
-                split_at = text.rfind(" ", offset, end_pos)
-            if split_at > offset + chunk_size // 2:
-                end_pos = split_at
-
-        chunk = text[offset:end_pos]
-        for item in nlp(chunk):
+    for (offset, _chunk), items in zip(chunks, batch_outputs):
+        for item in items:
+            raw_label = normalize_label(item.get("entity_group", ""))
+            threshold = AI_LABEL_THRESHOLDS.get(raw_label, min_score)
             score = float(item.get("score", 0.0))
-            if score < min_score:
+            if score < threshold:
                 continue
+
             start = item.get("start")
             end = item.get("end")
             if not isinstance(start, int) or not isinstance(end, int) or end <= start:
@@ -195,30 +327,55 @@ def predict_ai_entities(text: str, min_score: float = 0.5) -> list[dict] | None:
             abs_start = offset + start
             abs_end = offset + end
             raw_span = text[abs_start:abs_end]
-            stripped = raw_span.strip()
-            if not stripped:
-                continue
 
-            lead = len(raw_span) - len(raw_span.lstrip())
-            abs_start += lead
-            abs_end = abs_start + len(stripped)
+            # Không cho 1 span AI vượt qua ký tự xuống dòng: tách theo từng dòng con
+            sub_pos = abs_start
+            for part in raw_span.splitlines(keepends=True):
+                part_start = sub_pos
+                part_end = sub_pos + len(part)
+                sub_pos = part_end
 
-            entities.append(
-                {
-                    "text": stripped,
-                    "label": item.get("entity_group", ""),
-                    "start": abs_start,
-                    "end": abs_end,
-                    "score": round(score, 4),
-                    "source": "ai",
-                }
-            )
+                trimmed = part.strip(_TRIM_PUNCT)
+                if not trimmed:
+                    continue
+                lead = len(part) - len(part.lstrip(_TRIM_PUNCT))
+                t_start = part_start + lead
+                t_end = t_start + len(trimmed)
 
-        if end_pos >= n:
-            break
-        offset = max(end_pos - stride, offset + 1)
+                entities.append(
+                    {
+                        "text": trimmed,
+                        "label": raw_label,
+                        "start": t_start,
+                        "end": t_end,
+                        "score": round(score, 4),
+                        "source": "ai",
+                    }
+                )
 
-    return entities
+    # Gộp các mảnh liên tiếp cùng nhãn bị tokenizer cắt rời trên cùng 1 dòng (VD: "P" + "HAN MẠNH HÙNG")
+    entities.sort(key=lambda e: (e["start"], e["end"]))
+    merged_ai: list[dict] = []
+    for ent in entities:
+        if merged_ai:
+            prev = merged_ai[-1]
+            gap = text[prev["end"] : ent["start"]]
+            if prev["label"] == ent["label"] and ent["start"] <= prev["end"] + 1 and "\n" not in gap:
+                new_end = max(prev["end"], ent["end"])
+                merged_text = text[prev["start"] : new_end].strip(_TRIM_PUNCT)
+                if len(merged_text) <= AI_MAX_SPAN_LEN:
+                    prev["end"] = new_end
+                    prev["text"] = merged_text
+                    prev["score"] = max(prev["score"], ent["score"])
+                    continue
+        merged_ai.append(ent)
+
+    # Lọc các entity rác / quá ngắn / tiêu đề hành chính / public IP / placeholder
+    filtered = [
+        e for e in merged_ai
+        if not _is_noisy_ai_entity(e["text"], e["label"], full_text=text, start=e["start"])
+    ]
+    return filtered
 
 
 class TextRequest(BaseModel):
@@ -232,10 +389,35 @@ class UnmaskRequest(BaseModel):
     mapping: dict[str, str]
 
 
+def _run_pipeline(
+    text: str,
+    ai_entities: list[dict] | None,
+    mode: str = "placeholder",
+    selected_indices: list[int] | None = None,
+) -> dict:
+    if USE_REGEX:
+        return analyze_and_mask(
+            text,
+            ai_entities=ai_entities,
+            mode=mode,
+            selected_indices=selected_indices,
+        )
+    entities = merge_entities(text, ai_entities, regex_entities=[])
+    risk = analyze_risk(entities)
+    masked = mask_text(text, entities, mode=mode, selected_indices=selected_indices)
+    return {
+        "entities": entities,
+        "risk": risk,
+        "masked_text": masked["masked_text"],
+        "mapping": masked["mapping"],
+        "masked_count": masked["masked_count"],
+    }
+
+
 @app.post("/scan-text")
 async def scan_text(req: TextRequest):
     ai_entities = predict_ai_entities(req.text)
-    return analyze_and_mask(
+    return _run_pipeline(
         req.text,
         ai_entities=ai_entities,
         mode=req.mode,
@@ -255,30 +437,54 @@ async def scan_file(file: UploadFile = File(...)):
     extracted = extract_text(file_bytes, filename=filename)
 
     ai_entities = predict_ai_entities(extracted)
-    regex_entities = detect_by_regex(extracted)
+    regex_entities = detect_by_regex(extracted) if USE_REGEX else []
     _save_debug_detections(filename, extracted, ai_entities, regex_entities)
 
-    result = analyze_and_mask(extracted, ai_entities=ai_entities)
+    result = _run_pipeline(extracted, ai_entities=ai_entities)
 
-    # Trả thêm field "findings" để tương thích ngược với extension hiện tại
+    # Trả thêm field "findings" (kèm source, score, start, end để extension hiển thị & che theo vị trí)
     findings = [
-        {"text": e["text"], "label": e["label"], "risk": result["risk"]["level"]}
+        {
+            "text": e["text"],
+            "label": e["label"],
+            "risk": result["risk"]["level"],
+            "source": e.get("source", "regex"),
+            "score": e.get("score"),
+            "start": e.get("start"),
+            "end": e.get("end"),
+        }
         for e in result["entities"]
     ]
+    ext = Path(filename).suffix.lower()
+    image_boxes = (
+        get_image_entity_boxes(file_bytes, result["entities"])
+        if ext in {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
+        else None
+    )
+
     return {
         "filename": file.filename,
         "extracted_text": extracted,
         "risk": result["risk"],
         "entities": result["entities"],
         "findings": findings,
+        "image_boxes": image_boxes,
     }
 
 
 @app.post("/redact-file")
-async def redact_file(file: UploadFile = File(...), blocked_texts: str = Form("[]")):
-    """Input định dạng nào -> trả ra đúng định dạng đó sau khi che."""
+async def redact_file(
+    file: UploadFile = File(...),
+    blocked_texts: str = Form("[]"),
+    blocked_spans: str = Form("[]"),
+):
+    """Input định dạng nào -> trả ra đúng định dạng đó sau khi che (ưu tiên che theo đúng vị trí span)."""
     file_bytes = await file.read()
     texts = json.loads(blocked_texts)
+    try:
+        spans = json.loads(blocked_spans)
+    except json.JSONDecodeError:
+        spans = []
     ext = Path(file.filename or "image.png").suffix.lower()
 
     if ext == ".docx":
@@ -295,8 +501,10 @@ async def redact_file(file: UploadFile = File(...), blocked_texts: str = Form("[
         )
     if ext in {".txt", ".csv", ".json", ".env", ".log", ".md", ".py", ".js"}:
         content = file_bytes.decode("utf-8", errors="ignore")
-        for t in sorted(texts, key=len, reverse=True):
-            content = content.replace(t, "[ĐÃ CHE]")
-        return Response(content=content.encode("utf-8"), media_type="text/plain")
+        redacted = redact_text_by_spans_or_terms(content, texts, spans)
+        return Response(content=redacted.encode("utf-8"), media_type="text/plain")
 
-    return Response(content=redact_image_bytes(file_bytes, texts), media_type="image/png")
+    return Response(
+        content=redact_image_bytes(file_bytes, texts, blocked_spans=spans),
+        media_type="image/png",
+    )
