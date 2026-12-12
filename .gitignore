@@ -1,0 +1,22 @@
+# Hệ điều hành & IDE (Cấu hình riêng từng máy)
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.suo
+*.user
+
+# File chứa mật khẩu & API Key (Bắt buộc chặn)
+.env
+.env.local
+
+# Thư viện & file biên dịch tự động
+node_modules/
+venv/
+__pycache__/
+*.pyc
+bin/
+obj/
+target/
+build/
+dist/
