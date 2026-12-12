@@ -8,7 +8,7 @@ import easyocr
 import fitz  # PyMuPDF
 import numpy as np
 import openpyxl
-from PIL import Image, ImageDraw
+from PIL import Image, ImageFilter
 
 # Khởi tạo OCR 1 lần (lazy load) để không bị chậm khi gọi nhiều lần
 _ocr_reader = None
@@ -120,14 +120,13 @@ def extract_text(input_data: Union[str, Path, bytes], filename: str = "") -> str
 
     raise TypeError(f"Kiểu dữ liệu không hợp lệ: {type(input_data)}")   
 def redact_image_bytes(data: bytes, blocked_texts: list[str]) -> bytes:
-    """Tìm tọa độ các chuỗi cần che trên ảnh và tô đen đè lên."""
+    """Tìm tọa độ các chuỗi cần che trên ảnh và làm mờ (Gaussian Blur) vùng chữ đó."""
     img = Image.open(io.BytesIO(data)).convert("RGB")
     if not blocked_texts:
         out = io.BytesIO()
         img.save(out, format="PNG")
         return out.getvalue()
 
-    draw = ImageDraw.Draw(img)
     # detail=1 trả về cả tọa độ khung chữ (bbox) và nội dung chữ
     results = _get_ocr_reader().readtext(np.array(img), detail=1)
     blocked_lower = [t.strip().lower() for t in blocked_texts if t.strip()]
@@ -137,12 +136,13 @@ def redact_image_bytes(data: bytes, blocked_texts: list[str]) -> bytes:
         if any(b in ocr_lower for b in blocked_lower):
             xs = [p[0] for p in bbox]
             ys = [p[1] for p in bbox]
-            # Tô đen có nới rộng 4px để che kín chữ
-            draw.rounded_rectangle(
-                [min(xs) - 2, min(ys) - 2, max(xs) + 2, max(ys) + 2],
-                radius=8,
-                fill="#1e293b",
-            )
+            x1 = max(0, int(min(xs)) - 4)
+            y1 = max(0, int(min(ys)) - 4)
+            x2 = min(img.width, int(max(xs)) + 4)
+            y2 = min(img.height, int(max(ys)) + 4)
+            if x2 > x1 and y2 > y1:
+                region = img.crop((x1, y1, x2, y2)).filter(ImageFilter.GaussianBlur(radius=14))
+                img.paste(region, (x1, y1))
 
     out = io.BytesIO()
     img.save(out, format="PNG")

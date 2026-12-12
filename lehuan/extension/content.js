@@ -1,6 +1,15 @@
 let isBypassingDlp = false;
 
-const SUPPORTED_EXTS = [".docx", ".pdf", ".xlsx", ".txt", ".csv", ".json", ".env", ".log", ".md"];
+const SUPPORTED_EXTS = [".docx", ".pdf", ".xlsx", ".txt", ".csv", ".json", ".env", ".log", ".md", ".py", ".js"];
+
+function escapeHtml(str) {
+    return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
 
 function isSupportedFile(file) {
     if (!file) return false;
@@ -28,53 +37,58 @@ function hideStatusToast() {
     if (toast) toast.remove();
 }
 
-// Đưa file đã che vào lại ô chat hoặc ô <input type="file">
-function injectSafeImage(safeFile, targetEl, mode) {
-    const dt = new DataTransfer();
-    dt.items.add(safeFile);
-
-    isBypassingDlp = true;
-    if (mode === "upload") {
-        let inputEl = targetEl && targetEl.type === "file" ? targetEl : null;
-        if (inputEl && !inputEl.isConnected) {
-            const liveInput = document.querySelector('input[type="file"]');
-            if (liveInput) {
-                inputEl = liveInput;
-            } else if (document.body) {
-                document.body.appendChild(inputEl);
-            }
-        }
-        if (inputEl) {
-            inputEl.files = dt.files;
-            inputEl.dispatchEvent(new Event("change", { bubbles: true }));
-        }
-    } else if (mode === "drop" && targetEl) {
-        const dropEvent = new DragEvent("drop", {
-            dataTransfer: dt,
-            bubbles: true,
-            cancelable: true,
-        });
-        targetEl.dispatchEvent(dropEvent);
-    } else {
-        const pasteTarget = targetEl || document.activeElement || document.body;
-        const pasteEvent = new ClipboardEvent("paste", {
-            clipboardData: dt,
-            bubbles: true,
-            cancelable: true,
-        });
-        pasteTarget.dispatchEvent(pasteEvent);
+window.addEventListener("message", (event) => {
+    if (event.source === window && event.data?.type === "DLP_INJECT_DONE") {
+        setTimeout(() => {
+            isBypassingDlp = false;
+        }, 150);
     }
+});
+
+// Đưa file đã che vào lại ô chat hoặc ô <input type="file"> thông qua MAIN world (page_hook.js)
+async function injectSafeImage(safeFile, targetEl, mode) {
+    const prevMarked = document.querySelector('[data-dlp-target="1"]');
+    if (prevMarked) prevMarked.removeAttribute("data-dlp-target");
+
+    if (targetEl && targetEl.setAttribute) {
+        if (!targetEl.isConnected && targetEl.type === "file" && document.body) {
+            document.body.appendChild(targetEl);
+        }
+        targetEl.setAttribute("data-dlp-target", "1");
+    }
+
+    const buffer = await safeFile.arrayBuffer();
+    const bytes = new Uint8Array(buffer);
+    isBypassingDlp = true;
+    console.log("[DLP Guard] Gửi file sang MAIN world:", {
+        filename: safeFile.name,
+        mimeType: safeFile.type,
+        size: bytes.byteLength,
+        mode,
+    });
+
+    window.postMessage(
+        {
+            type: "DLP_INJECT_FILE",
+            bytes,
+            filename: safeFile.name,
+            mimeType: safeFile.type || "application/octet-stream",
+            mode,
+        },
+        "*"
+    );
+
+    // Fallback mở khóa cờ nếu không nhận được phản hồi
     setTimeout(() => {
         isBypassingDlp = false;
-    }, 300);
+    }, 1000);
 }
 
 // Gọi backend che file và trả về { blob, safeFile, filename }
 async function fetchRedactedFile(originalFile, blockedTexts) {
     const origName = originalFile.name || "pasted.png";
     const extMatch = origName.toLowerCase().match(/\.[a-z0-9]+$/);
-    const ext = extMatch ? extMatch[0] : ".png";
-    const outName = `safe_redacted${ext}`;
+    let ext = extMatch ? extMatch[0] : ".png";
 
     const formData = new FormData();
     formData.append("file", originalFile, origName);
@@ -93,7 +107,13 @@ async function fetchRedactedFile(originalFile, blockedTexts) {
     const blob = await res.blob();
     const rawType = res.headers.get("content-type") || originalFile.type || "application/octet-stream";
     const outType = rawType.split(";")[0].trim();
-    const safeFile = new File([blob], outName, { type: outType });
+
+    // Backend luôn xuất ảnh dưới dạng PNG -> đảm bảo đuôi file khớp MIME image/png
+    if (outType === "image/png") {
+        ext = ".png";
+    }
+    const outName = `safe_redacted${ext}`;
+    const safeFile = new File([blob], outName, { type: outType, lastModified: Date.now() });
 
     return { blob, safeFile, filename: outName };
 }
@@ -101,11 +121,11 @@ async function fetchRedactedFile(originalFile, blockedTexts) {
 // Gọi backend che mọi loại file rồi chèn lại vào trang web đúng định dạng
 async function applyRedaction(originalFile, blockedTexts, targetEl, mode) {
     const result = await fetchRedactedFile(originalFile, blockedTexts);
-    injectSafeImage(result.safeFile, targetEl, mode);
+    await injectSafeImage(result.safeFile, targetEl, mode);
     return result;
 }
 
-// Hiển thị hộp thoại cảnh báo có nút Che & Dán
+// Hiển thị hộp thoại cảnh báo có nút Che & Gửi (dùng DOM API thuần để tương thích Trusted Types trên Gemini)
 function showWarningModal(findings, originalFile, targetEl, mode) {
     const old = document.getElementById("dlp-guard-modal");
     if (old) old.remove();
@@ -117,32 +137,69 @@ function showWarningModal(findings, originalFile, targetEl, mode) {
         "border:2px solid #dc2626;border-radius:10px;padding:16px;z-index:999999;" +
         "box-shadow:0 8px 24px rgba(0,0,0,0.25);font-family:Arial,sans-serif;font-size:14px;";
 
-    const itemsHtml = findings
-        .map(
-            (f, i) => `
-      <label style="display:block;margin:6px 0;padding:6px;background:#fef2f2;border-radius:6px;cursor:pointer;">
-       <input type="checkbox" checked class="dlp-item-cb" data-index="${i}" style="appearance:auto !important;-webkit-appearance:checkbox !important;width:16px;height:16px;margin-right:6px;vertical-align:middle;accent-color:#dc2626;">
-        <b>[${f.risk}] ${f.label}:</b> <code>${f.text}</code>
-      </label>`
-        )
-        .join("");
+    const title = document.createElement("div");
+    title.style.cssText = "font-weight:bold;color:#dc2626;margin-bottom:8px;";
+    title.textContent = `⚠️ Phát hiện ${findings.length} thông tin nhạy cảm trong file!`;
+    modal.appendChild(title);
 
-    modal.innerHTML = `
-    <div style="font-weight:bold;color:#dc2626;margin-bottom:8px;">
-      ⚠️ Phát hiện ${findings.length} thông tin nhạy cảm trong file!
-    </div>
-    <div style="font-size:12px;color:#555;margin-bottom:8px;">
-      Mục được tích sẽ bị <b>bôi đen</b> trên ảnh (bỏ tích nếu cho phép lộ):
-    </div>
-    <div style="max-height:200px;overflow-y:auto;">${itemsHtml}</div>
-    <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
-      <button id="dlp-close-btn" style="padding:6px 10px;cursor:pointer;">Hủy</button>
-      <button id="dlp-download-btn" style="padding:6px 10px;cursor:pointer;">Tải file đã che</button>
-      <button id="dlp-apply-btn" style="padding:6px 12px;background:#dc2626;color:#fff;border:none;border-radius:6px;cursor:pointer;">
-        Che & Gửi
-      </button>
-    </div>
-  `;
+    const subtitle = document.createElement("div");
+    subtitle.style.cssText = "font-size:12px;color:#555;margin-bottom:8px;";
+    subtitle.textContent = "Mục được tích sẽ bị làm mờ / che trước khi gửi (bỏ tích nếu cho phép lộ):";
+    modal.appendChild(subtitle);
+
+    const listBox = document.createElement("div");
+    listBox.style.cssText = "max-height:200px;overflow-y:auto;";
+
+    findings.forEach((f, i) => {
+        const label = document.createElement("label");
+        label.style.cssText =
+            "display:block;margin:6px 0;padding:6px;background:#fef2f2;border-radius:6px;cursor:pointer;";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = true;
+        cb.className = "dlp-item-cb";
+        cb.dataset.index = String(i);
+        cb.style.cssText =
+            "appearance:auto !important;-webkit-appearance:checkbox !important;" +
+            "width:16px;height:16px;margin-right:6px;vertical-align:middle;accent-color:#dc2626;";
+
+        const badge = document.createElement("b");
+        badge.textContent = `[${f.risk}] ${f.label}: `;
+
+        const code = document.createElement("code");
+        code.textContent = String(f.text ?? "");
+
+        label.appendChild(cb);
+        label.appendChild(badge);
+        label.appendChild(code);
+        listBox.appendChild(label);
+    });
+    modal.appendChild(listBox);
+
+    const btnRow = document.createElement("div");
+    btnRow.style.cssText = "margin-top:12px;display:flex;gap:8px;justify-content:flex-end;";
+
+    const closeBtn = document.createElement("button");
+    closeBtn.id = "dlp-close-btn";
+    closeBtn.style.cssText = "padding:6px 10px;cursor:pointer;";
+    closeBtn.textContent = "Hủy";
+
+    const downloadBtn = document.createElement("button");
+    downloadBtn.id = "dlp-download-btn";
+    downloadBtn.style.cssText = "padding:6px 10px;cursor:pointer;";
+    downloadBtn.textContent = "Tải file đã che";
+
+    const applyBtn = document.createElement("button");
+    applyBtn.id = "dlp-apply-btn";
+    applyBtn.style.cssText =
+        "padding:6px 12px;background:#dc2626;color:#fff;border:none;border-radius:6px;cursor:pointer;";
+    applyBtn.textContent = "Che & Gửi";
+
+    btnRow.appendChild(closeBtn);
+    btnRow.appendChild(downloadBtn);
+    btnRow.appendChild(applyBtn);
+    modal.appendChild(btnRow);
 
     document.body.appendChild(modal);
 
@@ -151,27 +208,25 @@ function showWarningModal(findings, originalFile, targetEl, mode) {
             (cb) => findings[Number(cb.dataset.index)].text
         );
 
-    document.getElementById("dlp-close-btn").onclick = () => modal.remove();
+    closeBtn.onclick = () => modal.remove();
 
-    document.getElementById("dlp-apply-btn").onclick = async () => {
-        const btn = document.getElementById("dlp-apply-btn");
-        btn.textContent = "Đang che...";
-        btn.disabled = true;
+    applyBtn.onclick = async () => {
+        applyBtn.textContent = "Đang che...";
+        applyBtn.disabled = true;
         try {
             await applyRedaction(originalFile, getBlockedTexts(), targetEl, mode);
             modal.remove();
         } catch (err) {
             console.error("Lỗi khi che và gửi file:", err);
             alert("Không thể che file: " + err.message);
-            btn.textContent = "Che & Gửi";
-            btn.disabled = false;
+            applyBtn.textContent = "Che & Gửi";
+            applyBtn.disabled = false;
         }
     };
 
-    document.getElementById("dlp-download-btn").onclick = async () => {
-        const btn = document.getElementById("dlp-download-btn");
-        btn.textContent = "Đang xuất...";
-        btn.disabled = true;
+    downloadBtn.onclick = async () => {
+        downloadBtn.textContent = "Đang xuất...";
+        downloadBtn.disabled = true;
         try {
             const { blob, filename } = await fetchRedactedFile(originalFile, getBlockedTexts());
             const url = URL.createObjectURL(blob);
@@ -184,8 +239,8 @@ function showWarningModal(findings, originalFile, targetEl, mode) {
         } catch (err) {
             console.error("Lỗi khi tải file đã che:", err);
             alert("Không thể xuất file đã che: " + err.message);
-            btn.textContent = "Tải file đã che";
-            btn.disabled = false;
+            downloadBtn.textContent = "Tải file đã che";
+            downloadBtn.disabled = false;
         }
     };
 }
@@ -249,19 +304,24 @@ document.addEventListener(
             event.preventDefault();
             event.stopPropagation();
             event.stopImmediatePropagation();
+            // Tắt lớp phủ "Thả các tệp tại đây" ngay khi chặn drop
+            if (event.target) {
+                event.target.dispatchEvent(new DragEvent("dragleave", { bubbles: true, composed: true }));
+            }
             scanImageFile(file, event.target, "drop");
         }
     },
     true
 );
 
-// 3. Bắt sự kiện chọn file ảnh hoặc Word (.docx) qua <input type="file">
+// 3. Bắt sự kiện chọn file qua <input type="file"> (hỗ trợ cả Shadow DOM)
 document.addEventListener(
     "change",
     (event) => {
         if (isBypassingDlp) return;
-        const target = event.target;
-        if (target.tagName === "INPUT" && target.type === "file" && target.files.length > 0) {
+        const path = typeof event.composedPath === "function" ? event.composedPath() : [];
+        const target = path[0] || event.target;
+        if (target && target.tagName === "INPUT" && target.type === "file" && target.files && target.files.length > 0) {
             const file = target.files[0];
             if (isSupportedFile(file)) {
                 event.stopImmediatePropagation(); // Chặn web upload file gốc trước khi xác nhận
