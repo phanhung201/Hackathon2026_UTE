@@ -19,3 +19,6 @@ Dựa trên những dữ liệu trên App sẽ phân loại và đưa ra những
 - Hướng update:
  + File input loại nào thì file output sẽ là dạng đó, nếu gặp 1 nội dung nhạy cảm, thì sẽ mã hóa phần đấy ở ngay trong phần output
  + Cho người dùng chọn sẽ mã hóa nội dung nào trong số các nội dung được liệt kê (nhưng nội dung nhạy cảm được phát hiện) rồi thực hiện mã hóa
+
+- Update khi có AI đã được train mới:
+ + Code lại phần extension đã có từ trước, thêm phần hiển thị 2 file bao gồm những thứ mà con AI và Regex đã đọc được từ quá trình xử lý file input (chỉ để phục vụ quá trình code)
