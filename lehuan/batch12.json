@@ -1,0 +1,4408 @@
+[
+    {
+        "text": "ChatGPT xem giúp mình lỗi timeout khi kết nối Redis tại 10.130.1.10:6379 bằng mật khẩu R3d1s!Alpha01 cho Dự án Kestrel nhé.",
+        "entities": [
+            {
+                "text": "10.130.1.10:6379",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "R3d1s!Alpha01",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Kestrel",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email mời phỏng vấn cho ứng viên Nguyễn Trọng Nghĩa ở 12 Nguyễn Trãi, Quận 5, TP.HCM, mức lương đề xuất khoảng 35.000.000 VNĐ.",
+        "entities": [
+            {
+                "text": "Nguyễn Trọng Nghĩa",
+                "label": "PERSON"
+            },
+            {
+                "text": "12 Nguyễn Trãi, Quận 5, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "35.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Trần Mỹ Hạnh (CCCD 079195001123) yêu cầu cập nhật STK VCB 0071001122334 để nhận khoản thưởng 25 triệu đồng.",
+        "entities": [
+            {
+                "text": "Trần Mỹ Hạnh",
+                "label": "PERSON"
+            },
+            {
+                "text": "079195001123",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "0071001122334",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "25 triệu đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao gọi API trên https://api-01.corp.vn:8443 bằng token tok_live_1001aabb lại báo lỗi 403 trên Hệ thống PayCore_V6?",
+        "entities": [
+            {
+                "text": "https://api-01.corp.vn:8443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "tok_live_1001aabb",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Hệ thống PayCore_V6",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Tóm tắt giúp tôi Báo cáo Doanh số Miền Bắc 2026 mà sếp Lê Quốc Phong vừa gửi, tổng doanh thu đạt 42 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Báo cáo Doanh số Miền Bắc 2026",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Lê Quốc Phong",
+                "label": "PERSON"
+            },
+            {
+                "text": "42 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết script Python truy vấn PostgreSQL ở 10.130.1.11:5432 với pass PgUser@1002 để xuất danh sách khách hàng.",
+        "entities": [
+            {
+                "text": "10.130.1.11:5432",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "PgUser@1002",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Phạm Minh Triết có số hộ chiếu C1029384, địa chỉ 34 Lê Lợi, Hải Châu, Đà Nẵng muốn ký hợp đồng 1,1 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Phạm Minh Triết",
+                "label": "PERSON"
+            },
+            {
+                "text": "C1029384",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "34 Lê Lợi, Hải Châu, Đà Nẵng",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "1,1 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sửa giúp mình lỗi SSH vào ssh://ops@10.130.1.12 bằng mật khẩu OpsKey#1003 để kiểm tra log Dự án Falcon_V2.",
+        "entities": [
+            {
+                "text": "ssh://ops@10.130.1.12",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "OpsKey#1003",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Falcon_V2",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Đặng Văn Lâm (MST 8102938475) cần xác nhận khoản tạm ứng 14.500.000đ đã chuyển vào TK Techcombank 19031029384756.",
+        "entities": [
+            {
+                "text": "Đặng Văn Lâm",
+                "label": "PERSON"
+            },
+            {
+                "text": "8102938475",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "14.500.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "19031029384756",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra cấu hình Nginx trên 10.130.1.13:443 xem tại sao header X-API-Key: key_prod_1004ccdd bị chặn nhé.",
+        "entities": [
+            {
+                "text": "10.130.1.13:443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "key_prod_1004ccdd",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết thư mời hợp tác gửi chị Vũ Ngọc Trâm tại 56 Nguyễn Văn Cừ, Ninh Kiều, Cần Thơ về gói tài trợ 200 triệu.",
+        "entities": [
+            {
+                "text": "Vũ Ngọc Trâm",
+                "label": "PERSON"
+            },
+            {
+                "text": "56 Nguyễn Văn Cừ, Ninh Kiều, Cần Thơ",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "200 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần trích xuất dữ liệu từ mongodb://10.130.1.14:27017/crm bằng mật khẩu Mongo#1005 cho Tài liệu Phân tích Khách hàng.",
+        "entities": [
+            {
+                "text": "mongodb://10.130.1.14:27017/crm",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Mongo#1005",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Tài liệu Phân tích Khách hàng",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Bùi Quang Huy duyệt chi 750 triệu từ STK BIDV 12010001029384 để nâng cấp hạ tầng cho Hệ thống CloudCore.",
+        "entities": [
+            {
+                "text": "Bùi Quang Huy",
+                "label": "PERSON"
+            },
+            {
+                "text": "750 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "12010001029384",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Hệ thống CloudCore",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Hoàng Thị Lan (CMND 025987654) ở 78 Kim Mã, Ba Đình, Hà Nội nhờ làm giấy xác nhận lương 29.000.000 VNĐ.",
+        "entities": [
+            {
+                "text": "Hoàng Thị Lan",
+                "label": "PERSON"
+            },
+            {
+                "text": "025987654",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "78 Kim Mã, Ba Đình, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "29.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao Jenkins ở 10.130.1.15:8080 không kéo được code bằng token glpat-1006eeff1122 cho Dự án Raptor?",
+        "entities": [
+            {
+                "text": "10.130.1.15:8080",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "glpat-1006eeff1122",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Raptor",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email nhắc anh Ngô Kiến Huy thanh toán 48.000.000đ vào số tài khoản MB Bank 0981122334455 trước thứ Sáu.",
+        "entities": [
+            {
+                "text": "Ngô Kiến Huy",
+                "label": "PERSON"
+            },
+            {
+                "text": "48.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0981122334455",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình debug lỗi 500 trên srv-auth-01.corp.local khi dùng JWT secret Jwt@Sec1007! nhé.",
+        "entities": [
+            {
+                "text": "srv-auth-01.corp.local",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Jwt@Sec1007!",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Dịch sang tiếng Anh đoạn giới thiệu Sản phẩm SmartHome_X, nhớ bỏ chi tiết ngân sách R&D 3 triệu USD của ông Đỗ Hùng Dũng.",
+        "entities": [
+            {
+                "text": "Sản phẩm SmartHome_X",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "3 triệu USD",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Đỗ Hùng Dũng",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Lý Nhã Kỳ (CCCD 079184009988) ở 90 Đồng Khởi, Quận 1, TP.HCM muốn chuyển 120 triệu vào TK ACB 123456789.",
+        "entities": [
+            {
+                "text": "Lý Nhã Kỳ",
+                "label": "PERSON"
+            },
+            {
+                "text": "079184009988",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "90 Đồng Khởi, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "120 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "123456789",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết câu lệnh curl kiểm tra Elasticsearch tại 10.130.1.16:9200 dùng pass El@stic1008 để xem index của Hệ thống LogHub.",
+        "entities": [
+            {
+                "text": "10.130.1.16:9200",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "El@stic1008",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Hệ thống LogHub",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Phan Thị Mơ gửi mã số thuế 8203948576 để làm thủ tục nhận thù lao 19.000.000 VNĐ qua STK VPBank 23456789101.",
+        "entities": [
+            {
+                "text": "Phan Thị Mơ",
+                "label": "PERSON"
+            },
+            {
+                "text": "8203948576",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "19.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "23456789101",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao kết nối MySQL tới 10.130.1.17:3306 bằng mật khẩu MySql@1009 bị lỗi access denied?",
+        "entities": [
+            {
+                "text": "10.130.1.17:3306",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "MySql@1009",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn hợp đồng thuê kho tại 112 Quốc lộ 1A, Thủ Đức, TP.HCM giá 85.000.000 VNĐ/tháng với ông Trương Minh Quốc Thái.",
+        "entities": [
+            {
+                "text": "112 Quốc lộ 1A, Thủ Đức, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "85.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Trương Minh Quốc Thái",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Nhờ bạn tóm tắt Tài liệu Định giá Thương hiệu 2027 mà anh Trịnh Xuân Thanh vừa gửi lên server docs-01.internal.vn.",
+        "entities": [
+            {
+                "text": "Tài liệu Định giá Thương hiệu 2027",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Trịnh Xuân Thanh",
+                "label": "PERSON"
+            },
+            {
+                "text": "docs-01.internal.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần test gửi tin nhắn Slack bằng token xoxb-1010-aabbccdd trên host 10.130.1.18:8081 cho Dự án Titan_V3.",
+        "entities": [
+            {
+                "text": "xoxb-1010-aabbccdd",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "10.130.1.18:8081",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Dự án Titan_V3",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Dương Khắc Linh (hộ chiếu B1029384) đề nghị thanh toán 3.200 USD vào tài khoản Sacombank 060110293847.",
+        "entities": [
+            {
+                "text": "Dương Khắc Linh",
+                "label": "PERSON"
+            },
+            {
+                "text": "B1029384",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "3.200 USD",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "060110293847",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp tôi file cấu hình RabbitMQ ở amqp://10.130.1.19:5672 với mật khẩu RabPass#1011 nhé.",
+        "entities": [
+            {
+                "text": "amqp://10.130.1.19:5672",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "RabPass#1011",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Mai Thu Huyền ở 23 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội hỏi xem ngân sách 600 triệu cho Dự án Orion_X đã duyệt chưa.",
+        "entities": [
+            {
+                "text": "Mai Thu Huyền",
+                "label": "PERSON"
+            },
+            {
+                "text": "23 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "600 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Orion_X",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết hàm Python mask số TK TPBank 01234567890 của anh Lương Bằng Quang trước khi lưu vào db-audit.corp.vn.",
+        "entities": [
+            {
+                "text": "01234567890",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Lương Bằng Quang",
+                "label": "PERSON"
+            },
+            {
+                "text": "db-audit.corp.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Tạ Minh Tâm bảo giữ bí mật Bảng giá Sỉ Quý 2 và không chia sẻ key sk-proj-1012eeffgg ra ngoài.",
+        "entities": [
+            {
+                "text": "Tạ Minh Tâm",
+                "label": "PERSON"
+            },
+            {
+                "text": "Bảng giá Sỉ Quý 2",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "sk-proj-1012eeffgg",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn giấy ủy quyền cho anh Chu Văn An (CCCD 001082003344) đến làm việc tại 45 Trần Phú, Nha Trang, Khánh Hòa.",
+        "entities": [
+            {
+                "text": "Chu Văn An",
+                "label": "PERSON"
+            },
+            {
+                "text": "001082003344",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "45 Trần Phú, Nha Trang, Khánh Hòa",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao kết nối FTP tới ftp://10.130.1.20:21 bằng pass FtpSec@1013 lại bị ngắt khi tải file của Hệ thống Billing_V4?",
+        "entities": [
+            {
+                "text": "ftp://10.130.1.20:21",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "FtpSec@1013",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Hệ thống Billing_V4",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Lâm Vỹ Dạ báo chưa nhận được 16.000.000đ tiền lương chuyển vào STK Agribank 1500205102938.",
+        "entities": [
+            {
+                "text": "Lâm Vỹ Dạ",
+                "label": "PERSON"
+            },
+            {
+                "text": "16.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "1500205102938",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình sửa lỗi 401 khi gọi AWS S3 từ 10.130.1.21:8080 bằng secret key AwsSec_1014hhii.",
+        "entities": [
+            {
+                "text": "10.130.1.21:8080",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "AwsSec_1014hhii",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Hà Anh Tuấn (MST 8304958671) yêu cầu xuất hóa đơn cho hợp đồng 450 triệu tại 67 Pasteur, Quận 1, TP.HCM.",
+        "entities": [
+            {
+                "text": "Hà Anh Tuấn",
+                "label": "PERSON"
+            },
+            {
+                "text": "8304958671",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "450 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "67 Pasteur, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Viết script backup ClickHouse tại 10.130.1.22:8123 dùng mật khẩu ChPass#1015 cho Dự án Nebula_2027.",
+        "entities": [
+            {
+                "text": "10.130.1.22:8123",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "ChPass#1015",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Nebula_2027",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email xác nhận anh Cao Thái Sơn đã chuyển 95.000.000 VNĐ vào số TK HDBank 045704070010293.",
+        "entities": [
+            {
+                "text": "Cao Thái Sơn",
+                "label": "PERSON"
+            },
+            {
+                "text": "95.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "045704070010293",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp tôi cấu hình Vault tại https://vault-01.corp.vn:8200 với token hvs.1016jjkkllmm.",
+        "entities": [
+            {
+                "text": "https://vault-01.corp.vn:8200",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "hvs.1016jjkkllmm",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Nghiêm Thị Thanh ở 89 Lê Duẩn, Hải Châu, Đà Nẵng đang cần đối chiếu Báo cáo Công nợ Q1 trị giá 2,3 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Nghiêm Thị Thanh",
+                "label": "PERSON"
+            },
+            {
+                "text": "89 Lê Duẩn, Hải Châu, Đà Nẵng",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "Báo cáo Công nợ Q1",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "2,3 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao kết nối Oracle tới 10.130.1.23:1521/ORCL bằng mật khẩu OraKey@1017 lại bị treo?",
+        "entities": [
+            {
+                "text": "10.130.1.23:1521/ORCL",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "OraKey@1017",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Quách Thành Danh (CMND 024102938) muốn nhận thưởng 30 triệu qua tài khoản VIB 601704060102938.",
+        "entities": [
+            {
+                "text": "Quách Thành Danh",
+                "label": "PERSON"
+            },
+            {
+                "text": "024102938",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "30 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "601704060102938",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình tối ưu query trên sql-prod-01.corp.local:1433 cho Hệ thống HR_Cloud_V2 với pass SqlPass!1018.",
+        "entities": [
+            {
+                "text": "sql-prod-01.corp.local:1433",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Hệ thống HR_Cloud_V2",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "SqlPass!1018",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết thư cảm ơn ông Từ Công Phụng tại 101 Hai Bà Trưng, Quận 3, TP.HCM đã đầu tư 5 tỷ đồng vào công ty.",
+        "entities": [
+            {
+                "text": "Từ Công Phụng",
+                "label": "PERSON"
+            },
+            {
+                "text": "101 Hai Bà Trưng, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "5 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Tô Lan Phương (hộ chiếu C2039485) cần đổi nhận lương 41 triệu sang STK SHB 1001029384.",
+        "entities": [
+            {
+                "text": "Tô Lan Phương",
+                "label": "PERSON"
+            },
+            {
+                "text": "C2039485",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "41 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "1001029384",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình dán log lỗi của Dự án Pulsar lên đây: Connection refused to 10.130.1.24:9092, token=kfk_1019nnoo.",
+        "entities": [
+            {
+                "text": "Dự án Pulsar",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "10.130.1.24:9092",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "kfk_1019nnoo",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Mạc Hồng Quân yêu cầu cập nhật Kế hoạch Mở rộng 2028 với ngân sách dự kiến 18 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Mạc Hồng Quân",
+                "label": "PERSON"
+            },
+            {
+                "text": "Kế hoạch Mở rộng 2028",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "18 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng La Thành (CCCD 079087001029) ở 124 Võ Thị Sáu, Quận 3, TP.HCM đã chuyển 22.000.000đ vào TK OCB 0012100010293001.",
+        "entities": [
+            {
+                "text": "La Thành",
+                "label": "PERSON"
+            },
+            {
+                "text": "079087001029",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "124 Võ Thị Sáu, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "22.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0012100010293001",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp mình đoạn code gọi SendGrid dùng key SG.1020ppqqrrss trên server mail-01.corp.vn nhé.",
+        "entities": [
+            {
+                "text": "SG.1020ppqqrrss",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "mail-01.corp.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Anh Phùng Tiến Minh (MST 8405968712) hỏi khoản thanh toán 68 triệu qua STK MSB 03001011029384 đã đi chưa.",
+        "entities": [
+            {
+                "text": "Phùng Tiến Minh",
+                "label": "PERSON"
+            },
+            {
+                "text": "8405968712",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "68 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "03001011029384",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao MinIO tại 10.130.1.25:9000 báo lỗi sai secret Minio@1021ttuu khi đồng bộ ảnh của Sản phẩm Vision_V2?",
+        "entities": [
+            {
+                "text": "10.130.1.25:9000",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Minio@1021ttuu",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Sản phẩm Vision_V2",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "ChatGPT xem giúp mình lỗi kết nối Redis tại 10.131.2.10:6379 bằng mật khẩu R3d1s!Beta02 cho Dự án Griffin nhé.",
+        "entities": [
+            {
+                "text": "10.131.2.10:6379",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "R3d1s!Beta02",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Griffin",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email mời nhận việc cho bạn Nguyễn Quang Hải ở 15 Hoàng Hoa Thám, Ba Đình, Hà Nội, mức lương 48.000.000 VNĐ.",
+        "entities": [
+            {
+                "text": "Nguyễn Quang Hải",
+                "label": "PERSON"
+            },
+            {
+                "text": "15 Hoàng Hoa Thám, Ba Đình, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "48.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Trần Tiểu Vy (CCCD 049200001122) yêu cầu cập nhật STK VCB 0071002233446 để nhận thưởng 30 triệu đồng.",
+        "entities": [
+            {
+                "text": "Trần Tiểu Vy",
+                "label": "PERSON"
+            },
+            {
+                "text": "049200001122",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "0071002233446",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "30 triệu đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao gọi API trên https://api-02.corp.vn:8443 bằng token tok_live_2001aabb lại báo 401 trên Hệ thống CoreFin_V3?",
+        "entities": [
+            {
+                "text": "https://api-02.corp.vn:8443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "tok_live_2001aabb",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Hệ thống CoreFin_V3",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Tóm tắt giúp tôi Báo cáo Doanh số Miền Nam 2026 mà sếp Lê Công Vinh vừa gửi, tổng doanh thu đạt 55 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Báo cáo Doanh số Miền Nam 2026",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Lê Công Vinh",
+                "label": "PERSON"
+            },
+            {
+                "text": "55 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết script Python truy vấn PostgreSQL ở 10.131.2.11:5432 với pass PgUser@2002 để xuất báo cáo tồn kho.",
+        "entities": [
+            {
+                "text": "10.131.2.11:5432",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "PgUser@2002",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Phạm Nhật Vượng có hộ chiếu C2029384, địa chỉ 72 Lê Thánh Tôn, Quận 1, TP.HCM muốn ký hợp đồng 2,5 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Phạm Nhật Vượng",
+                "label": "PERSON"
+            },
+            {
+                "text": "C2029384",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "72 Lê Thánh Tôn, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "2,5 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sửa giúp mình lỗi SSH vào ssh://ops@10.131.2.12 bằng mật khẩu OpsKey#2003 để kiểm tra log Dự án Hydra_V2.",
+        "entities": [
+            {
+                "text": "ssh://ops@10.131.2.12",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "OpsKey#2003",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Hydra_V2",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Đặng Tiến Đông (MST 8112938475) cần xác nhận khoản tạm ứng 18.500.000đ đã chuyển vào TK Techcombank 19032029384756.",
+        "entities": [
+            {
+                "text": "Đặng Tiến Đông",
+                "label": "PERSON"
+            },
+            {
+                "text": "8112938475",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "18.500.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "19032029384756",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra cấu hình Nginx trên 10.131.2.13:443 xem tại sao header X-API-Key: key_prod_2004ccdd bị lỗi 403.",
+        "entities": [
+            {
+                "text": "10.131.2.13:443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "key_prod_2004ccdd",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết thư mời hợp tác gửi chị Vũ Cát Tường tại 88 Nguyễn Văn Linh, Hải Châu, Đà Nẵng về gói tài trợ 250 triệu.",
+        "entities": [
+            {
+                "text": "Vũ Cát Tường",
+                "label": "PERSON"
+            },
+            {
+                "text": "88 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "250 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần trích xuất dữ liệu từ mongodb://10.131.2.14:27017/sales bằng mật khẩu Mongo#2005 cho Tài liệu Chiến lược Giá.",
+        "entities": [
+            {
+                "text": "mongodb://10.131.2.14:27017/sales",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Mongo#2005",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Tài liệu Chiến lược Giá",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Bùi Anh Tuấn duyệt chi 820 triệu từ STK BIDV 12010002029384 để nâng cấp server cho Hệ thống DataMesh.",
+        "entities": [
+            {
+                "text": "Bùi Anh Tuấn",
+                "label": "PERSON"
+            },
+            {
+                "text": "820 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "12010002029384",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Hệ thống DataMesh",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Hoàng Thùy Linh (CMND 026987654) ở 99 Láng Hạ, Đống Đa, Hà Nội nhờ làm giấy xác nhận lương 33.000.000 VNĐ.",
+        "entities": [
+            {
+                "text": "Hoàng Thùy Linh",
+                "label": "PERSON"
+            },
+            {
+                "text": "026987654",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "99 Láng Hạ, Đống Đa, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "33.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao Jenkins ở 10.131.2.15:8080 không kéo được code bằng token glpat-2006eeff1122 cho Dự án Kraken?",
+        "entities": [
+            {
+                "text": "10.131.2.15:8080",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "glpat-2006eeff1122",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Kraken",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email nhắc anh Ngô Thanh Vân thanh toán 52.000.000đ vào số tài khoản MB Bank 0982122334455 trước thứ Ba.",
+        "entities": [
+            {
+                "text": "Ngô Thanh Vân",
+                "label": "PERSON"
+            },
+            {
+                "text": "52.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0982122334455",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình debug lỗi 500 trên srv-auth-02.corp.local khi dùng JWT secret Jwt@Sec2007! nhé.",
+        "entities": [
+            {
+                "text": "srv-auth-02.corp.local",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Jwt@Sec2007!",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Dịch sang tiếng Anh đoạn giới thiệu Sản phẩm AutoDrive_VN, nhớ bỏ chi tiết ngân sách R&D 4 triệu USD của ông Đỗ Duy Mạnh.",
+        "entities": [
+            {
+                "text": "Sản phẩm AutoDrive_VN",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "4 triệu USD",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Đỗ Duy Mạnh",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Lý Hải (CCCD 079175009988) ở 110 Cách Mạng Tháng 8, Quận 3, TP.HCM muốn chuyển 140 triệu vào TK ACB 223456789.",
+        "entities": [
+            {
+                "text": "Lý Hải",
+                "label": "PERSON"
+            },
+            {
+                "text": "079175009988",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "110 Cách Mạng Tháng 8, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "140 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "223456789",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết câu lệnh curl kiểm tra Elasticsearch tại 10.131.2.16:9200 dùng pass El@stic2008 để xem index của Hệ thống TraceHub.",
+        "entities": [
+            {
+                "text": "10.131.2.16:9200",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "El@stic2008",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Hệ thống TraceHub",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Phan Mạnh Quỳnh gửi mã số thuế 8213948576 để làm thủ tục nhận thù lao 23.000.000 VNĐ qua STK VPBank 33456789101.",
+        "entities": [
+            {
+                "text": "Phan Mạnh Quỳnh",
+                "label": "PERSON"
+            },
+            {
+                "text": "8213948576",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "23.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "33456789101",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao kết nối MySQL tới 10.131.2.17:3306 bằng mật khẩu MySql@2009 bị lỗi timeout?",
+        "entities": [
+            {
+                "text": "10.131.2.17:3306",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "MySql@2009",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn hợp đồng thuê văn phòng tại 130 Điện Biên Phủ, Bình Thạnh, TP.HCM giá 95.000.000 VNĐ/tháng với ông Trương Ngọc Ánh.",
+        "entities": [
+            {
+                "text": "130 Điện Biên Phủ, Bình Thạnh, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "95.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Trương Ngọc Ánh",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Nhờ bạn tóm tắt Tài liệu Định giá Tài sản 2027 mà anh Trịnh Thăng Bình vừa gửi lên server docs-02.internal.vn.",
+        "entities": [
+            {
+                "text": "Tài liệu Định giá Tài sản 2027",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Trịnh Thăng Bình",
+                "label": "PERSON"
+            },
+            {
+                "text": "docs-02.internal.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần test gửi tin nhắn Slack bằng token xoxb-2010-aabbccdd trên host 10.131.2.18:8081 cho Dự án Matrix_V3.",
+        "entities": [
+            {
+                "text": "xoxb-2010-aabbccdd",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "10.131.2.18:8081",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Dự án Matrix_V3",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Dương Triệu Vũ (hộ chiếu B2029384) đề nghị thanh toán 3.800 USD vào tài khoản Sacombank 060120293847.",
+        "entities": [
+            {
+                "text": "Dương Triệu Vũ",
+                "label": "PERSON"
+            },
+            {
+                "text": "B2029384",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "3.800 USD",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "060120293847",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp tôi file cấu hình RabbitMQ ở amqp://10.131.2.19:5672 với mật khẩu RabPass#2011 nhé.",
+        "entities": [
+            {
+                "text": "amqp://10.131.2.19:5672",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "RabPass#2011",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Mai Tiến Dũng ở 33 Bà Triệu, Hoàn Kiếm, Hà Nội hỏi xem ngân sách 650 triệu cho Dự án Sirius_X đã duyệt chưa.",
+        "entities": [
+            {
+                "text": "Mai Tiến Dũng",
+                "label": "PERSON"
+            },
+            {
+                "text": "33 Bà Triệu, Hoàn Kiếm, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "650 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Sirius_X",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết hàm Python mask số TK TPBank 02234567890 của anh Lương Mạnh Hải trước khi lưu vào db-audit2.corp.vn.",
+        "entities": [
+            {
+                "text": "02234567890",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Lương Mạnh Hải",
+                "label": "PERSON"
+            },
+            {
+                "text": "db-audit2.corp.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Tạ Biên Cương bảo giữ bí mật Bảng giá Sỉ Quý 3 và không chia sẻ key sk-proj-2012eeffgg ra ngoài.",
+        "entities": [
+            {
+                "text": "Tạ Biên Cương",
+                "label": "PERSON"
+            },
+            {
+                "text": "Bảng giá Sỉ Quý 3",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "sk-proj-2012eeffgg",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn giấy ủy quyền cho anh Chu Đăng Khoa (CCCD 001083003344) đến làm việc tại 55 Trần Phú, Vũng Tàu.",
+        "entities": [
+            {
+                "text": "Chu Đăng Khoa",
+                "label": "PERSON"
+            },
+            {
+                "text": "001083003344",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "55 Trần Phú, Vũng Tàu",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao kết nối FTP tới ftp://10.131.2.20:21 bằng pass FtpSec@2013 lại bị ngắt khi tải file của Hệ thống Order_V4?",
+        "entities": [
+            {
+                "text": "ftp://10.131.2.20:21",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "FtpSec@2013",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Hệ thống Order_V4",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Lâm Khánh Chi báo chưa nhận được 19.000.000đ tiền lương chuyển vào STK Agribank 1500205202938.",
+        "entities": [
+            {
+                "text": "Lâm Khánh Chi",
+                "label": "PERSON"
+            },
+            {
+                "text": "19.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "1500205202938",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình sửa lỗi 401 khi gọi AWS S3 từ 10.131.2.21:8080 bằng secret key AwsSec_2014hhii.",
+        "entities": [
+            {
+                "text": "10.131.2.21:8080",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "AwsSec_2014hhii",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Hà Hồ (MST 8314958671) yêu cầu xuất hóa đơn cho hợp đồng 480 triệu tại 77 Pasteur, Quận 1, TP.HCM.",
+        "entities": [
+            {
+                "text": "Hà Hồ",
+                "label": "PERSON"
+            },
+            {
+                "text": "8314958671",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "480 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "77 Pasteur, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Viết script backup ClickHouse tại 10.131.2.22:8123 dùng mật khẩu ChPass#2015 cho Dự án Cosmos_2027.",
+        "entities": [
+            {
+                "text": "10.131.2.22:8123",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "ChPass#2015",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Cosmos_2027",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email xác nhận anh Cao Minh Bách đã chuyển 105.000.000 VNĐ vào số TK HDBank 045704070020293.",
+        "entities": [
+            {
+                "text": "Cao Minh Bách",
+                "label": "PERSON"
+            },
+            {
+                "text": "105.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "045704070020293",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp tôi cấu hình Vault tại https://vault-02.corp.vn:8200 với token hvs.2016jjkkllmm.",
+        "entities": [
+            {
+                "text": "https://vault-02.corp.vn:8200",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "hvs.2016jjkkllmm",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Nghiêm Minh Hằng ở 99 Lê Duẩn, Hải Châu, Đà Nẵng đang cần đối chiếu Báo cáo Công nợ Q2 trị giá 2,7 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Nghiêm Minh Hằng",
+                "label": "PERSON"
+            },
+            {
+                "text": "99 Lê Duẩn, Hải Châu, Đà Nẵng",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "Báo cáo Công nợ Q2",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "2,7 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao kết nối Oracle tới 10.131.2.23:1521/ORCL bằng mật khẩu OraKey@2017 lại bị lỗi?",
+        "entities": [
+            {
+                "text": "10.131.2.23:1521/ORCL",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "OraKey@2017",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Quách Tuấn Du (CMND 024202938) muốn nhận thưởng 32 triệu qua tài khoản VIB 601704060202938.",
+        "entities": [
+            {
+                "text": "Quách Tuấn Du",
+                "label": "PERSON"
+            },
+            {
+                "text": "024202938",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "32 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "601704060202938",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình tối ưu query trên sql-prod-02.corp.local:1433 cho Hệ thống HR_Cloud_V3 với pass SqlPass!2018.",
+        "entities": [
+            {
+                "text": "sql-prod-02.corp.local:1433",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Hệ thống HR_Cloud_V3",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "SqlPass!2018",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết thư cảm ơn ông Từ Hải tại 111 Hai Bà Trưng, Quận 3, TP.HCM đã đầu tư 6 tỷ đồng vào công ty.",
+        "entities": [
+            {
+                "text": "Từ Hải",
+                "label": "PERSON"
+            },
+            {
+                "text": "111 Hai Bà Trưng, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "6 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Tô Minh Nguyệt (hộ chiếu C3039485) cần đổi nhận lương 44 triệu sang STK SHB 1002029384.",
+        "entities": [
+            {
+                "text": "Tô Minh Nguyệt",
+                "label": "PERSON"
+            },
+            {
+                "text": "C3039485",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "44 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "1002029384",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình dán log lỗi của Dự án Quasar lên đây: Connection refused to 10.131.2.24:9092, token=kfk_2019nnoo.",
+        "entities": [
+            {
+                "text": "Dự án Quasar",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "10.131.2.24:9092",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "kfk_2019nnoo",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Mạc Văn Trang yêu cầu cập nhật Kế hoạch Mở rộng 2029 với ngân sách dự kiến 21 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Mạc Văn Trang",
+                "label": "PERSON"
+            },
+            {
+                "text": "Kế hoạch Mở rộng 2029",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "21 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng La Quốc Hùng (CCCD 079087002029) ở 134 Võ Thị Sáu, Quận 3, TP.HCM đã chuyển 25.000.000đ vào TK OCB 0012100020293001.",
+        "entities": [
+            {
+                "text": "La Quốc Hùng",
+                "label": "PERSON"
+            },
+            {
+                "text": "079087002029",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "134 Võ Thị Sáu, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "25.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0012100020293001",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp mình đoạn code gọi SendGrid dùng key SG.2020ppqqrrss trên server mail-02.corp.vn nhé.",
+        "entities": [
+            {
+                "text": "SG.2020ppqqrrss",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "mail-02.corp.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Anh Phùng Ngọc Huy (MST 8415968712) hỏi khoản thanh toán 72 triệu qua STK MSB 03001012029384 đã đi chưa.",
+        "entities": [
+            {
+                "text": "Phùng Ngọc Huy",
+                "label": "PERSON"
+            },
+            {
+                "text": "8415968712",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "72 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "03001012029384",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao MinIO tại 10.131.2.25:9000 báo lỗi sai secret Minio@2021ttuu khi đồng bộ ảnh của Sản phẩm Vision_V3?",
+        "entities": [
+            {
+                "text": "10.131.2.25:9000",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Minio@2021ttuu",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Sản phẩm Vision_V3",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "ChatGPT xem giúp mình lỗi kết nối Redis tại 10.132.3.10:6379 bằng mật khẩu R3d1s!Gamma03 cho Dự án Pegasus nhé.",
+        "entities": [
+            {
+                "text": "10.132.3.10:6379",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "R3d1s!Gamma03",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Pegasus",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email mời nhận việc cho bạn Nguyễn Công Phượng ở 25 Hoàng Hoa Thám, Tân Bình, TP.HCM, mức lương 52.000.000 VNĐ.",
+        "entities": [
+            {
+                "text": "Nguyễn Công Phượng",
+                "label": "PERSON"
+            },
+            {
+                "text": "25 Hoàng Hoa Thám, Tân Bình, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "52.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Trần Bảo Sơn (CCCD 049200002233) yêu cầu cập nhật STK VCB 0071003344557 để nhận thưởng 35 triệu đồng.",
+        "entities": [
+            {
+                "text": "Trần Bảo Sơn",
+                "label": "PERSON"
+            },
+            {
+                "text": "049200002233",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "0071003344557",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "35 triệu đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao gọi API trên https://api-03.corp.vn:8443 bằng token tok_live_3001aabb lại báo 401 trên Hệ thống CoreFin_V4?",
+        "entities": [
+            {
+                "text": "https://api-03.corp.vn:8443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "tok_live_3001aabb",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Hệ thống CoreFin_V4",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Tóm tắt giúp tôi Báo cáo Doanh số Miền Trung 2026 mà sếp Lê Huỳnh Đức vừa gửi, tổng doanh thu đạt 38 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Báo cáo Doanh số Miền Trung 2026",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Lê Huỳnh Đức",
+                "label": "PERSON"
+            },
+            {
+                "text": "38 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết script Python truy vấn PostgreSQL ở 10.132.3.11:5432 với pass PgUser@3002 để xuất báo cáo công nợ.",
+        "entities": [
+            {
+                "text": "10.132.3.11:5432",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "PgUser@3002",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Phạm Hương có hộ chiếu C3029384, địa chỉ 82 Lê Thánh Tôn, Quận 1, TP.HCM muốn ký hợp đồng 1,9 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Phạm Hương",
+                "label": "PERSON"
+            },
+            {
+                "text": "C3029384",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "82 Lê Thánh Tôn, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "1,9 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sửa giúp mình lỗi SSH vào ssh://ops@10.132.3.12 bằng mật khẩu OpsKey#3003 để kiểm tra log Dự án Sphinx.",
+        "entities": [
+            {
+                "text": "ssh://ops@10.132.3.12",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "OpsKey#3003",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Sphinx",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Đặng Văn Hậu (MST 8122938475) cần xác nhận khoản tạm ứng 21.500.000đ đã chuyển vào TK Techcombank 19033029384756.",
+        "entities": [
+            {
+                "text": "Đặng Văn Hậu",
+                "label": "PERSON"
+            },
+            {
+                "text": "8122938475",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "21.500.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "19033029384756",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra cấu hình Nginx trên 10.132.3.13:443 xem tại sao header X-API-Key: key_prod_3004ccdd bị lỗi 403.",
+        "entities": [
+            {
+                "text": "10.132.3.13:443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "key_prod_3004ccdd",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết thư mời hợp tác gửi chị Vũ Thu Phương tại 98 Nguyễn Văn Linh, Hải Châu, Đà Nẵng về gói tài trợ 280 triệu.",
+        "entities": [
+            {
+                "text": "Vũ Thu Phương",
+                "label": "PERSON"
+            },
+            {
+                "text": "98 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "280 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần trích xuất dữ liệu từ mongodb://10.132.3.14:27017/orders bằng mật khẩu Mongo#3005 cho Tài liệu Chiến lược Sản phẩm.",
+        "entities": [
+            {
+                "text": "mongodb://10.132.3.14:27017/orders",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Mongo#3005",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Tài liệu Chiến lược Sản phẩm",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Bùi Tiến Đạt duyệt chi 880 triệu từ STK BIDV 12010003029384 để nâng cấp server cho Hệ thống DataGrid.",
+        "entities": [
+            {
+                "text": "Bùi Tiến Đạt",
+                "label": "PERSON"
+            },
+            {
+                "text": "880 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "12010003029384",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Hệ thống DataGrid",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Hoàng Yến Chibi (CMND 027987654) ở 109 Láng Hạ, Đống Đa, Hà Nội nhờ làm giấy xác nhận lương 36.000.000 VNĐ.",
+        "entities": [
+            {
+                "text": "Hoàng Yến Chibi",
+                "label": "PERSON"
+            },
+            {
+                "text": "027987654",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "109 Láng Hạ, Đống Đa, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "36.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao Jenkins ở 10.132.3.15:8080 không kéo được code bằng token glpat-3006eeff1122 cho Dự án Leviathan?",
+        "entities": [
+            {
+                "text": "10.132.3.15:8080",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "glpat-3006eeff1122",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Leviathan",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email nhắc anh Ngô Bá Khá thanh toán 56.000.000đ vào số tài khoản MB Bank 0983122334455 trước thứ Tư.",
+        "entities": [
+            {
+                "text": "Ngô Bá Khá",
+                "label": "PERSON"
+            },
+            {
+                "text": "56.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0983122334455",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình debug lỗi 500 trên srv-auth-03.corp.local khi dùng JWT secret Jwt@Sec3007! nhé.",
+        "entities": [
+            {
+                "text": "srv-auth-03.corp.local",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Jwt@Sec3007!",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Dịch sang tiếng Anh đoạn giới thiệu Sản phẩm DroneMap_VN, nhớ bỏ chi tiết ngân sách R&D 4,5 triệu USD của ông Đỗ Mỹ Linh.",
+        "entities": [
+            {
+                "text": "Sản phẩm DroneMap_VN",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "4,5 triệu USD",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Đỗ Mỹ Linh",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Lý Hùng (CCCD 079170009988) ở 120 Cách Mạng Tháng 8, Quận 3, TP.HCM muốn chuyển 160 triệu vào TK ACB 323456789.",
+        "entities": [
+            {
+                "text": "Lý Hùng",
+                "label": "PERSON"
+            },
+            {
+                "text": "079170009988",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "120 Cách Mạng Tháng 8, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "160 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "323456789",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết câu lệnh curl kiểm tra Elasticsearch tại 10.132.3.16:9200 dùng pass El@stic3008 để xem index của Hệ thống MetricHub.",
+        "entities": [
+            {
+                "text": "10.132.3.16:9200",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "El@stic3008",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Hệ thống MetricHub",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Phan Như Thảo gửi mã số thuế 8223948576 để làm thủ tục nhận thù lao 26.000.000 VNĐ qua STK VPBank 43456789101.",
+        "entities": [
+            {
+                "text": "Phan Như Thảo",
+                "label": "PERSON"
+            },
+            {
+                "text": "8223948576",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "26.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "43456789101",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao kết nối MySQL tới 10.132.3.17:3306 bằng mật khẩu MySql@3009 bị lỗi timeout?",
+        "entities": [
+            {
+                "text": "10.132.3.17:3306",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "MySql@3009",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn hợp đồng thuê văn phòng tại 140 Điện Biên Phủ, Bình Thạnh, TP.HCM giá 105.000.000 VNĐ/tháng với ông Trương Quỳnh Anh.",
+        "entities": [
+            {
+                "text": "140 Điện Biên Phủ, Bình Thạnh, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "105.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Trương Quỳnh Anh",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Nhờ bạn tóm tắt Tài liệu Định giá Công ty 2027 mà anh Trịnh Kim Chi vừa gửi lên server docs-03.internal.vn.",
+        "entities": [
+            {
+                "text": "Tài liệu Định giá Công ty 2027",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Trịnh Kim Chi",
+                "label": "PERSON"
+            },
+            {
+                "text": "docs-03.internal.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần test gửi tin nhắn Slack bằng token xoxb-3010-aabbccdd trên host 10.132.3.18:8081 cho Dự án Cygnus_V3.",
+        "entities": [
+            {
+                "text": "xoxb-3010-aabbccdd",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "10.132.3.18:8081",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Dự án Cygnus_V3",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Dương Cẩm Lynh (hộ chiếu B3029384) đề nghị thanh toán 4.100 USD vào tài khoản Sacombank 060130293847.",
+        "entities": [
+            {
+                "text": "Dương Cẩm Lynh",
+                "label": "PERSON"
+            },
+            {
+                "text": "B3029384",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "4.100 USD",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "060130293847",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp tôi file cấu hình RabbitMQ ở amqp://10.132.3.19:5672 với mật khẩu RabPass#3011 nhé.",
+        "entities": [
+            {
+                "text": "amqp://10.132.3.19:5672",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "RabPass#3011",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Mai Tài Phến ở 43 Bà Triệu, Hoàn Kiếm, Hà Nội hỏi xem ngân sách 700 triệu cho Dự án Lyra_X đã duyệt chưa.",
+        "entities": [
+            {
+                "text": "Mai Tài Phến",
+                "label": "PERSON"
+            },
+            {
+                "text": "43 Bà Triệu, Hoàn Kiếm, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "700 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Lyra_X",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết hàm Python mask số TK TPBank 03234567890 của anh Lương Bích Hữu trước khi lưu vào db-audit3.corp.vn.",
+        "entities": [
+            {
+                "text": "03234567890",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Lương Bích Hữu",
+                "label": "PERSON"
+            },
+            {
+                "text": "db-audit3.corp.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Tạ Quang Thắng bảo giữ bí mật Bảng giá Sỉ Quý 4 và không chia sẻ key sk-proj-3012eeffgg ra ngoài.",
+        "entities": [
+            {
+                "text": "Tạ Quang Thắng",
+                "label": "PERSON"
+            },
+            {
+                "text": "Bảng giá Sỉ Quý 4",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "sk-proj-3012eeffgg",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn giấy ủy quyền cho anh Chu Mạnh Trinh (CCCD 001084003344) đến làm việc tại 65 Trần Phú, Đà Lạt.",
+        "entities": [
+            {
+                "text": "Chu Mạnh Trinh",
+                "label": "PERSON"
+            },
+            {
+                "text": "001084003344",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "65 Trần Phú, Đà Lạt",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao kết nối FTP tới ftp://10.132.3.20:21 bằng pass FtpSec@3013 lại bị ngắt khi tải file của Hệ thống Stock_V4?",
+        "entities": [
+            {
+                "text": "ftp://10.132.3.20:21",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "FtpSec@3013",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Hệ thống Stock_V4",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Lâm Chi Khanh báo chưa nhận được 21.000.000đ tiền lương chuyển vào STK Agribank 1500205302938.",
+        "entities": [
+            {
+                "text": "Lâm Chi Khanh",
+                "label": "PERSON"
+            },
+            {
+                "text": "21.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "1500205302938",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình sửa lỗi 401 khi gọi AWS S3 từ 10.132.3.21:8080 bằng secret key AwsSec_3014hhii.",
+        "entities": [
+            {
+                "text": "10.132.3.21:8080",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "AwsSec_3014hhii",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Hà Tăng (MST 8324958671) yêu cầu xuất hóa đơn cho hợp đồng 510 triệu tại 87 Pasteur, Quận 1, TP.HCM.",
+        "entities": [
+            {
+                "text": "Hà Tăng",
+                "label": "PERSON"
+            },
+            {
+                "text": "8324958671",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "510 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "87 Pasteur, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Viết script backup ClickHouse tại 10.132.3.22:8123 dùng mật khẩu ChPass#3015 cho Dự án Galaxy_2027.",
+        "entities": [
+            {
+                "text": "10.132.3.22:8123",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "ChPass#3015",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Galaxy_2027",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email xác nhận anh Cao Lâm Viên đã chuyển 115.000.000 VNĐ vào số TK HDBank 045704070030293.",
+        "entities": [
+            {
+                "text": "Cao Lâm Viên",
+                "label": "PERSON"
+            },
+            {
+                "text": "115.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "045704070030293",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp tôi cấu hình Vault tại https://vault-03.corp.vn:8200 với token hvs.3016jjkkllmm.",
+        "entities": [
+            {
+                "text": "https://vault-03.corp.vn:8200",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "hvs.3016jjkkllmm",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Nghiêm Thị Nga ở 109 Lê Duẩn, Hải Châu, Đà Nẵng đang cần đối chiếu Báo cáo Công nợ Q3 trị giá 3,1 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Nghiêm Thị Nga",
+                "label": "PERSON"
+            },
+            {
+                "text": "109 Lê Duẩn, Hải Châu, Đà Nẵng",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "Báo cáo Công nợ Q3",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "3,1 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao kết nối Oracle tới 10.132.3.23:1521/ORCL bằng mật khẩu OraKey@3017 lại bị lỗi?",
+        "entities": [
+            {
+                "text": "10.132.3.23:1521/ORCL",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "OraKey@3017",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Quách Ngọc Tuyên (CMND 024302938) muốn nhận thưởng 36 triệu qua tài khoản VIB 601704060302938.",
+        "entities": [
+            {
+                "text": "Quách Ngọc Tuyên",
+                "label": "PERSON"
+            },
+            {
+                "text": "024302938",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "36 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "601704060302938",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình tối ưu query trên sql-prod-03.corp.local:1433 cho Hệ thống HR_Cloud_V4 với pass SqlPass!3018.",
+        "entities": [
+            {
+                "text": "sql-prod-03.corp.local:1433",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Hệ thống HR_Cloud_V4",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "SqlPass!3018",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết thư cảm ơn ông Từ Thức tại 121 Hai Bà Trưng, Quận 3, TP.HCM đã đầu tư 7 tỷ đồng vào công ty.",
+        "entities": [
+            {
+                "text": "Từ Thức",
+                "label": "PERSON"
+            },
+            {
+                "text": "121 Hai Bà Trưng, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "7 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Tô Hiệu (hộ chiếu C4039485) cần đổi nhận lương 47 triệu sang STK SHB 1003029384.",
+        "entities": [
+            {
+                "text": "Tô Hiệu",
+                "label": "PERSON"
+            },
+            {
+                "text": "C4039485",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "47 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "1003029384",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình dán log lỗi của Dự án Meteor lên đây: Connection refused to 10.132.3.24:9092, token=kfk_3019nnoo.",
+        "entities": [
+            {
+                "text": "Dự án Meteor",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "10.132.3.24:9092",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "kfk_3019nnoo",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Mạc Đĩnh Chi yêu cầu cập nhật Kế hoạch Mở rộng 2030 với ngân sách dự kiến 24 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Mạc Đĩnh Chi",
+                "label": "PERSON"
+            },
+            {
+                "text": "Kế hoạch Mở rộng 2030",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "24 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng La Văn Cầu (CCCD 079087003029) ở 144 Võ Thị Sáu, Quận 3, TP.HCM đã chuyển 28.000.000đ vào TK OCB 0012100030293001.",
+        "entities": [
+            {
+                "text": "La Văn Cầu",
+                "label": "PERSON"
+            },
+            {
+                "text": "079087003029",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "144 Võ Thị Sáu, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "28.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0012100030293001",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp mình đoạn code gọi SendGrid dùng key SG.3020ppqqrrss trên server mail-03.corp.vn nhé.",
+        "entities": [
+            {
+                "text": "SG.3020ppqqrrss",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "mail-03.corp.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Anh Phùng Hưng (MST 8425968712) hỏi khoản thanh toán 78 triệu qua STK MSB 03001013029384 đã đi chưa.",
+        "entities": [
+            {
+                "text": "Phùng Hưng",
+                "label": "PERSON"
+            },
+            {
+                "text": "8425968712",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "78 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "03001013029384",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao MinIO tại 10.132.3.25:9000 báo lỗi sai secret Minio@3021ttuu khi đồng bộ ảnh của Sản phẩm Vision_V4?",
+        "entities": [
+            {
+                "text": "10.132.3.25:9000",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Minio@3021ttuu",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Sản phẩm Vision_V4",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "ChatGPT xem giúp mình lỗi kết nối Redis tại 10.133.4.10:6379 bằng mật khẩu R3d1s!Delta04 cho Dự án Cerberus nhé.",
+        "entities": [
+            {
+                "text": "10.133.4.10:6379",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "R3d1s!Delta04",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Cerberus",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email mời nhận việc cho bạn Nguyễn Tiến Linh ở 35 Hoàng Hoa Thám, Bình Thạnh, TP.HCM, mức lương 56.000.000 VNĐ.",
+        "entities": [
+            {
+                "text": "Nguyễn Tiến Linh",
+                "label": "PERSON"
+            },
+            {
+                "text": "35 Hoàng Hoa Thám, Bình Thạnh, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "56.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Trần Đỗ Quyên (CCCD 049200003344) yêu cầu cập nhật STK VCB 0071004455668 để nhận thưởng 40 triệu đồng.",
+        "entities": [
+            {
+                "text": "Trần Đỗ Quyên",
+                "label": "PERSON"
+            },
+            {
+                "text": "049200003344",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "0071004455668",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "40 triệu đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao gọi API trên https://api-04.corp.vn:8443 bằng token tok_live_4001aabb lại báo 401 trên Hệ thống CoreFin_V5?",
+        "entities": [
+            {
+                "text": "https://api-04.corp.vn:8443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "tok_live_4001aabb",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Hệ thống CoreFin_V5",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Tóm tắt giúp tôi Báo cáo Doanh số Tây Nguyên 2026 mà sếp Lê Tấn Tài vừa gửi, tổng doanh thu đạt 29 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Báo cáo Doanh số Tây Nguyên 2026",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Lê Tấn Tài",
+                "label": "PERSON"
+            },
+            {
+                "text": "29 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết script Python truy vấn PostgreSQL ở 10.133.4.11:5432 với pass PgUser@4002 để xuất báo cáo nhân sự.",
+        "entities": [
+            {
+                "text": "10.133.4.11:5432",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "PgUser@4002",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Phạm Quỳnh Anh có hộ chiếu C4029384, địa chỉ 92 Lê Thánh Tôn, Quận 1, TP.HCM muốn ký hợp đồng 2,2 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Phạm Quỳnh Anh",
+                "label": "PERSON"
+            },
+            {
+                "text": "C4029384",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "92 Lê Thánh Tôn, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "2,2 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sửa giúp mình lỗi SSH vào ssh://ops@10.133.4.12 bằng mật khẩu OpsKey#4003 để kiểm tra log Dự án Chimera.",
+        "entities": [
+            {
+                "text": "ssh://ops@10.133.4.12",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "OpsKey#4003",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Chimera",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Đặng Thái Sơn (MST 8132938475) cần xác nhận khoản tạm ứng 24.500.000đ đã chuyển vào TK Techcombank 19034029384756.",
+        "entities": [
+            {
+                "text": "Đặng Thái Sơn",
+                "label": "PERSON"
+            },
+            {
+                "text": "8132938475",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "24.500.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "19034029384756",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra cấu hình Nginx trên 10.133.4.13:443 xem tại sao header X-API-Key: key_prod_4004ccdd bị lỗi 403.",
+        "entities": [
+            {
+                "text": "10.133.4.13:443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "key_prod_4004ccdd",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết thư mời hợp tác gửi chị Vũ Hoàng Điệp tại 108 Nguyễn Văn Linh, Hải Châu, Đà Nẵng về gói tài trợ 310 triệu.",
+        "entities": [
+            {
+                "text": "Vũ Hoàng Điệp",
+                "label": "PERSON"
+            },
+            {
+                "text": "108 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "310 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần trích xuất dữ liệu từ mongodb://10.133.4.14:27017/users bằng mật khẩu Mongo#4005 cho Tài liệu Chiến lược Marketing.",
+        "entities": [
+            {
+                "text": "mongodb://10.133.4.14:27017/users",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Mongo#4005",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Tài liệu Chiến lược Marketing",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Bùi Xuân Huấn duyệt chi 920 triệu từ STK BIDV 12010004029384 để nâng cấp server cho Hệ thống DataFlow.",
+        "entities": [
+            {
+                "text": "Bùi Xuân Huấn",
+                "label": "PERSON"
+            },
+            {
+                "text": "920 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "12010004029384",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Hệ thống DataFlow",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Hoàng Oanh (CMND 028987654) ở 119 Láng Hạ, Đống Đa, Hà Nội nhờ làm giấy xác nhận lương 39.000.000 VNĐ.",
+        "entities": [
+            {
+                "text": "Hoàng Oanh",
+                "label": "PERSON"
+            },
+            {
+                "text": "028987654",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "119 Láng Hạ, Đống Đa, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "39.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao Jenkins ở 10.133.4.15:8080 không kéo được code bằng token glpat-4006eeff1122 cho Dự án Behemoth?",
+        "entities": [
+            {
+                "text": "10.133.4.15:8080",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "glpat-4006eeff1122",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Behemoth",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email nhắc anh Ngô Kiến Quốc thanh toán 61.000.000đ vào số tài khoản MB Bank 0984122334455 trước thứ Năm.",
+        "entities": [
+            {
+                "text": "Ngô Kiến Quốc",
+                "label": "PERSON"
+            },
+            {
+                "text": "61.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0984122334455",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình debug lỗi 500 trên srv-auth-04.corp.local khi dùng JWT secret Jwt@Sec4007! nhé.",
+        "entities": [
+            {
+                "text": "srv-auth-04.corp.local",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Jwt@Sec4007!",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Dịch sang tiếng Anh đoạn giới thiệu Sản phẩm RoboPick_VN, nhớ bỏ chi tiết ngân sách R&D 5 triệu USD của ông Đỗ Quang Hiển.",
+        "entities": [
+            {
+                "text": "Sản phẩm RoboPick_VN",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "5 triệu USD",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Đỗ Quang Hiển",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Lý Tiểu Long (CCCD 079168009988) ở 130 Cách Mạng Tháng 8, Quận 3, TP.HCM muốn chuyển 180 triệu vào TK ACB 423456789.",
+        "entities": [
+            {
+                "text": "Lý Tiểu Long",
+                "label": "PERSON"
+            },
+            {
+                "text": "079168009988",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "130 Cách Mạng Tháng 8, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "180 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "423456789",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết câu lệnh curl kiểm tra Elasticsearch tại 10.133.4.16:9200 dùng pass El@stic4008 để xem index của Hệ thống AlertHub.",
+        "entities": [
+            {
+                "text": "10.133.4.16:9200",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "El@stic4008",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Hệ thống AlertHub",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Phan Hiển gửi mã số thuế 8233948576 để làm thủ tục nhận thù lao 28.000.000 VNĐ qua STK VPBank 53456789101.",
+        "entities": [
+            {
+                "text": "Phan Hiển",
+                "label": "PERSON"
+            },
+            {
+                "text": "8233948576",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "28.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "53456789101",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao kết nối MySQL tới 10.133.4.17:3306 bằng mật khẩu MySql@4009 bị lỗi timeout?",
+        "entities": [
+            {
+                "text": "10.133.4.17:3306",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "MySql@4009",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn hợp đồng thuê văn phòng tại 150 Điện Biên Phủ, Bình Thạnh, TP.HCM giá 115.000.000 VNĐ/tháng với ông Trương Gia Bình.",
+        "entities": [
+            {
+                "text": "150 Điện Biên Phủ, Bình Thạnh, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "115.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Trương Gia Bình",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Nhờ bạn tóm tắt Tài liệu Định giá Dự án 2027 mà anh Trịnh Văn Quyết vừa gửi lên server docs-04.internal.vn.",
+        "entities": [
+            {
+                "text": "Tài liệu Định giá Dự án 2027",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Trịnh Văn Quyết",
+                "label": "PERSON"
+            },
+            {
+                "text": "docs-04.internal.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần test gửi tin nhắn Slack bằng token xoxb-4010-aabbccdd trên host 10.133.4.18:8081 cho Dự án Draco_V3.",
+        "entities": [
+            {
+                "text": "xoxb-4010-aabbccdd",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "10.133.4.18:8081",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Dự án Draco_V3",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Dương Công Minh (hộ chiếu B4029384) đề nghị thanh toán 4.500 USD vào tài khoản Sacombank 060140293847.",
+        "entities": [
+            {
+                "text": "Dương Công Minh",
+                "label": "PERSON"
+            },
+            {
+                "text": "B4029384",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "4.500 USD",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "060140293847",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp tôi file cấu hình RabbitMQ ở amqp://10.133.4.19:5672 với mật khẩu RabPass#4011 nhé.",
+        "entities": [
+            {
+                "text": "amqp://10.133.4.19:5672",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "RabPass#4011",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Mai Kiều Liên ở 53 Bà Triệu, Hoàn Kiếm, Hà Nội hỏi xem ngân sách 750 triệu cho Dự án Hydra_X đã duyệt chưa.",
+        "entities": [
+            {
+                "text": "Mai Kiều Liên",
+                "label": "PERSON"
+            },
+            {
+                "text": "53 Bà Triệu, Hoàn Kiếm, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "750 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Hydra_X",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết hàm Python mask số TK TPBank 04234567890 của anh Lương Hoàng Anh trước khi lưu vào db-audit4.corp.vn.",
+        "entities": [
+            {
+                "text": "04234567890",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Lương Hoàng Anh",
+                "label": "PERSON"
+            },
+            {
+                "text": "db-audit4.corp.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Tạ Duy Anh bảo giữ bí mật Bảng giá Sỉ Năm 2027 và không chia sẻ key sk-proj-4012eeffgg ra ngoài.",
+        "entities": [
+            {
+                "text": "Tạ Duy Anh",
+                "label": "PERSON"
+            },
+            {
+                "text": "Bảng giá Sỉ Năm 2027",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "sk-proj-4012eeffgg",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn giấy ủy quyền cho anh Chu Bá Thông (CCCD 001085003344) đến làm việc tại 75 Trần Phú, Quy Nhơn.",
+        "entities": [
+            {
+                "text": "Chu Bá Thông",
+                "label": "PERSON"
+            },
+            {
+                "text": "001085003344",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "75 Trần Phú, Quy Nhơn",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao kết nối FTP tới ftp://10.133.4.20:21 bằng pass FtpSec@4013 lại bị ngắt khi tải file của Hệ thống Ship_V4?",
+        "entities": [
+            {
+                "text": "ftp://10.133.4.20:21",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "FtpSec@4013",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Hệ thống Ship_V4",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Lâm Trường báo chưa nhận được 24.000.000đ tiền lương chuyển vào STK Agribank 1500205402938.",
+        "entities": [
+            {
+                "text": "Lâm Trường",
+                "label": "PERSON"
+            },
+            {
+                "text": "24.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "1500205402938",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình sửa lỗi 401 khi gọi AWS S3 từ 10.133.4.21:8080 bằng secret key AwsSec_4014hhii.",
+        "entities": [
+            {
+                "text": "10.133.4.21:8080",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "AwsSec_4014hhii",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Hà Kiều Oanh (MST 8334958671) yêu cầu xuất hóa đơn cho hợp đồng 540 triệu tại 97 Pasteur, Quận 1, TP.HCM.",
+        "entities": [
+            {
+                "text": "Hà Kiều Oanh",
+                "label": "PERSON"
+            },
+            {
+                "text": "8334958671",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "540 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "97 Pasteur, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Viết script backup ClickHouse tại 10.133.4.22:8123 dùng mật khẩu ChPass#4015 cho Dự án Comet_2027.",
+        "entities": [
+            {
+                "text": "10.133.4.22:8123",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "ChPass#4015",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Comet_2027",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email xác nhận anh Cao Bá Quát đã chuyển 125.000.000 VNĐ vào số TK HDBank 045704070040293.",
+        "entities": [
+            {
+                "text": "Cao Bá Quát",
+                "label": "PERSON"
+            },
+            {
+                "text": "125.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "045704070040293",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp tôi cấu hình Vault tại https://vault-04.corp.vn:8200 với token hvs.4016jjkkllmm.",
+        "entities": [
+            {
+                "text": "https://vault-04.corp.vn:8200",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "hvs.4016jjkkllmm",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Nghiêm Xuân Yêm ở 119 Lê Duẩn, Hải Châu, Đà Nẵng đang cần đối chiếu Báo cáo Công nợ Q4 trị giá 3,5 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Nghiêm Xuân Yêm",
+                "label": "PERSON"
+            },
+            {
+                "text": "119 Lê Duẩn, Hải Châu, Đà Nẵng",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "Báo cáo Công nợ Q4",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "3,5 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao kết nối Oracle tới 10.133.4.23:1521/ORCL bằng mật khẩu OraKey@4017 lại bị lỗi?",
+        "entities": [
+            {
+                "text": "10.133.4.23:1521/ORCL",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "OraKey@4017",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Quách Tĩnh (CMND 024402938) muốn nhận thưởng 38 triệu qua tài khoản VIB 601704060402938.",
+        "entities": [
+            {
+                "text": "Quách Tĩnh",
+                "label": "PERSON"
+            },
+            {
+                "text": "024402938",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "38 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "601704060402938",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình tối ưu query trên sql-prod-04.corp.local:1433 cho Hệ thống HR_Cloud_V5 với pass SqlPass!4018.",
+        "entities": [
+            {
+                "text": "sql-prod-04.corp.local:1433",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Hệ thống HR_Cloud_V5",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "SqlPass!4018",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết thư cảm ơn ông Từ Đạo Hạnh tại 131 Hai Bà Trưng, Quận 3, TP.HCM đã đầu tư 8 tỷ đồng vào công ty.",
+        "entities": [
+            {
+                "text": "Từ Đạo Hạnh",
+                "label": "PERSON"
+            },
+            {
+                "text": "131 Hai Bà Trưng, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "8 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Tô Hoài (hộ chiếu C5039485) cần đổi nhận lương 50 triệu sang STK SHB 1004029384.",
+        "entities": [
+            {
+                "text": "Tô Hoài",
+                "label": "PERSON"
+            },
+            {
+                "text": "C5039485",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "50 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "1004029384",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình dán log lỗi của Dự án Asteroid lên đây: Connection refused to 10.133.4.24:9092, token=kfk_4019nnoo.",
+        "entities": [
+            {
+                "text": "Dự án Asteroid",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "10.133.4.24:9092",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "kfk_4019nnoo",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Mạc Thiên Tứ yêu cầu cập nhật Kế hoạch Mở rộng 2031 với ngân sách dự kiến 28 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Mạc Thiên Tứ",
+                "label": "PERSON"
+            },
+            {
+                "text": "Kế hoạch Mở rộng 2031",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "28 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng La Sát (CCCD 079087004029) ở 154 Võ Thị Sáu, Quận 3, TP.HCM đã chuyển 31.000.000đ vào TK OCB 0012100040293001.",
+        "entities": [
+            {
+                "text": "La Sát",
+                "label": "PERSON"
+            },
+            {
+                "text": "079087004029",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "154 Võ Thị Sáu, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "31.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0012100040293001",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp mình đoạn code gọi SendGrid dùng key SG.4020ppqqrrss trên server mail-04.corp.vn nhé.",
+        "entities": [
+            {
+                "text": "SG.4020ppqqrrss",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "mail-04.corp.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Anh Phùng Quán (MST 8435968712) hỏi khoản thanh toán 84 triệu qua STK MSB 03001014029384 đã đi chưa.",
+        "entities": [
+            {
+                "text": "Phùng Quán",
+                "label": "PERSON"
+            },
+            {
+                "text": "8435968712",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "84 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "03001014029384",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao MinIO tại 10.133.4.25:9000 báo lỗi sai secret Minio@4021ttuu khi đồng bộ ảnh của Sản phẩm Vision_V5?",
+        "entities": [
+            {
+                "text": "10.133.4.25:9000",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Minio@4021ttuu",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Sản phẩm Vision_V5",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "ChatGPT xem giúp mình lỗi kết nối Redis tại 10.134.5.10:6379 bằng mật khẩu R3d1s!Epsilon05 cho Dự án Minotaur nhé.",
+        "entities": [
+            {
+                "text": "10.134.5.10:6379",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "R3d1s!Epsilon05",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Minotaur",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email mời nhận việc cho bạn Nguyễn Hoàng Đức ở 45 Hoàng Hoa Thám, Hải Châu, Đà Nẵng, mức lương 60.000.000 VNĐ.",
+        "entities": [
+            {
+                "text": "Nguyễn Hoàng Đức",
+                "label": "PERSON"
+            },
+            {
+                "text": "45 Hoàng Hoa Thám, Hải Châu, Đà Nẵng",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "60.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Trần Thanh Tâm (CCCD 049200004455) yêu cầu cập nhật STK VCB 0071005566779 để nhận thưởng 45 triệu đồng.",
+        "entities": [
+            {
+                "text": "Trần Thanh Tâm",
+                "label": "PERSON"
+            },
+            {
+                "text": "049200004455",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "0071005566779",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "45 triệu đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao gọi API trên https://api-05.corp.vn:8443 bằng token tok_live_5001aabb lại báo 401 trên Hệ thống CoreFin_V6?",
+        "entities": [
+            {
+                "text": "https://api-05.corp.vn:8443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "tok_live_5001aabb",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Hệ thống CoreFin_V6",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Tóm tắt giúp tôi Báo cáo Doanh số Đông Nam Bộ 2026 mà sếp Lê Văn Tám vừa gửi, tổng doanh thu đạt 64 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Báo cáo Doanh số Đông Nam Bộ 2026",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Lê Văn Tám",
+                "label": "PERSON"
+            },
+            {
+                "text": "64 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết script Python truy vấn PostgreSQL ở 10.134.5.11:5432 với pass PgUser@5002 để xuất báo cáo thuế.",
+        "entities": [
+            {
+                "text": "10.134.5.11:5432",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "PgUser@5002",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Phạm Băng Băng có hộ chiếu C5029384, địa chỉ 102 Lê Thánh Tôn, Quận 1, TP.HCM muốn ký hợp đồng 2,9 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Phạm Băng Băng",
+                "label": "PERSON"
+            },
+            {
+                "text": "C5029384",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "102 Lê Thánh Tôn, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "2,9 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sửa giúp mình lỗi SSH vào ssh://ops@10.134.5.12 bằng mật khẩu OpsKey#5003 để kiểm tra log Dự án Cyclops.",
+        "entities": [
+            {
+                "text": "ssh://ops@10.134.5.12",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "OpsKey#5003",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Cyclops",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Đặng Tiểu Bình (MST 8142938475) cần xác nhận khoản tạm ứng 27.500.000đ đã chuyển vào TK Techcombank 19035029384756.",
+        "entities": [
+            {
+                "text": "Đặng Tiểu Bình",
+                "label": "PERSON"
+            },
+            {
+                "text": "8142938475",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "27.500.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "19035029384756",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra cấu hình Nginx trên 10.134.5.13:443 xem tại sao header X-API-Key: key_prod_5004ccdd bị lỗi 403.",
+        "entities": [
+            {
+                "text": "10.134.5.13:443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "key_prod_5004ccdd",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết thư mời hợp tác gửi chị Vũ Ngọc Anh tại 118 Nguyễn Văn Linh, Hải Châu, Đà Nẵng về gói tài trợ 340 triệu.",
+        "entities": [
+            {
+                "text": "Vũ Ngọc Anh",
+                "label": "PERSON"
+            },
+            {
+                "text": "118 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "340 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần trích xuất dữ liệu từ mongodb://10.134.5.14:27017/payments bằng mật khẩu Mongo#5005 cho Tài liệu Chiến lược Đầu tư.",
+        "entities": [
+            {
+                "text": "mongodb://10.134.5.14:27017/payments",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Mongo#5005",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Tài liệu Chiến lược Đầu tư",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Bùi Công Nam duyệt chi 960 triệu từ STK BIDV 12010005029384 để nâng cấp server cho Hệ thống DataStream.",
+        "entities": [
+            {
+                "text": "Bùi Công Nam",
+                "label": "PERSON"
+            },
+            {
+                "text": "960 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "12010005029384",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Hệ thống DataStream",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Hoàng Thùy (CMND 029987654) ở 129 Láng Hạ, Đống Đa, Hà Nội nhờ làm giấy xác nhận lương 42.000.000 VNĐ.",
+        "entities": [
+            {
+                "text": "Hoàng Thùy",
+                "label": "PERSON"
+            },
+            {
+                "text": "029987654",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "129 Láng Hạ, Đống Đa, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "42.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao Jenkins ở 10.134.5.15:8080 không kéo được code bằng token glpat-5006eeff1122 cho Dự án Gargoyle?",
+        "entities": [
+            {
+                "text": "10.134.5.15:8080",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "glpat-5006eeff1122",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Gargoyle",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email nhắc anh Ngô Thế Lân thanh toán 65.000.000đ vào số tài khoản MB Bank 0985122334455 trước thứ Sáu.",
+        "entities": [
+            {
+                "text": "Ngô Thế Lân",
+                "label": "PERSON"
+            },
+            {
+                "text": "65.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0985122334455",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình debug lỗi 500 trên srv-auth-05.corp.local khi dùng JWT secret Jwt@Sec5007! nhé.",
+        "entities": [
+            {
+                "text": "srv-auth-05.corp.local",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Jwt@Sec5007!",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Dịch sang tiếng Anh đoạn giới thiệu Sản phẩm BioScan_VN, nhớ bỏ chi tiết ngân sách R&D 5,5 triệu USD của ông Đỗ Mười.",
+        "entities": [
+            {
+                "text": "Sản phẩm BioScan_VN",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "5,5 triệu USD",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Đỗ Mười",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Lý Công Uẩn (CCCD 079165009988) ở 140 Cách Mạng Tháng 8, Quận 3, TP.HCM muốn chuyển 200 triệu vào TK ACB 523456789.",
+        "entities": [
+            {
+                "text": "Lý Công Uẩn",
+                "label": "PERSON"
+            },
+            {
+                "text": "079165009988",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "140 Cách Mạng Tháng 8, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "200 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "523456789",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết câu lệnh curl kiểm tra Elasticsearch tại 10.134.5.16:9200 dùng pass El@stic5008 để xem index của Hệ thống MonitorHub.",
+        "entities": [
+            {
+                "text": "10.134.5.16:9200",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "El@stic5008",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Hệ thống MonitorHub",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Phan Đinh Tùng gửi mã số thuế 8243948576 để làm thủ tục nhận thù lao 31.000.000 VNĐ qua STK VPBank 63456789101.",
+        "entities": [
+            {
+                "text": "Phan Đinh Tùng",
+                "label": "PERSON"
+            },
+            {
+                "text": "8243948576",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "31.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "63456789101",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao kết nối MySQL tới 10.134.5.17:3306 bằng mật khẩu MySql@5009 bị lỗi timeout?",
+        "entities": [
+            {
+                "text": "10.134.5.17:3306",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "MySql@5009",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn hợp đồng thuê văn phòng tại 160 Điện Biên Phủ, Bình Thạnh, TP.HCM giá 125.000.000 VNĐ/tháng với ông Trương Định.",
+        "entities": [
+            {
+                "text": "160 Điện Biên Phủ, Bình Thạnh, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "125.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Trương Định",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Nhờ bạn tóm tắt Tài liệu Định giá Cổ phiếu 2027 mà anh Trịnh Hoài Đức vừa gửi lên server docs-05.internal.vn.",
+        "entities": [
+            {
+                "text": "Tài liệu Định giá Cổ phiếu 2027",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Trịnh Hoài Đức",
+                "label": "PERSON"
+            },
+            {
+                "text": "docs-05.internal.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần test gửi tin nhắn Slack bằng token xoxb-5010-aabbccdd trên host 10.134.5.18:8081 cho Dự án Perseus_V3.",
+        "entities": [
+            {
+                "text": "xoxb-5010-aabbccdd",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "10.134.5.18:8081",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Dự án Perseus_V3",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Dương Quảng Hàm (hộ chiếu B5029384) đề nghị thanh toán 4.900 USD vào tài khoản Sacombank 060150293847.",
+        "entities": [
+            {
+                "text": "Dương Quảng Hàm",
+                "label": "PERSON"
+            },
+            {
+                "text": "B5029384",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "4.900 USD",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "060150293847",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp tôi file cấu hình RabbitMQ ở amqp://10.134.5.19:5672 với mật khẩu RabPass#5011 nhé.",
+        "entities": [
+            {
+                "text": "amqp://10.134.5.19:5672",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "RabPass#5011",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Mai Hắc Đế ở 63 Bà Triệu, Hoàn Kiếm, Hà Nội hỏi xem ngân sách 800 triệu cho Dự án Centaur_X đã duyệt chưa.",
+        "entities": [
+            {
+                "text": "Mai Hắc Đế",
+                "label": "PERSON"
+            },
+            {
+                "text": "63 Bà Triệu, Hoàn Kiếm, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "800 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Centaur_X",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết hàm Python mask số TK TPBank 05234567890 của anh Lương Ngọc Quyến trước khi lưu vào db-audit5.corp.vn.",
+        "entities": [
+            {
+                "text": "05234567890",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Lương Ngọc Quyến",
+                "label": "PERSON"
+            },
+            {
+                "text": "db-audit5.corp.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Tạ Hiện bảo giữ bí mật Bảng giá Sỉ Năm 2028 và không chia sẻ key sk-proj-5012eeffgg ra ngoài.",
+        "entities": [
+            {
+                "text": "Tạ Hiện",
+                "label": "PERSON"
+            },
+            {
+                "text": "Bảng giá Sỉ Năm 2028",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "sk-proj-5012eeffgg",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn giấy ủy quyền cho anh Chu Huy Mân (CCCD 001086003344) đến làm việc tại 85 Trần Phú, Pleiku.",
+        "entities": [
+            {
+                "text": "Chu Huy Mân",
+                "label": "PERSON"
+            },
+            {
+                "text": "001086003344",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "85 Trần Phú, Pleiku",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao kết nối FTP tới ftp://10.134.5.20:21 bằng pass FtpSec@5013 lại bị ngắt khi tải file của Hệ thống Track_V4?",
+        "entities": [
+            {
+                "text": "ftp://10.134.5.20:21",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "FtpSec@5013",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Hệ thống Track_V4",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Lâm Hùng báo chưa nhận được 27.000.000đ tiền lương chuyển vào STK Agribank 1500205502938.",
+        "entities": [
+            {
+                "text": "Lâm Hùng",
+                "label": "PERSON"
+            },
+            {
+                "text": "27.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "1500205502938",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình sửa lỗi 401 khi gọi AWS S3 từ 10.134.5.21:8080 bằng secret key AwsSec_5014hhii.",
+        "entities": [
+            {
+                "text": "10.134.5.21:8080",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "AwsSec_5014hhii",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Hà Nội (MST 8344958671) yêu cầu xuất hóa đơn cho hợp đồng 580 triệu tại 107 Pasteur, Quận 1, TP.HCM.",
+        "entities": [
+            {
+                "text": "8344958671",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "580 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "107 Pasteur, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Viết script backup ClickHouse tại 10.134.5.22:8123 dùng mật khẩu ChPass#5015 cho Dự án Eclipse_2027.",
+        "entities": [
+            {
+                "text": "10.134.5.22:8123",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "ChPass#5015",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Eclipse_2027",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email xác nhận anh Cao Thắng đã chuyển 135.000.000 VNĐ vào số TK HDBank 045704070050293.",
+        "entities": [
+            {
+                "text": "Cao Thắng",
+                "label": "PERSON"
+            },
+            {
+                "text": "135.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "045704070050293",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp tôi cấu hình Vault tại https://vault-05.corp.vn:8200 với token hvs.5016jjkkllmm.",
+        "entities": [
+            {
+                "text": "https://vault-05.corp.vn:8200",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "hvs.5016jjkkllmm",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Nghiêm Kế Tổ ở 129 Lê Duẩn, Hải Châu, Đà Nẵng đang cần đối chiếu Báo cáo Công nợ Năm 2026 trị giá 4,2 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Nghiêm Kế Tổ",
+                "label": "PERSON"
+            },
+            {
+                "text": "129 Lê Duẩn, Hải Châu, Đà Nẵng",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "Báo cáo Công nợ Năm 2026",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "4,2 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao kết nối Oracle tới 10.134.5.23:1521/ORCL bằng mật khẩu OraKey@5017 lại bị lỗi?",
+        "entities": [
+            {
+                "text": "10.134.5.23:1521/ORCL",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "OraKey@5017",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Quách Phẩm Siêu (CMND 024502938) muốn nhận thưởng 42 triệu qua tài khoản VIB 601704060502938.",
+        "entities": [
+            {
+                "text": "Quách Phẩm Siêu",
+                "label": "PERSON"
+            },
+            {
+                "text": "024502938",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "42 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "601704060502938",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình tối ưu query trên sql-prod-05.corp.local:1433 cho Hệ thống HR_Cloud_V6 với pass SqlPass!5018.",
+        "entities": [
+            {
+                "text": "sql-prod-05.corp.local:1433",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Hệ thống HR_Cloud_V6",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "SqlPass!5018",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết thư cảm ơn ông Từ Minh tại 141 Hai Bà Trưng, Quận 3, TP.HCM đã đầu tư 9 tỷ đồng vào công ty.",
+        "entities": [
+            {
+                "text": "Từ Minh",
+                "label": "PERSON"
+            },
+            {
+                "text": "141 Hai Bà Trưng, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "9 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Tô Ngọc Vân (hộ chiếu C6039485) cần đổi nhận lương 53 triệu sang STK SHB 1005029384.",
+        "entities": [
+            {
+                "text": "Tô Ngọc Vân",
+                "label": "PERSON"
+            },
+            {
+                "text": "C6039485",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "53 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "1005029384",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình dán log lỗi của Dự án Supernova lên đây: Connection refused to 10.134.5.24:9092, token=kfk_5019nnoo.",
+        "entities": [
+            {
+                "text": "Dự án Supernova",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "10.134.5.24:9092",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "kfk_5019nnoo",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Mạc Cửu yêu cầu cập nhật Kế hoạch Mở rộng 2032 với ngân sách dự kiến 32 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Mạc Cửu",
+                "label": "PERSON"
+            },
+            {
+                "text": "Kế hoạch Mở rộng 2032",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "32 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng La Quán Trung (CCCD 079087005029) ở 164 Võ Thị Sáu, Quận 3, TP.HCM đã chuyển 34.000.000đ vào TK OCB 0012100050293001.",
+        "entities": [
+            {
+                "text": "La Quán Trung",
+                "label": "PERSON"
+            },
+            {
+                "text": "079087005029",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "164 Võ Thị Sáu, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "34.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0012100050293001",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp mình đoạn code gọi SendGrid dùng key SG.5020ppqqrrss trên server mail-05.corp.vn nhé.",
+        "entities": [
+            {
+                "text": "SG.5020ppqqrrss",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "mail-05.corp.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Anh Phùng Khoang (MST 8445968712) hỏi khoản thanh toán 89 triệu qua STK MSB 03001015029384 đã đi chưa.",
+        "entities": [
+            {
+                "text": "Phùng Khoang",
+                "label": "PERSON"
+            },
+            {
+                "text": "8445968712",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "89 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "03001015029384",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao MinIO tại 10.134.5.25:9000 báo lỗi sai secret Minio@5021ttuu khi đồng bộ ảnh của Sản phẩm Vision_V6?",
+        "entities": [
+            {
+                "text": "10.134.5.25:9000",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Minio@5021ttuu",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Sản phẩm Vision_V6",
+                "label": "INTERNAL"
+            }
+        ]
+    }
+]
