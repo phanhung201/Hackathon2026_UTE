@@ -1,0 +1,716 @@
+[
+    {
+        "text": "Tóm tắt giúp mình biên bản họp Ban Giám đốc hôm 05/06: ông Lương Hoàng Nam chốt tiếp tục đàm phán Dự án Orchid với giá dự kiến 85 tỷ đồng, hạn chốt điều khoản là 30/09.",
+        "entities": [
+            {
+                "text": "Lương Hoàng Nam",
+                "label": "PERSON"
+            },
+            {
+                "text": "Dự án Orchid",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "85 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email gửi bà Ngô Thị Thanh Vân, yêu cầu chuyển 8,5 tỷ đồng tiền cọc vào tài khoản escrow 1903456789012 tại Techcombank trước thứ Sáu.",
+        "entities": [
+            {
+                "text": "Ngô Thị Thanh Vân",
+                "label": "PERSON"
+            },
+            {
+                "text": "8,5 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "1903456789012",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết lại đoạn này cho trang trọng hơn: Dự án Sao Băng sẽ ra mắt ví điện tử Lạc Hồng Pay vào quý 4, ngân sách marketing giai đoạn đầu là 12 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Dự án Sao Băng",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Lạc Hồng Pay",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "12 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình lập bullet points từ biên bản BB-BGĐ-2026-009. Kế hoạch tinh giản nhân sự giai đoạn 2 dự kiến tiết kiệm 22 tỷ đồng/năm, chưa thông báo cho nhân viên.",
+        "entities": [
+            {
+                "text": "BB-BGĐ-2026-009",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "22 tỷ đồng/năm",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Ông Phan Quốc Bảo nhờ em làm slide về chiến lược thâm nhập thị trường Campuchia, tên mã Dự án Mekong Rise, vốn đầu tư 140 tỷ đồng. Gợi ý giúp em dàn ý 10 slide.",
+        "entities": [
+            {
+                "text": "Phan Quốc Bảo",
+                "label": "PERSON"
+            },
+            {
+                "text": "Dự án Mekong Rise",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "140 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Dịch sang tiếng Anh để gửi luật sư tư vấn: Tập đoàn dự kiến mua 51% cổ phần của công ty mục tiêu với giá 230 tỷ đồng, mã dự án là Project Falcon.",
+        "entities": [
+            {
+                "text": "230 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Project Falcon",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần checklist due diligence cho Dự án Lục Bảo, định giá sơ bộ 310 tỷ đồng, bên bán là bà Đoàn Thị Kim Oanh. Bạn liệt kê các hạng mục cần kiểm tra nhé.",
+        "entities": [
+            {
+                "text": "Dự án Lục Bảo",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "310 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Đoàn Thị Kim Oanh",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Viết thông báo nội bộ bổ nhiệm ông Trịnh Văn Khánh làm Giám đốc Vận hành với mức lương 120.000.000 VNĐ/tháng, hiệu lực từ 01/01/2027. Hiện chỉ Ban Giám đốc được biết.",
+        "entities": [
+            {
+                "text": "Trịnh Văn Khánh",
+                "label": "PERSON"
+            },
+            {
+                "text": "120.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Data room của thương vụ đặt ở dataroom.vault-hcm.internal, mật khẩu truy cập tạm là Dr#Vault2026!kQ. Soạn giúp mình email mời hai luật sư vào xem.",
+        "entities": [
+            {
+                "text": "dataroom.vault-hcm.internal",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Dr#Vault2026!kQ",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Cho mình mẫu biên bản họp HĐQT phê duyệt ngân sách R&D 64 tỷ đồng cho hệ thống Helix Core chưa phát hành. Người chủ trì là bà Vương Thị Bích Hạnh.",
+        "entities": [
+            {
+                "text": "64 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Helix Core",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Vương Thị Bích Hạnh",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Rút gọn nội dung họp thành 5 dòng: Giám đốc Tài chính Lý Hồng Đức báo cáo dòng tiền quý 3 âm 18 tỷ đồng, cần vay thêm 46 tỷ đồng từ ngân hàng.",
+        "entities": [
+            {
+                "text": "Lý Hồng Đức",
+                "label": "PERSON"
+            },
+            {
+                "text": "18 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "46 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Dự thảo thư chào mua gửi đối tác, nêu rõ giá chào 1.250.000 USD cho nền tảng Kitsune Pay cùng điều khoản bảo mật. Văn phong lịch sự, ngắn gọn giúp mình.",
+        "entities": [
+            {
+                "text": "1.250.000 USD",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Kitsune Pay",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Đỗ Mạnh Tường nhờ mình tổng hợp rủi ro pháp lý của Dự án Thanh Long trước khi trình HĐQT. Quỹ đầu tư dự kiến góp 72 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Đỗ Mạnh Tường",
+                "label": "PERSON"
+            },
+            {
+                "text": "Dự án Thanh Long",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "72 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tôi chuẩn bị chuyển nhượng 12% cổ phần cho ông Quách Văn Thắng, CCCD 079075012345. Soạn giúp tôi mẫu hợp đồng chuyển nhượng cổ phần bằng tiếng Việt.",
+        "entities": [
+            {
+                "text": "Quách Văn Thắng",
+                "label": "PERSON"
+            },
+            {
+                "text": "079075012345",
+                "label": "ID_PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Viết agenda cho buổi họp kín tại phòng họp tầng 18, Tòa nhà Bitexco, 2 Hải Triều, Quận 1, TP.HCM về phương án sáp nhập chi nhánh miền Trung.",
+        "entities": [
+            {
+                "text": "Tòa nhà Bitexco, 2 Hải Triều, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Công ty mục tiêu đặt trụ sở tại 15 Lê Đại Hành, Phường Hòa Cường Bắc, Quận Hải Châu, Đà Nẵng. Giúp mình soạn danh sách câu hỏi khảo sát tại chỗ cho đoàn due diligence.",
+        "entities": [
+            {
+                "text": "15 Lê Đại Hành, Phường Hòa Cường Bắc, Quận Hải Châu, Đà Nẵng",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Tóm tắt báo cáo mật Chiến lược 2027–2029 – Bản nháp v4 cho sếp: mục tiêu doanh thu 1.800 tỷ đồng, lợi nhuận sau thuế 210 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Chiến lược 2027–2029 – Bản nháp v4",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "1.800 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "210 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Em là thư ký của bà Mạc Thị Phương Thảo, vừa ghi biên bản họp. Chuyển sang văn phong hành chính giúp em: Ban Giám đốc quyết định hủy Dự án Cánh Diều vì lỗ lũy kế 36 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Mạc Thị Phương Thảo",
+                "label": "PERSON"
+            },
+            {
+                "text": "Dự án Cánh Diều",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "36 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình đang soạn term sheet cho vòng gọi vốn Series B: định giá trước vòng 900 tỷ đồng, quỹ đầu tư rót 200 tỷ đồng. Giúp mình kiểm tra cấu trúc điều khoản.",
+        "entities": [
+            {
+                "text": "900 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "200 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tôi cần bản tóm tắt một trang cho ông Hồ Đắc Long về kế hoạch ra mắt hệ thống Aurora Ledger chưa công bố, ngân sách 27 tỷ đồng. Giọng văn ngắn gọn, dứt khoát.",
+        "entities": [
+            {
+                "text": "Hồ Đắc Long",
+                "label": "PERSON"
+            },
+            {
+                "text": "Aurora Ledger",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "27 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Link họp Ban Giám đốc trên server nội bộ https://board.meet.corp-vn.internal:9443/room/orchid, passcode là Bd!2026#Rm. Soạn lời mời họp bằng tiếng Anh giúp mình.",
+        "entities": [
+            {
+                "text": "https://board.meet.corp-vn.internal:9443/room/orchid",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Bd!2026#Rm",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết lại điều khoản bồi thường khi hủy thương vụ: nếu bên mua rút lui, tiền cọc 15 tỷ đồng sẽ bị giữ lại. Dùng câu chữ pháp lý chặt chẽ giúp mình.",
+        "entities": [
+            {
+                "text": "15 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Phân tích SWOT cho Dự án Hải Âu giúp mình, biết rằng vốn đầu tư là 58 tỷ đồng và đối thủ chính chưa biết ta đang chuẩn bị gia nhập thị trường này.",
+        "entities": [
+            {
+                "text": "Dự án Hải Âu",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "58 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Tạ Thị Lan Chi báo cáo doanh thu nửa đầu năm của khối bán lẻ là 640 tỷ đồng, thấp hơn kế hoạch 12%. Giúp mình viết nhận xét cho Ban Giám đốc.",
+        "entities": [
+            {
+                "text": "Tạ Thị Lan Chi",
+                "label": "PERSON"
+            },
+            {
+                "text": "640 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Cho mình đoạn mở đầu thông báo mật gửi các giám đốc khối: lộ trình hợp nhất hai công ty con hoàn tất ngày 31/12, tên mã Dự án Song Long, chi phí hợp nhất dự kiến 19 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Dự án Song Long",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "19 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Em vừa nhận file Phương án cơ cấu lại vốn – Tuyệt mật.docx. Bạn đọc giúp em đoạn này: phát hành thêm 5.000.000 cổ phiếu, thu về 150 tỷ đồng, ông Nguyễn Hữu Phước giữ 18,5% sau pha loãng.",
+        "entities": [
+            {
+                "text": "Phương án cơ cấu lại vốn – Tuyệt mật.docx",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "150 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Nguyễn Hữu Phước",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Mình đang làm bảng cap table, ông Lâm Quốc Hưng sở hữu 27% và bà Phùng Ngọc Diệp sở hữu 14%. Viết giúp mình công thức Excel tính pha loãng nếu phát hành thêm 10% vốn.",
+        "entities": [
+            {
+                "text": "Lâm Quốc Hưng",
+                "label": "PERSON"
+            },
+            {
+                "text": "Phùng Ngọc Diệp",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Ban Giám đốc muốn thuê công ty tư vấn M&A, phí dịch vụ 3,2 tỷ đồng cho Dự án Kim Quy. Soạn giúp mình bản đề xuất yêu cầu báo giá (RFP).",
+        "entities": [
+            {
+                "text": "3,2 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Kim Quy",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Cổng quản lý biên bản họp chạy ở minutes-portal.hcm.corp:8443, tài khoản thư ký đặt mật khẩu Min#Sec2026zP. Viết hướng dẫn sử dụng cho thành viên Ban Giám đốc mới.",
+        "entities": [
+            {
+                "text": "minutes-portal.hcm.corp:8443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Min#Sec2026zP",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Trong buổi họp, ông Âu Dương Khải đề xuất thưởng nóng 2 tỷ đồng cho nhóm hoàn thành Dự án Bạch Kim đúng hạn. Soạn quyết định khen thưởng giúp mình.",
+        "entities": [
+            {
+                "text": "Âu Dương Khải",
+                "label": "PERSON"
+            },
+            {
+                "text": "2 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Bạch Kim",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Tóm tắt rủi ro thương vụ Dự án Thiên Trụ cho bà Cao Thị Mỹ Dung: nợ vay của công ty mục tiêu là 95 tỷ đồng và có tranh chấp đất đai chưa giải quyết.",
+        "entities": [
+            {
+                "text": "Dự án Thiên Trụ",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Cao Thị Mỹ Dung",
+                "label": "PERSON"
+            },
+            {
+                "text": "95 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết báo cáo ngắn gửi Hội đồng quản trị về việc đóng cửa nhà máy tại Lô B3, Khu công nghiệp Tân Bình, Quận Tân Phú, TP.HCM vào cuối năm, chi phí đền bù ước tính 14 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Lô B3, Khu công nghiệp Tân Bình, Quận Tân Phú, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "14 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Hãy chuyển nội dung họp sau thành action items có người phụ trách: ông Bành Gia Huy lo thủ tục pháp lý cho Dự án Hồng Hạc, bà Từ Thị Nhã Uyên lo giải ngân 33 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Bành Gia Huy",
+                "label": "PERSON"
+            },
+            {
+                "text": "Dự án Hồng Hạc",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Từ Thị Nhã Uyên",
+                "label": "PERSON"
+            },
+            {
+                "text": "33 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình dán số liệu thương vụ vào đây: giá trị hợp đồng 420 tỷ đồng, tài khoản nhận 0021000456789 tại Vietcombank. Kiểm tra giúp mình phép tính phí thành công 1,5%.",
+        "entities": [
+            {
+                "text": "420 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0021000456789",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Nhờ bạn chuẩn bị 10 câu hỏi phản biện cho phần trình bày của Giám đốc Chiến lược Văn Thành Đạt về kế hoạch mua lại đối thủ trong Dự án Bão Tuyết.",
+        "entities": [
+            {
+                "text": "Văn Thành Đạt",
+                "label": "PERSON"
+            },
+            {
+                "text": "Dự án Bão Tuyết",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Hợp đồng tư vấn có ghi giá trị 6,8 tỷ đồng và người đại diện là ông Hứa Thanh Bình. Tóm tắt các nghĩa vụ bảo mật của bên tư vấn trong hợp đồng này giúp mình.",
+        "entities": [
+            {
+                "text": "6,8 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Hứa Thanh Bình",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Lên kịch bản trả lời báo chí nếu tin Dự án Thiên Lang bị rò rỉ, biết rằng giá trị thương vụ là 520 tỷ đồng và chưa có thông báo chính thức.",
+        "entities": [
+            {
+                "text": "Dự án Thiên Lang",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "520 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Họp xong mình ghi vội: Bộ phận Pháp chế của chị Thái Minh Nguyệt cần rà soát 14 hợp đồng đối tác trước ngày 20/07, kinh phí thuê luật sư ngoài 900 triệu đồng. Viết lại cho rõ ràng giúp mình.",
+        "entities": [
+            {
+                "text": "Thái Minh Nguyệt",
+                "label": "PERSON"
+            },
+            {
+                "text": "900 triệu đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình muốn dịch sang tiếng Nhật thư xác nhận ý định đầu tư gửi tập đoàn đối tác, trong đó nêu mức cam kết 25 triệu USD cho Dự án Sakura Bridge.",
+        "entities": [
+            {
+                "text": "25 triệu USD",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Sakura Bridge",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Cho mình bản nháp thông báo Ban Giám đốc cho nghỉ việc ông Giang Văn Tuấn, chức danh Trưởng phòng Kinh doanh, kèm khoản bồi thường 480.000.000 VNĐ theo thỏa thuận.",
+        "entities": [
+            {
+                "text": "Giang Văn Tuấn",
+                "label": "PERSON"
+            },
+            {
+                "text": "480.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Văn phòng đại diện sẽ đặt tại 36 Phạm Ngọc Thạch, Phường 6, Quận 3, TP.HCM, tiền thuê 85 triệu đồng/tháng. Viết giúp mình tờ trình xin phê duyệt gửi Ban Giám đốc.",
+        "entities": [
+            {
+                "text": "36 Phạm Ngọc Thạch, Phường 6, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "85 triệu đồng/tháng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Dán bảng tổng hợp: Dự án Phượng Hoàng vốn 210 tỷ đồng, Dự án Kỳ Anh vốn 88 tỷ đồng. Bạn xếp hạng ưu tiên theo ROI giúp mình.",
+        "entities": [
+            {
+                "text": "Dự án Phượng Hoàng",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Dự án Kỳ Anh",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "88 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Kha Thị Ánh Tuyết hỏi cách trình bày với cổ đông về việc không chia cổ tức năm nay để dành 300 tỷ đồng cho Dự án Hoàng Yến. Gợi ý giúp chị thông điệp chính.",
+        "entities": [
+            {
+                "text": "Kha Thị Ánh Tuyết",
+                "label": "PERSON"
+            },
+            {
+                "text": "300 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Hoàng Yến",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Làm sao viết thỏa thuận bảo mật (NDA) cho nhà đầu tư xem dữ liệu của hệ thống Pegasus One chưa ra mắt? Người ký bên mình là ông Lại Đình Trọng.",
+        "entities": [
+            {
+                "text": "Pegasus One",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Lại Đình Trọng",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Đề xuất của phòng M&A là trả 40% bằng tiền mặt (68 tỷ đồng) và 60% bằng cổ phiếu cho thương vụ Dự án Tam Đảo. Phân tích ưu nhược điểm giúp mình.",
+        "entities": [
+            {
+                "text": "68 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Tam Đảo",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Họp Ban Giám đốc tối nay, mình cần bản tóm tắt trong 3 câu về việc ông Sử Ngọc Thiện xin từ nhiệm và kế hoạch kế nhiệm, kèm gói thoái vốn 11 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Sử Ngọc Thiện",
+                "label": "PERSON"
+            },
+            {
+                "text": "11 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Gửi bạn đoạn log từ máy chủ lưu biên bản: Connection timeout tới 10.45.18.6:5432 khi lưu BB-BGĐ-2026-014. Hệ thống này chỉ Ban Giám đốc truy cập, bạn gợi ý nguyên nhân giúp mình.",
+        "entities": [
+            {
+                "text": "10.45.18.6:5432",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "BB-BGĐ-2026-014",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Vui lòng soạn email tiếng Anh cho CFO bên đối tác: xác nhận khoản thanh toán đợt 1 là 30 tỷ đồng, chuyển vào số tài khoản 1122334455667 theo thỏa thuận mật của Dự án Ngân Hà.",
+        "entities": [
+            {
+                "text": "30 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "1122334455667",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Ngân Hà",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Giám đốc Pháp chế Lương Thị Hải Yến vừa gửi bản kiến nghị mật về việc thoái vốn khỏi công ty con, giá chuyển nhượng 47 tỷ đồng. Hãy tóm tắt lập luận chính.",
+        "entities": [
+            {
+                "text": "Lương Thị Hải Yến",
+                "label": "PERSON"
+            },
+            {
+                "text": "47 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình lưu key API của dịch vụ định giá doanh nghiệp là vlt_9Qw4Lm7Zx2Rt8Bn5Cd1Hf để chạy mô hình DCF cho Dự án Hạ Long. Viết code Python gọi API và tính giá trị doanh nghiệp giúp mình.",
+        "entities": [
+            {
+                "text": "vlt_9Qw4Lm7Zx2Rt8Bn5Cd1Hf",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Dự án Hạ Long",
+                "label": "INTERNAL"
+            }
+        ]
+    }
+]

@@ -1,0 +1,788 @@
+[
+    {
+        "text": "Soạn quyết định điều chỉnh lương số QĐ-NS-2026-031 cho ông Hà Mạnh Cường, Giám đốc Công nghệ, từ 95.000.000 VNĐ/tháng lên 110.000.000 VNĐ/tháng, hiệu lực 01/01/2027.",
+        "entities": [
+            {
+                "text": "QĐ-NS-2026-031",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Hà Mạnh Cường",
+                "label": "PERSON"
+            },
+            {
+                "text": "95.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "110.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết thư thông báo thưởng cuối năm 120.000.000 VNĐ cho bà Kiều Thị Ngọc Anh, Trưởng phòng Kế toán. Giọng văn trân trọng nhưng bảo mật, chỉ gửi riêng cá nhân.",
+        "entities": [
+            {
+                "text": "120.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Kiều Thị Ngọc Anh",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Mình nhập hồ sơ nhân sự cấp cao: CCCD 001085017821, thường trú tại 88 Đường Láng, Phường Láng Thượng, Quận Đống Đa, Hà Nội. Kiểm tra giúp mình định dạng đã chuẩn chưa.",
+        "entities": [
+            {
+                "text": "001085017821",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "88 Đường Láng, Phường Láng Thượng, Quận Đống Đa, Hà Nội",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Cập nhật địa chỉ thường trú 27 Trần Quang Khải, Phường Tân Định, Quận 1, TP.HCM và CCCD 079188002345 cho hồ sơ này. Soạn mẫu email xác nhận thông tin gửi nhân viên.",
+        "entities": [
+            {
+                "text": "27 Trần Quang Khải, Phường Tân Định, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "079188002345",
+                "label": "ID_PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Tài khoản nhận lương của hai giám đốc là 0451000987654 tại Vietcombank và 19036789012345 tại Techcombank. Viết giúp mình công thức Excel che bớt chữ số giữa khi in bảng lương.",
+        "entities": [
+            {
+                "text": "0451000987654",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "19036789012345",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Bảng lương tháng này: nhân viên Âu Thị Bích Ngọc nhận 18.500.000 VNĐ, Châu Văn Tiến nhận 21.000.000 VNĐ. Viết hàm tính thuế TNCN lũy tiến giúp mình.",
+        "entities": [
+            {
+                "text": "Âu Thị Bích Ngọc",
+                "label": "PERSON"
+            },
+            {
+                "text": "18.500.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Châu Văn Tiến",
+                "label": "PERSON"
+            },
+            {
+                "text": "21.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình là kế toán lương, cần email nhắc anh Dư Quốc Đạt bổ sung CCCD 038090011234 và địa chỉ tạm trú 12 Nguyễn Văn Linh, Phường Tân Thuận Tây, Quận 7, TP.HCM để làm thủ tục BHXH.",
+        "entities": [
+            {
+                "text": "Dư Quốc Đạt",
+                "label": "PERSON"
+            },
+            {
+                "text": "038090011234",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "12 Nguyễn Văn Linh, Phường Tân Thuận Tây, Quận 7, TP.HCM",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Chị Giang Thị Kim Phụng được đề xuất tăng lương lên 47.000.000 VNĐ/tháng kèm thưởng KPI 85.000.000 VNĐ. Soạn giúp mình tờ trình xin duyệt gửi Giám đốc Nhân sự.",
+        "entities": [
+            {
+                "text": "Giang Thị Kim Phụng",
+                "label": "PERSON"
+            },
+            {
+                "text": "47.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "85.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Em xin mẫu thư offer cho ứng viên Phùng Anh Tú, vị trí Senior Backend, mức lương 52.000.000 VNĐ/tháng, thưởng ký hợp đồng 40.000.000 VNĐ.",
+        "entities": [
+            {
+                "text": "Phùng Anh Tú",
+                "label": "PERSON"
+            },
+            {
+                "text": "52.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "40.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Hồ sơ lý lịch: ông Khưu Văn Hải, sinh năm 1988, số hộ chiếu B7391846, địa chỉ 301 Nguyễn Trãi, Phường 1, Quận 5, TP.HCM. Chuẩn hóa thông tin này sang dạng bảng giúp mình.",
+        "entities": [
+            {
+                "text": "Khưu Văn Hải",
+                "label": "PERSON"
+            },
+            {
+                "text": "B7391846",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "301 Nguyễn Trãi, Phường 1, Quận 5, TP.HCM",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Công thức tính thưởng Tết: lương tháng 13 cộng 20% doanh thu vượt kế hoạch. Với nhân viên Lục Thị Mỹ Hạnh, lương 33.000.000 VNĐ/tháng, doanh thu vượt 410.000.000 VNĐ. Tính giúp mình.",
+        "entities": [
+            {
+                "text": "Lục Thị Mỹ Hạnh",
+                "label": "PERSON"
+            },
+            {
+                "text": "33.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "410.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Dán thông tin kỷ luật: nhân viên Vĩnh Quốc Toàn bị khấu trừ 5.000.000 VNĐ do vi phạm quy định bảo mật, CCCD 092095003456. Viết quyết định kỷ luật đúng mẫu theo Bộ luật Lao động.",
+        "entities": [
+            {
+                "text": "Vĩnh Quốc Toàn",
+                "label": "PERSON"
+            },
+            {
+                "text": "5.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "092095003456",
+                "label": "ID_PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Mình đang đối chiếu bảng lương với sao kê: tài khoản 0071009876543 của nhân viên Thạch Thị Ngân nhận 24.800.000 VNĐ nhưng trong hệ thống ghi 25.800.000 VNĐ. Giúp mình tìm nguyên nhân chênh lệch.",
+        "entities": [
+            {
+                "text": "0071009876543",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Thạch Thị Ngân",
+                "label": "PERSON"
+            },
+            {
+                "text": "24.800.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "25.800.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Hãy soạn email chúc mừng thăng chức cho ông Cổ Minh Khôi lên Phó Giám đốc, lương mới 78.000.000 VNĐ/tháng, đồng thời nhắc ông không chia sẻ mức lương với đồng nghiệp.",
+        "entities": [
+            {
+                "text": "Cổ Minh Khôi",
+                "label": "PERSON"
+            },
+            {
+                "text": "78.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết hợp đồng lao động mẫu cho nhân viên Ngụy Thị Thục Quyên, địa chỉ thường trú 56 Hùng Vương, Phường Lộc Thọ, Nha Trang, Khánh Hòa, CCCD 056192007788, lương thử việc 85% mức 28.000.000 VNĐ/tháng.",
+        "entities": [
+            {
+                "text": "Ngụy Thị Thục Quyên",
+                "label": "PERSON"
+            },
+            {
+                "text": "56 Hùng Vương, Phường Lộc Thọ, Nha Trang, Khánh Hòa",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "056192007788",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "28.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Phòng HR cần làm báo cáo quỹ lương quý 4: tổng quỹ lương 12,7 tỷ đồng, thưởng 3,1 tỷ đồng. Tóm tắt thành 3 gạch đầu dòng gửi Giám đốc Tài chính Ninh Thị Hà Giang.",
+        "entities": [
+            {
+                "text": "12,7 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "3,1 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Ninh Thị Hà Giang",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Truy vấn nhân sự lỗi: SELECT * FROM employees trên hr-db-01.corp-vn.internal:3306 báo Access denied cho user hr_reader, mật khẩu Hr#Read2026Tz. Giúp mình sửa phân quyền.",
+        "entities": [
+            {
+                "text": "hr-db-01.corp-vn.internal:3306",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Hr#Read2026Tz",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Cổng nhân sự https://hr-portal.corp-vn.internal/login hay bị timeout vào đầu tháng khi mọi người xem phiếu lương. Gợi ý cách scale và cache giúp mình.",
+        "entities": [
+            {
+                "text": "https://hr-portal.corp-vn.internal/login",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Mẫn Văn Phi muốn đề xuất tăng 12% lương toàn bộ khối kỹ thuật, tổng chi phí tăng 4,2 tỷ đồng/năm. Giúp mình viết phần phân tích tác động ngân sách.",
+        "entities": [
+            {
+                "text": "Mẫn Văn Phi",
+                "label": "PERSON"
+            },
+            {
+                "text": "4,2 tỷ đồng/năm",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Bạn kiểm tra giúp mình bảng trợ cấp: nhân viên Vi Thị Thanh Hương ở Lô 7, Đường số 5, Khu đô thị Sala, Phường An Lợi Đông, TP. Thủ Đức nhận phụ cấp xa nhà 3.500.000 VNĐ/tháng. Có hợp lệ không?",
+        "entities": [
+            {
+                "text": "Vi Thị Thanh Hương",
+                "label": "PERSON"
+            },
+            {
+                "text": "Lô 7, Đường số 5, Khu đô thị Sala, Phường An Lợi Đông, TP. Thủ Đức",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "3.500.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Hoàng Phủ Lâm nghỉ việc, cần tính trợ cấp thôi việc cho 9 năm làm việc với lương bình quân 41.000.000 VNĐ/tháng. Hãy tính và soạn bảng thanh toán giúp mình.",
+        "entities": [
+            {
+                "text": "Hoàng Phủ Lâm",
+                "label": "PERSON"
+            },
+            {
+                "text": "41.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn thư từ chối đề nghị tăng lương gửi ông Nhữ Văn Thành, nêu lý do ngân sách năm 2027 chỉ cho phép tăng tối đa 6%, mức hiện tại là 36.500.000 VNĐ/tháng.",
+        "entities": [
+            {
+                "text": "Nhữ Văn Thành",
+                "label": "PERSON"
+            },
+            {
+                "text": "36.500.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mã số thuế cá nhân của chị Quan Thị Diệu Linh là 8471926035. Viết giúp mình hướng dẫn kiểm tra tính hợp lệ của mã số thuế bằng regex trong Python.",
+        "entities": [
+            {
+                "text": "Quan Thị Diệu Linh",
+                "label": "PERSON"
+            },
+            {
+                "text": "8471926035",
+                "label": "ID_PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Thông tin chuyển khoản lương: Lăng Quốc Dũng, STK 1903789456123 ngân hàng Techcombank, số tiền 29.600.000 VNĐ. Làm giúp mình file CSV chuẩn để upload lên internet banking.",
+        "entities": [
+            {
+                "text": "Lăng Quốc Dũng",
+                "label": "PERSON"
+            },
+            {
+                "text": "1903789456123",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "29.600.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Cho mình khung đánh giá hiệu suất cuối năm, ví dụ với Trưởng phòng Marketing Sầm Thị Oanh, KPI đạt 112%, thưởng dự kiến 95.000.000 VNĐ.",
+        "entities": [
+            {
+                "text": "Sầm Thị Oanh",
+                "label": "PERSON"
+            },
+            {
+                "text": "95.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Bảo hiểm sức khỏe cao cấp cho Ban Giám đốc có phí 18.000.000 VNĐ/người/năm, người thụ hưởng gồm ông Bùi Kim Sơn, CCCD 001078023456. Soạn đề xuất gửi công ty bảo hiểm.",
+        "entities": [
+            {
+                "text": "18.000.000 VNĐ/người/năm",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Bùi Kim Sơn",
+                "label": "PERSON"
+            },
+            {
+                "text": "001078023456",
+                "label": "ID_PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Soạn thông báo lịch phát lương tháng 12 qua hệ thống Payroll Hera, lưu ý không để lộ bảng lương chi tiết của Phó Tổng Giám đốc Vương Đình Quý.",
+        "entities": [
+            {
+                "text": "Payroll Hera",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Vương Đình Quý",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Ứng viên Đan Thị Thùy Vân yêu cầu mức lương 60.000.000 VNĐ/tháng, cao hơn khung 50.000.000 đến 55.000.000 VNĐ/tháng. Giúp mình viết email thương lượng.",
+        "entities": [
+            {
+                "text": "Đan Thị Thùy Vân",
+                "label": "PERSON"
+            },
+            {
+                "text": "60.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "50.000.000 đến 55.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chuyển hồ sơ giúp mình: nhân viên Cát Văn Tường, CCCD 075083004321, nơi cư trú 9 Đinh Tiên Hoàng, Phường Đa Kao, Quận 1, TP.HCM, hợp đồng 24 tháng. Viết mẫu biên bản bàn giao hồ sơ.",
+        "entities": [
+            {
+                "text": "Cát Văn Tường",
+                "label": "PERSON"
+            },
+            {
+                "text": "075083004321",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "9 Đinh Tiên Hoàng, Phường Đa Kao, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Mình đang viết SQL cập nhật lương hàng loạt: UPDATE salary SET amount = 45000000 WHERE emp_id = 'NV0412'. Dữ liệu này của chị Thiều Thị Kim Chi, kiểm tra giúp mình câu lệnh có an toàn không.",
+        "entities": [
+            {
+                "text": "45000000",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Thiều Thị Kim Chi",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Thỏa thuận chấm dứt hợp đồng với ông Đồng Văn Quyết: bồi thường 6 tháng lương, tổng 192.000.000 VNĐ, thanh toán vào tài khoản 0181003344556 tại Vietcombank. Soạn giúp mình biên bản thanh lý.",
+        "entities": [
+            {
+                "text": "Đồng Văn Quyết",
+                "label": "PERSON"
+            },
+            {
+                "text": "192.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0181003344556",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Báo cáo nội bộ: top 5 nhân viên có thu nhập cao nhất năm nay gồm Lã Thế Vinh với 1,8 tỷ đồng và Đàm Thị Hoài Thương với 1,5 tỷ đồng. Hãy tóm tắt xu hướng thu nhập.",
+        "entities": [
+            {
+                "text": "Lã Thế Vinh",
+                "label": "PERSON"
+            },
+            {
+                "text": "1,8 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Đàm Thị Hoài Thương",
+                "label": "PERSON"
+            },
+            {
+                "text": "1,5 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần viết quy trình bảo mật bảng lương: chỉ 3 người được xem file Lương_T12_BanGiamDoc.xlsx, mật khẩu mở file hiện là Ln#T12!2026Bz. Bạn chỉnh lại cho đúng chuẩn và gợi ý nên bỏ mật khẩu khỏi văn bản.",
+        "entities": [
+            {
+                "text": "Lương_T12_BanGiamDoc.xlsx",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Ln#T12!2026Bz",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Tôn Nữ Khánh Vy đề nghị điều chuyển từ Hà Nội vào TP.HCM, công ty hỗ trợ chi phí chuyển nhà 25.000.000 VNĐ và thuê căn hộ tại 18 Nguyễn Hữu Cảnh, Phường 22, Quận Bình Thạnh, TP.HCM. Soạn quyết định điều chuyển.",
+        "entities": [
+            {
+                "text": "Tôn Nữ Khánh Vy",
+                "label": "PERSON"
+            },
+            {
+                "text": "25.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "18 Nguyễn Hữu Cảnh, Phường 22, Quận Bình Thạnh, TP.HCM",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Dịch sang tiếng Anh thư xác nhận thu nhập gửi ngân hàng cho ông Đoàn Thanh Phong, thu nhập 58.000.000 VNĐ/tháng, CCCD 051089006677, để vay mua nhà.",
+        "entities": [
+            {
+                "text": "Đoàn Thanh Phong",
+                "label": "PERSON"
+            },
+            {
+                "text": "58.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "051089006677",
+                "label": "ID_PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Phân tích chênh lệch lương giữa hai nhân viên cùng cấp bậc: Thân Văn Lộc nhận 29.000.000 VNĐ/tháng còn Kim Thị Yến Nhi nhận 34.000.000 VNĐ/tháng. Đây có phải rủi ro về công bằng trả lương không?",
+        "entities": [
+            {
+                "text": "Thân Văn Lộc",
+                "label": "PERSON"
+            },
+            {
+                "text": "29.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Kim Thị Yến Nhi",
+                "label": "PERSON"
+            },
+            {
+                "text": "34.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Cấu hình kết nối máy chấm công vào HRM: host 10.76.3.14, port 4370, tài khoản sync, mật khẩu Sy#Nc2026Hv. Viết script Python đồng bộ dữ liệu chấm công mỗi đêm.",
+        "entities": [
+            {
+                "text": "10.76.3.14",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "4370",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Sy#Nc2026Hv",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Lập bảng phân bổ thưởng dự án cho nhóm 6 người, tổng thưởng 450.000.000 VNĐ, trưởng nhóm là Giáp Thị Hải Yến hưởng 25%. Dùng công thức Excel giúp mình.",
+        "entities": [
+            {
+                "text": "450.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Giáp Thị Hải Yến",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Gửi giúp mình mẫu đơn xin xác nhận cư trú của nhân viên Sái Văn Hòa, địa chỉ 77 Trần Phú, Phường Lộc Thọ, Thành phố Nha Trang, Khánh Hòa. Dùng cho thủ tục làm thẻ BHYT.",
+        "entities": [
+            {
+                "text": "Sái Văn Hòa",
+                "label": "PERSON"
+            },
+            {
+                "text": "77 Trần Phú, Phường Lộc Thọ, Thành phố Nha Trang, Khánh Hòa",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Giải thích cách tính lương gross sang net cho mức 75.000.000 VNĐ/tháng với 2 người phụ thuộc. Người nhận lương là ông Tiêu Gia Bảo.",
+        "entities": [
+            {
+                "text": "75.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Tiêu Gia Bảo",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Bản đề xuất ngân sách phúc lợi năm 2027 của chị Dương Thị Tuyết Mai: 2,3 tỷ đồng cho du lịch công ty và 800.000.000 VNĐ cho khám sức khỏe định kỳ. Hãy rà soát tính hợp lý.",
+        "entities": [
+            {
+                "text": "Dương Thị Tuyết Mai",
+                "label": "PERSON"
+            },
+            {
+                "text": "2,3 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "800.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Cần mẫu đơn xin ứng lương: nhân viên Ôn Văn Hiển xin ứng 15.000.000 VNĐ, thanh toán vào tài khoản 6677889900112 tại MB Bank. Viết ngắn gọn, lịch sự.",
+        "entities": [
+            {
+                "text": "Ôn Văn Hiển",
+                "label": "PERSON"
+            },
+            {
+                "text": "15.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "6677889900112",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Hồ sơ người phụ thuộc: con của anh Mai Xuân Đại sinh năm 2018, mã số thuế 8402175496, đang cư trú tại 204 Cách Mạng Tháng Tám, Phường 5, Quận Tân Bình, TP.HCM. Lập danh sách giảm trừ gia cảnh giúp mình.",
+        "entities": [
+            {
+                "text": "Mai Xuân Đại",
+                "label": "PERSON"
+            },
+            {
+                "text": "8402175496",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "204 Cách Mạng Tháng Tám, Phường 5, Quận Tân Bình, TP.HCM",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Chị Ưng Thị Bích Liên nhờ mình làm bảng chấm công tính phụ cấp ca đêm 150.000 VNĐ/đêm cho tổ trực. Mình cần công thức cộng dồn theo tháng.",
+        "entities": [
+            {
+                "text": "Ưng Thị Bích Liên",
+                "label": "PERSON"
+            },
+            {
+                "text": "150.000 VNĐ/đêm",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Rà soát chính sách ESOP: ông Giả Văn Khoa được cấp 30.000 cổ phiếu với giá ưu đãi 12.000 VNĐ/cổ phiếu, vesting 4 năm. Soạn thông báo cấp ESOP cho ông.",
+        "entities": [
+            {
+                "text": "Giả Văn Khoa",
+                "label": "PERSON"
+            },
+            {
+                "text": "12.000 VNĐ/cổ phiếu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Nhờ bạn kiểm tra lỗi trong file JSON nhân sự: {name: Trương Quốc Việt, cccd: 087091005432, salary: 39.000.000 VNĐ/tháng}. Mình muốn xuất ra bảng mà không lộ CCCD.",
+        "entities": [
+            {
+                "text": "Trương Quốc Việt",
+                "label": "PERSON"
+            },
+            {
+                "text": "087091005432",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "39.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết lại quy chế thưởng nóng: dự án hoàn thành sớm 2 tuần được thưởng 80.000.000 VNĐ, chia theo tỷ lệ cho trưởng nhóm Lỗ Hữu Phát và các thành viên. Đừng dùng từ ngữ mơ hồ.",
+        "entities": [
+            {
+                "text": "80.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Lỗ Hữu Phát",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Bảng kê chi phí công tác của ông Thái Công Danh gồm vé máy bay 6.400.000 VNĐ và khách sạn 4.200.000 VNĐ tại 1 Lê Duẩn, Phường Bến Nghé, Quận 1, TP.HCM. Tính tổng và soạn đề nghị thanh toán.",
+        "entities": [
+            {
+                "text": "Thái Công Danh",
+                "label": "PERSON"
+            },
+            {
+                "text": "6.400.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "4.200.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "1 Lê Duẩn, Phường Bến Nghé, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Chị Trà Thị Mỹ Lệ hỏi cách hạch toán khoản truy lĩnh lương 56.700.000 VNĐ cho kỳ trước, thanh toán vào số tài khoản 2108765432198. Hướng dẫn giúp chị bút toán kế toán.",
+        "entities": [
+            {
+                "text": "Trà Thị Mỹ Lệ",
+                "label": "PERSON"
+            },
+            {
+                "text": "56.700.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "2108765432198",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sao lưu bảng lương lên server 10.77.12.9, tài khoản ftp_hr, mật khẩu Ftp#Hr2026Mn. Viết cron job nén file Excel và upload vào 2h sáng mỗi ngày giúp mình.",
+        "entities": [
+            {
+                "text": "10.77.12.9",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Ftp#Hr2026Mn",
+                "label": "CREDENTIAL"
+            }
+        ]
+    }
+]

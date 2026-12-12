@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-multipart
+easyocr
+pymupdf
+python-docx
+openpyxl
+pillow
+numpy
+torch
+transformers
+safetensors

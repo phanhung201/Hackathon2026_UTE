@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regex Inspector — Kết quả trích xuất Regex</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131a2e;
+      --panel-2: #19223c;
+      --border: #283456;
+      --text: #e6ecf8;
+      --muted: #93a1c2;
+      --accent: #5b8cff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 1.35rem; }
+    .subtitle { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
+    .api-bar { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+    .api-bar input {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      width: 220px;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 18px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      background: var(--panel-2);
+      cursor: pointer;
+    }
+    .dropzone.dragover { border-color: var(--accent); background: rgba(91,140,255,.1); }
+    .dropzone p { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
+    .file-name { margin-top: 8px; font-size: 0.86rem; color: var(--accent); font-weight: 600; }
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 11px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.85rem;
+      resize: vertical;
+    }
+    .row { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+    .status { font-size: 0.84rem; color: var(--muted); margin-left: auto; }
+    .error-msg {
+      color: #fca5a5;
+      background: rgba(239,68,68,.12);
+      border: 1px solid rgba(239,68,68,.35);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-top: 10px;
+      display: none;
+    }
+    .box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.84rem;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .badge-CREDENTIAL { background: rgba(239,68,68,.16); color: #fca5a5; border-color: rgba(239,68,68,.4); }
+    .badge-SERVER_INFO { background: rgba(168,85,247,.16); color: #d8b4fe; border-color: rgba(168,85,247,.4); }
+    .badge-FINANCIAL { background: rgba(245,158,11,.16); color: #fcd34d; border-color: rgba(245,158,11,.4); }
+    .badge-ID_PERSON { background: rgba(59,130,246,.16); color: #93c5fd; border-color: rgba(59,130,246,.4); }
+    .badge-ADDRESS { background: rgba(20,184,166,.16); color: #5eead4; border-color: rgba(20,184,166,.4); }
+    .badge-PERSON { background: rgba(34,197,94,.16); color: #86efac; border-color: rgba(34,197,94,.4); }
+    mark.ent { padding: 1px 4px; border-radius: 4px; font-weight: 600; border-bottom: 2px solid; cursor: help; }
+    mark.ent-CREDENTIAL { background: rgba(239,68,68,.24); color: #fecaca; border-color: #ef4444; }
+    mark.ent-SERVER_INFO { background: rgba(168,85,247,.24); color: #e9d5ff; border-color: #a855f7; }
+    mark.ent-FINANCIAL { background: rgba(245,158,11,.24); color: #fde68a; border-color: #f59e0b; }
+    mark.ent-ID_PERSON { background: rgba(59,130,246,.24); color: #bfdbfe; border-color: #3b82f6; }
+    mark.ent-ADDRESS { background: rgba(20,184,166,.24); color: #99f6e4; border-color: #14b8a6; }
+    mark.ent-PERSON { background: rgba(34,197,94,.24); color: #bbf7d0; border-color: #22c55e; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); }
+    code { background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 4px; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Regex Inspector</h1>
+        <div class="subtitle">Chỉ hiển thị kết quả trích xuất và phân loại nhãn trực tiếp từ Regex</div>
+      </div>
+      <div class="api-bar">
+        <label for="apiBase">Backend API:</label>
+        <input id="apiBase" type="text" value="" />
+      </div>
+    </header>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2>1. Upload File (.docx, .png, .pdf, .xlsx, .txt)</h2>
+          <div id="dropzone" class="dropzone">
+            <input id="fileInput" type="file" hidden accept=".docx,.doc,.pdf,.png,.jpg,.jpeg,.webp,.bmp,.xlsx,.txt,.csv,.json,.log,.md,.env" />
+            <strong>Kéo thả file hoặc bấm để chọn</strong>
+            <p>Hỗ trợ Word, Ảnh OCR, PDF, Excel, Text</p>
+            <div id="fileName" class="file-name"></div>
+          </div>
+          <div class="row">
+            <button id="scanFileBtn" class="btn-primary" disabled>Chạy Regex trên File</button>
+            <span id="statusText" class="status"></span>
+          </div>
+          <div id="errorBox" class="error-msg"></div>
+        </div>
+
+        <div class="card">
+          <h2>2. Nhập văn bản trực tiếp</h2>
+          <textarea id="rawText" placeholder="Dán văn bản cần kiểm tra Regex vào đây..."></textarea>
+          <div class="row">
+            <button id="scanTextBtn" class="btn-primary">Chạy Regex trên Text</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Văn bản Highlight theo Label <span id="matchCount" style="font-size:0.84rem;color:var(--muted);">0 mục</span></h2>
+          <div id="highlightBox" class="box">Chưa có dữ liệu.</div>
+        </div>
+
+        <div class="card">
+          <h2>Bảng kết quả Regex</h2>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Giá trị</th>
+                  <th>Label</th>
+                  <th>Subtype</th>
+                  <th>Lĩnh vực</th>
+                  <th>Chi tiết</th>
+                  <th>Vị trí</th>
+                </tr>
+              </thead>
+              <tbody id="entityTableBody">
+                <tr><td colspan="7" style="color:var(--muted);text-align:center;">Chưa có kết quả</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>JSON Output (entities) <button id="copyJsonBtn" class="btn-ghost">Copy JSON</button></h2>
+          <pre id="jsonBox" class="box" style="margin:0;">[]</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const apiBaseInput = document.getElementById("apiBase");
+    apiBaseInput.value = window.location.protocol.startsWith("http")
+      ? window.location.origin
+      : "http://127.0.0.1:8000";
+
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const fileNameEl = document.getElementById("fileName");
+    const scanFileBtn = document.getElementById("scanFileBtn");
+    const scanTextBtn = document.getElementById("scanTextBtn");
+    const rawTextEl = document.getElementById("rawText");
+    const statusText = document.getElementById("statusText");
+    const errorBox = document.getElementById("errorBox");
+    const jsonBox = document.getElementById("jsonBox");
+    const copyJsonBtn = document.getElementById("copyJsonBtn");
+
+    let selectedFile = null;
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = msg ? "block" : "none";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderHighlighted(text, entities) {
+      if (!text) return "<em>(Không trích xuất được văn bản)</em>";
+      if (!entities.length) return escapeHtml(text);
+
+      const sorted = [...entities].sort((a, b) => a.start - b.start);
+      let html = "";
+      let cursor = 0;
+      for (const ent of sorted) {
+        if (ent.start < cursor) continue;
+        html += escapeHtml(text.slice(cursor, ent.start));
+        const tip = `${ent.label} | ${ent.subtype || ""}${ent.detail ? " | " + ent.detail : ""}`;
+        html += `<mark class="ent ent-${escapeHtml(ent.label)}" title="${escapeHtml(tip)}">${escapeHtml(text.slice(ent.start, ent.end))}</mark>`;
+        cursor = ent.end;
+      }
+      html += escapeHtml(text.slice(cursor));
+      return html;
+    }
+
+    function renderResult(data) {
+      const text = data.extracted_text || "";
+      const entities = data.entities || [];
+
+      document.getElementById("matchCount").textContent = `${entities.length} mục`;
+      document.getElementById("highlightBox").innerHTML = renderHighlighted(text, entities);
+
+      const tbody = document.getElementById("entityTableBody");
+      if (!entities.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);text-align:center;">Không khớp rule Regex nào</td></tr>`;
+      } else {
+        tbody.innerHTML = entities.map((e, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><code>${escapeHtml(e.text)}</code></td>
+            <td><span class="badge badge-${escapeHtml(e.label)}">${escapeHtml(e.label)}</span></td>
+            <td><code>${escapeHtml(e.subtype || "—")}</code></td>
+            <td>${escapeHtml(e.domain_vi || e.domain || "—")}</td>
+            <td>${escapeHtml(e.detail || "—")}</td>
+            <td>${e.start}–${e.end}</td>
+          </tr>
+        `).join("");
+      }
+
+      jsonBox.textContent = JSON.stringify(entities, null, 2);
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) {
+        selectedFile = e.dataTransfer.files[0];
+        fileNameEl.textContent = `Đã chọn: ${selectedFile.name}`;
+        scanFileBtn.disabled = false;
+      }
+    });
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length) {
+        selectedFile = fileInput.files[0];
+        fileNameEl.textContent = `Đã chọn: ${selectedFile.name}`;
+        scanFileBtn.disabled = false;
+      }
+    });
+
+    scanFileBtn.addEventListener("click", async () => {
+      if (!selectedFile) return;
+      showError("");
+      statusText.textContent = "Đang chạy Regex...";
+      scanFileBtn.disabled = true;
+      try {
+        const form = new FormData();
+        form.append("file", selectedFile);
+        const base = apiBaseInput.value.replace(/\/+$/, "");
+        const res = await fetch(`${base}/scan-regex`, { method: "POST", body: form });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        rawTextEl.value = data.extracted_text || "";
+        renderResult(data);
+        statusText.textContent = "Hoàn tất!";
+      } catch (err) {
+        showError(`Lỗi gọi API (${err.message}).`);
+        statusText.textContent = "";
+      } finally {
+        scanFileBtn.disabled = false;
+      }
+    });
+
+    scanTextBtn.addEventListener("click", async () => {
+      const text = rawTextEl.value;
+      if (!text.trim()) return;
+      showError("");
+      statusText.textContent = "Đang chạy Regex...";
+      scanTextBtn.disabled = true;
+      try {
+        const base = apiBaseInput.value.replace(/\/+$/, "");
+        const res = await fetch(`${base}/scan-regex-text`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        renderResult(data);
+        statusText.textContent = "Hoàn tất!";
+      } catch (err) {
+        showError(`Lỗi gọi API (${err.message}).`);
+        statusText.textContent = "";
+      } finally {
+        scanTextBtn.disabled = false;
+      }
+    });
+
+    copyJsonBtn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(jsonBox.textContent);
+      copyJsonBtn.textContent = "Đã copy!";
+      setTimeout(() => { copyJsonBtn.textContent = "Copy JSON"; }, 1200);
+    });
+  </script>
+</body>
+</html>

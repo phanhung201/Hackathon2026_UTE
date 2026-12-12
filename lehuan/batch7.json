@@ -1,0 +1,2560 @@
+[
+    {
+        "text": "Soạn giúp tôi email gửi anh Trương Quốc Cường xác nhận đã nhận 32.000.000 VNĐ qua số tài khoản 0021004567891 tại Vietcombank chi nhánh Ba Đình.",
+        "entities": [
+            {
+                "text": "Trương Quốc Cường",
+                "label": "PERSON"
+            },
+            {
+                "text": "32.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0021004567891",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "ChatGPT kiểm tra giúp mình xem chuỗi 'STK: 19037788990011 - TCB' trong file lương của chị Hồ Thị Bích Trâm có bị dư khoảng trắng không nhé.",
+        "entities": [
+            {
+                "text": "19037788990011",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Hồ Thị Bích Trâm",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Đoàn Văn Thắng yêu cầu chuyển gấp 180 triệu từ TK BIDV 12210008765432 để thanh toán chi phí hạ tầng cho Dự án Nexus.",
+        "entities": [
+            {
+                "text": "Đoàn Văn Thắng",
+                "label": "PERSON"
+            },
+            {
+                "text": "180 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "12210008765432",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Nexus",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết đoạn Python lọc ra số tài khoản 108870112233 (VietinBank) và CCCD 079092004455 từ file log xuất ra bởi hệ thống FinSync_v2.",
+        "entities": [
+            {
+                "text": "108870112233",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "079092004455",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "FinSync_v2",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Gửi mẫu tin nhắn nhắc anh Châu Minh Hiếu ở 19 Điện Biên Phủ, Bình Thạnh, TP.HCM chuyển 9.500.000đ vào stk MB 0912345678901 trước 17h hôm nay.",
+        "entities": [
+            {
+                "text": "Châu Minh Hiếu",
+                "label": "PERSON"
+            },
+            {
+                "text": "19 Điện Biên Phủ, Bình Thạnh, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "9.500.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0912345678901",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khi gọi API đối soát tài khoản ACB 219876543 qua gateway 10.12.44.5:8443 bằng key acb_live_k9m8n7 thì hệ thống trả về lỗi chữ ký.",
+        "entities": [
+            {
+                "text": "219876543",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "10.12.44.5:8443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "acb_live_k9m8n7",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Dịch sang tiếng Anh giúp mình: Mọi khoản hoàn phí 12.500.000 VND sẽ được chuyển vào số TK VPBank 29876543210 đứng tên Lý Thị Hồng Hạnh.",
+        "entities": [
+            {
+                "text": "12.500.000 VND",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "29876543210",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Lý Thị Hồng Hạnh",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Chị Võ Thị Thanh Tâm vừa nhắn đổi nhận lương 26 triệu sang Sacombank, số tài khoản 060144556677. Nhờ bạn viết email báo bên kế toán.",
+        "entities": [
+            {
+                "text": "Võ Thị Thanh Tâm",
+                "label": "PERSON"
+            },
+            {
+                "text": "26 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "060144556677",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sửa giúp tôi câu truy vấn trên db-payroll.corp.vn để tìm giao dịch 4.800.000 VNĐ của số TK TPBank 03344556677.",
+        "entities": [
+            {
+                "text": "db-payroll.corp.vn",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "4.800.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "03344556677",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Thái Văn Lộc (mã số thuế 8345678901) yêu cầu chuyển 65 triệu tiền chiết khấu về STK Agribank 1400205667788.",
+        "entities": [
+            {
+                "text": "Thái Văn Lộc",
+                "label": "PERSON"
+            },
+            {
+                "text": "8345678901",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "65 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "1400205667788",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Làm sao để che giấu số tài khoản HDBank 055704070023456 khi xuất báo cáo công nợ cho đối tác bên ngoài?",
+        "entities": [
+            {
+                "text": "055704070023456",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn giấy đề nghị thanh toán 21.000.000 đồng tiền thuê xe cho anh Tăng Minh Phát, chuyển khoản qua stk VIB 605704060887766.",
+        "entities": [
+            {
+                "text": "21.000.000 đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Tăng Minh Phát",
+                "label": "PERSON"
+            },
+            {
+                "text": "605704060887766",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết regex kiểm tra số TK SHB 1029384756 và địa chỉ 72 Trần Hưng Đạo, Hoàn Kiếm, Hà Nội trong form đăng ký nhà cung cấp.",
+        "entities": [
+            {
+                "text": "1029384756",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "72 Trần Hưng Đạo, Hoàn Kiếm, Hà Nội",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Tóm tắt giúp tôi điều khoản thanh toán hợp đồng 450 triệu với chị Bạch Thị Thu Thủy, chuyển vào tài khoản OCB 0023100045678002.",
+        "entities": [
+            {
+                "text": "450 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Bạch Thị Thu Thủy",
+                "label": "PERSON"
+            },
+            {
+                "text": "0023100045678002",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Khổng Minh Quân chuyển nhầm 6.700.000 VNĐ vào STK MSB 03201014455667. Viết giúp mình mẫu công văn nhờ ngân hàng hỗ trợ tra soát.",
+        "entities": [
+            {
+                "text": "Khổng Minh Quân",
+                "label": "PERSON"
+            },
+            {
+                "text": "6.700.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "03201014455667",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp mình đoạn JSON gửi sang server 192.168.50.10:7000 với secret Exim#Key2026 để đối chiếu số tài khoản Eximbank 140514849001122.",
+        "entities": [
+            {
+                "text": "192.168.50.10:7000",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Exim#Key2026",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "140514849001122",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Thanh toán tiền điện nước văn phòng tại 104 Pasteur, Quận 1, TP.HCM số tiền 11.200.000đ từ TK SeABank 00004567890123 do chị Diệp Ngọc Lan phụ trách.",
+        "entities": [
+            {
+                "text": "104 Pasteur, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "11.200.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "00004567890123",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Diệp Ngọc Lan",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Tạo mã VietQR động cho số TK LPBank 067890123456 để thu tiền vé hội thảo nội bộ của Dự án Vega.",
+        "entities": [
+            {
+                "text": "067890123456",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Vega",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết email báo thưởng quý 20.000.000 VNĐ cho anh Thân Văn Hải, tiền sẽ được chuyển vào stk Nam A Bank 902345678900003 vào thứ Hai.",
+        "entities": [
+            {
+                "text": "20.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Thân Văn Hải",
+                "label": "PERSON"
+            },
+            {
+                "text": "902345678900003",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Đối tác Sầm Thị Minh Nguyệt gửi hộ chiếu B9988776 và số tài khoản Bac A Bank 010010123456789 để nhận khoản đặt cọc 120 triệu.",
+        "entities": [
+            {
+                "text": "Sầm Thị Minh Nguyệt",
+                "label": "PERSON"
+            },
+            {
+                "text": "B9988776",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "010010123456789",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "120 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết hàm C# format lại số TK VCB 0071009988776 thành dạng nhóm 4 số để in lên phiếu thu của phần mềm ERP_Omega.",
+        "entities": [
+            {
+                "text": "0071009988776",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "ERP_Omega",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn thư xác nhận anh Âu Dương Khang đã thanh toán đủ 890.000.000 VND vào STK Techcombank 19039988776655.",
+        "entities": [
+            {
+                "text": "Âu Dương Khang",
+                "label": "PERSON"
+            },
+            {
+                "text": "890.000.000 VND",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "19039988776655",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Lục Thị Thanh Bình duyệt chi ngân sách 250 triệu từ tài khoản KienlongBank 301234567890 để mua sắm thiết bị.",
+        "entities": [
+            {
+                "text": "Lục Thị Thanh Bình",
+                "label": "PERSON"
+            },
+            {
+                "text": "250 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "301234567890",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao request gửi tới 172.16.8.20:9090 bằng token vab_tok_554433 để kiểm tra số TK VietABank 01201000889900 lại bị lỗi 502?",
+        "entities": [
+            {
+                "text": "172.16.8.20:9090",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "vab_tok_554433",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "01201000889900",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tính giúp mình thuế TNCN cho khoản thưởng 48 triệu của anh Ngụy Quốc Toàn trước khi chuyển vào số tài khoản PVcomBank 104000123456.",
+        "entities": [
+            {
+                "text": "48 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Ngụy Quốc Toàn",
+                "label": "PERSON"
+            },
+            {
+                "text": "104000123456",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Lập ủy nhiệm chi chuyển 55.000.000 VNĐ từ STK ABBank 0511002345678 cho nhà cung cấp tại 33 Lê Duẩn, Hải Châu, Đà Nẵng.",
+        "entities": [
+            {
+                "text": "55.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0511002345678",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "33 Lê Duẩn, Hải Châu, Đà Nẵng",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Chị Cù Thị Mai Hương (CCCD 001195087654) báo chưa nhận được 7.400.000đ tiền công tác phí gửi về số TK BaoViet Bank 0010102345678.",
+        "entities": [
+            {
+                "text": "Cù Thị Mai Hương",
+                "label": "PERSON"
+            },
+            {
+                "text": "001195087654",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "7.400.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0010102345678",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra log của hệ thống PayGate_Internal: lệnh chuyển 31.000.000 VND tới stk Shinhan Bank 700012345678 đang bị treo ở trạng thái pending.",
+        "entities": [
+            {
+                "text": "PayGate_Internal",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "31.000.000 VND",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "700012345678",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Nhan Minh Triết muốn nhận lương 40 triệu qua tài khoản Woori Bank 902000112233, soạn giúp tôi email phản hồi đồng ý.",
+        "entities": [
+            {
+                "text": "Nhan Minh Triết",
+                "label": "PERSON"
+            },
+            {
+                "text": "40 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "902000112233",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Cách import danh sách STK HSBC như 001234567041 vào bảng vendor_accounts trên MySQL 10.20.4.11:3306 mà không bị mất số 0 ở đầu?",
+        "entities": [
+            {
+                "text": "001234567041",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "10.20.4.11:3306",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Soát lỗi giúp tôi thông báo này: Quý đối tác vui lòng thanh toán 135.000.000 VNĐ vào số tài khoản Standard Chartered 99102345678 trước ngày 15.",
+        "entities": [
+            {
+                "text": "135.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "99102345678",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Ôn Thị Kim Phượng đang đối chiếu khoản thu 720 triệu trên TK UOB 102345678901 cho bộ Hồ sơ Kiểm toán 2026.",
+        "entities": [
+            {
+                "text": "Ôn Thị Kim Phượng",
+                "label": "PERSON"
+            },
+            {
+                "text": "720 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "102345678901",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Hồ sơ Kiểm toán 2026",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết email nhắc anh Quản Văn Sơn ở 180 Láng Hạ, Đống Đa, Hà Nội gửi bổ sung MST 8192837465 và xác nhận STK Public Bank 001201234567.",
+        "entities": [
+            {
+                "text": "Quản Văn Sơn",
+                "label": "PERSON"
+            },
+            {
+                "text": "180 Láng Hạ, Đống Đa, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "8192837465",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "001201234567",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tôi đăng nhập ssh://ops@10.8.9.12 bằng mật khẩu OpsPay@2026! nhưng không đọc được file sao kê số TK Indovina Bank 1011234567.",
+        "entities": [
+            {
+                "text": "ssh://ops@10.8.9.12",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "OpsPay@2026!",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "1011234567",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Nhắn hộ mình chị Khưu Ngọc Hân hỏi xem tài khoản Cake by VPBank 0938112233 đã nhận được 5.500.000đ tiền nhuận bút chưa.",
+        "entities": [
+            {
+                "text": "Khưu Ngọc Hân",
+                "label": "PERSON"
+            },
+            {
+                "text": "0938112233",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "5.500.000đ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Cho xin công thức Google Sheets tách số tài khoản từ chuỗi 'Timo - 902188776655 - Hàng Quốc Khánh'.",
+        "entities": [
+            {
+                "text": "902188776655",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Hàng Quốc Khánh",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Khách muốn chuyển 92 triệu mua bản quyền phần mềm Dự án Atlas qua stk VTB 115000223344, em nên xuất hóa đơn ghi nội dung thế nào?",
+        "entities": [
+            {
+                "text": "92 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Atlas",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "115000223344",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Lữ Minh Đức vừa nộp CCCD 079090112233 và STK BIDV 31410009988776 để làm thủ tục nhận hỗ trợ 15 triệu.",
+        "entities": [
+            {
+                "text": "Lữ Minh Đức",
+                "label": "PERSON"
+            },
+            {
+                "text": "079090112233",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "31410009988776",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "15 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn thông báo đổi tài khoản thu hộ của chi nhánh Cần Thơ tại 45 Hòa Bình, Ninh Kiều, Cần Thơ sang số TK VCB 0111000445566.",
+        "entities": [
+            {
+                "text": "45 Hòa Bình, Ninh Kiều, Cần Thơ",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "0111000445566",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao cronjob trên host billing-01.internal.local báo lỗi khi xử lý số tài khoản MB Bank 0977665544332 của chị Vi Thị Thu Hà?",
+        "entities": [
+            {
+                "text": "billing-01.internal.local",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "0977665544332",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Vi Thị Thu Hà",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Viết email xác nhận đã nhận 44.000.000 VNĐ tiền cọc thuê máy từ anh Nông Văn Tuấn chuyển vào TK ACB 175648392.",
+        "entities": [
+            {
+                "text": "44.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Nông Văn Tuấn",
+                "label": "PERSON"
+            },
+            {
+                "text": "175648392",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần test API chuyển tiền tự động bằng Bearer token eyJhbGciOiJIUzI1NiJ9.dev2026 tới STK Techcombank 19034455667788.",
+        "entities": [
+            {
+                "text": "eyJhbGciOiJIUzI1NiJ9.dev2026",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "19034455667788",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Bế Thị Thanh Xuân hỏi ngân sách 210 triệu cho chiến dịch nội bộ Launch_V4 đã về số TK VPBank 24681357901 chưa.",
+        "entities": [
+            {
+                "text": "Bế Thị Thanh Xuân",
+                "label": "PERSON"
+            },
+            {
+                "text": "210 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Launch_V4",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "24681357901",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chuyển đổi bảng kê thanh toán 16.500.000đ cho anh Ma Văn Dũng, stk Sacombank 070011223344 sang định dạng JSON giúp mình.",
+        "entities": [
+            {
+                "text": "16.500.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Ma Văn Dũng",
+                "label": "PERSON"
+            },
+            {
+                "text": "070011223344",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Lò Thị Hoa ở 12 Nguyễn Huệ, Quận 1, TP.HCM cần xuất hóa đơn VAT cho khoản 29.000.000 VNĐ đã chuyển vào số tài khoản TPBank 08899001122.",
+        "entities": [
+            {
+                "text": "Lò Thị Hoa",
+                "label": "PERSON"
+            },
+            {
+                "text": "12 Nguyễn Huệ, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "29.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "08899001122",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết script đọc sao kê Excel của Agribank có số TK 2200205112233 và tự động đánh dấu các giao dịch trên 50 triệu.",
+        "entities": [
+            {
+                "text": "2200205112233",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "50 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn biên bản đối chiếu công nợ 1,5 tỷ đồng với nhà phân phối, thông tin nhận tiền là STK HDBank 068704070034567 của anh Sùng A Páo.",
+        "entities": [
+            {
+                "text": "1,5 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "068704070034567",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Sùng A Páo",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Chị Cầm Thị Thu Hiền (CMND 031234567) nhập sai số tài khoản VIB 609704060112233 khi cập nhật thông tin nhận lương 24 triệu trên hệ thống PayrollPro.",
+        "entities": [
+            {
+                "text": "Cầm Thị Thu Hiền",
+                "label": "PERSON"
+            },
+            {
+                "text": "031234567",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "609704060112233",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "24 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "PayrollPro",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Database 10.45.2.9:5432 lưu sao kê SHB bị lỗi xác thực với mật khẩu ShbDb#2026, kiểm tra giúp tôi xem giao dịch tới TK 1033445566 có bị mất không.",
+        "entities": [
+            {
+                "text": "10.45.2.9:5432",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "ShbDb#2026",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "1033445566",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết email xác nhận chuyển khoản 38.000.000 VNĐ tiền hoa hồng cho anh Chế Quang Huy vào số tài khoản OCB 0056100077889004 nhé.",
+        "entities": [
+            {
+                "text": "38.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Chế Quang Huy",
+                "label": "PERSON"
+            },
+            {
+                "text": "0056100077889004",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Nhờ ChatGPT viết thư nhắc thanh toán 72.000.000 VNĐ cho chị Ứng Thị Mỹ Duyên, thông tin chuyển khoản là STK Vietcombank 0421000556677.",
+        "entities": [
+            {
+                "text": "72.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Ứng Thị Mỹ Duyên",
+                "label": "PERSON"
+            },
+            {
+                "text": "0421000556677",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp mình đoạn code Java parse số TK Techcombank 19031234567890 từ chuỗi tin nhắn biến động số dư nhé.",
+        "entities": [
+            {
+                "text": "19031234567890",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Khuất Duy Tiến bảo tôi lập kế hoạch chi 600 triệu từ tài khoản BIDV 12510003344556 cho giai đoạn 2 của Dự án Chronos.",
+        "entities": [
+            {
+                "text": "Khuất Duy Tiến",
+                "label": "PERSON"
+            },
+            {
+                "text": "600 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "12510003344556",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Chronos",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Tạo script Python trích xuất STK VietinBank 104870998877 và số CCCD 079093005566 từ bảng kê của khách hàng Giáp Văn Nam.",
+        "entities": [
+            {
+                "text": "104870998877",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "079093005566",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "Giáp Văn Nam",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Gửi tin nhắn lịch sự cho anh Đậu Xuân Bách ở 67 Hai Bà Trưng, Hoàn Kiếm, Hà Nội xác nhận đã nhận 11.000.000đ qua stk MB 0944556677889.",
+        "entities": [
+            {
+                "text": "Đậu Xuân Bách",
+                "label": "PERSON"
+            },
+            {
+                "text": "67 Hai Bà Trưng, Hoàn Kiếm, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "11.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0944556677889",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "API đối soát tài khoản ACB 234567891 chạy trên 10.30.15.8:8081 với key acb_sec_112233 đang bị lỗi 401 Unauthorized.",
+        "entities": [
+            {
+                "text": "234567891",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "10.30.15.8:8081",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "acb_sec_112233",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Dịch sang tiếng Anh đoạn này: Khoản thanh toán 88.000.000 VND đã được gửi tới số TK VPBank 31234567890 của bà Đới Thị Kim Anh.",
+        "entities": [
+            {
+                "text": "88.000.000 VND",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "31234567890",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Đới Thị Kim Anh",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Anh Biện Minh Khang vừa đổi tài khoản nhận lương 34 triệu sang Sacombank, số tài khoản mới 060177889900. Soạn giúp mình email báo HR.",
+        "entities": [
+            {
+                "text": "Biện Minh Khang",
+                "label": "PERSON"
+            },
+            {
+                "text": "34 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "060177889900",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tối ưu câu SQL tìm kiếm số TK TPBank 04455667788 trên server db-core.internal.vn giúp mình với.",
+        "entities": [
+            {
+                "text": "04455667788",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "db-core.internal.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Tống Phước Lộc (MST 8567890123) đề nghị hoàn trả 13.500.000 VNĐ về STK Agribank 1600205443322.",
+        "entities": [
+            {
+                "text": "Tống Phước Lộc",
+                "label": "PERSON"
+            },
+            {
+                "text": "8567890123",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "13.500.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "1600205443322",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Làm sao để mã hóa cột số tài khoản HDBank 077704070045678 trong file CSV trước khi tải lên hệ thống báo cáo Dự án Pulse?",
+        "entities": [
+            {
+                "text": "077704070045678",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Pulse",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn đề nghị tạm ứng 9.000.000 đồng cho chị Kiều Thị Ngọc Bích, nhận tiền qua số TK VIB 612704060554433.",
+        "entities": [
+            {
+                "text": "9.000.000 đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Kiều Thị Ngọc Bích",
+                "label": "PERSON"
+            },
+            {
+                "text": "612704060554433",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết regex validate số tài khoản SHB 1044556677 và địa chỉ 91 Nguyễn Đình Chiểu, Quận 3, TP.HCM trong form thanh toán.",
+        "entities": [
+            {
+                "text": "1044556677",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "91 Nguyễn Đình Chiểu, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Tóm tắt giúp tôi lịch thanh toán hợp đồng 310 triệu với anh Thạch Ngọc Sơn, chuyển vào stk OCB 0067100088990005.",
+        "entities": [
+            {
+                "text": "310 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Thạch Ngọc Sơn",
+                "label": "PERSON"
+            },
+            {
+                "text": "0067100088990005",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Danh Thị Kim Loan chuyển nhầm 5.200.000 VNĐ vào số TK MSB 03301015566778. Viết giúp tôi email nhờ ngân hàng hỗ trợ.",
+        "entities": [
+            {
+                "text": "Danh Thị Kim Loan",
+                "label": "PERSON"
+            },
+            {
+                "text": "5.200.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "03301015566778",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra payload gửi sang 192.168.60.15:8000 dùng secret Eib@2026Secret để đối soát STK Eximbank 140814849334455.",
+        "entities": [
+            {
+                "text": "192.168.60.15:8000",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Eib@2026Secret",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "140814849334455",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Thanh toán tiền thuê kho tại 250 Cộng Hòa, Tân Bình, TP.HCM số tiền 68.000.000đ vào TK SeABank 00005678901234 của anh Sơn Minh Trí.",
+        "entities": [
+            {
+                "text": "250 Cộng Hòa, Tân Bình, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "68.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "00005678901234",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Sơn Minh Trí",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Tạo mã QR thanh toán cho số tài khoản LPBank 078901234567 để thu phí đăng ký sự kiện ra mắt nền tảng CloudNova.",
+        "entities": [
+            {
+                "text": "078901234567",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "CloudNova",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email thông báo thưởng dự án 27.000.000 VNĐ cho chị Kim Thị Thanh Thảo, chuyển về STK Nam A Bank 903456789000004.",
+        "entities": [
+            {
+                "text": "27.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Kim Thị Thanh Thảo",
+                "label": "PERSON"
+            },
+            {
+                "text": "903456789000004",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Lâm Quốc Kiệt cung cấp hộ chiếu C1122334 và số TK Bac A Bank 020010123456789 để ký quỹ 175 triệu.",
+        "entities": [
+            {
+                "text": "Lâm Quốc Kiệt",
+                "label": "PERSON"
+            },
+            {
+                "text": "C1122334",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "020010123456789",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "175 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết hàm PHP ẩn 6 số đầu của stk VCB 0121000667788 trước khi hiển thị trên màn hình tra cứu của hệ thống Portal_V5.",
+        "entities": [
+            {
+                "text": "0121000667788",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Portal_V5",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết thư cảm ơn đối tác Dư Minh Tuấn đã thanh toán 410.000.000 VND vào số tài khoản TCB 19035566778899 đúng tiến độ.",
+        "entities": [
+            {
+                "text": "Dư Minh Tuấn",
+                "label": "PERSON"
+            },
+            {
+                "text": "410.000.000 VND",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "19035566778899",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Hứa Thị Bích Vân duyệt trích 190 triệu từ TK KienlongBank 302345678901 để chi trả chi phí marketing.",
+        "entities": [
+            {
+                "text": "Hứa Thị Bích Vân",
+                "label": "PERSON"
+            },
+            {
+                "text": "190 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "302345678901",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao gọi API tới 172.16.12.30:443 bằng key vab_live_990011 để truy vấn STK VietABank 01301000776655 lại bị lỗi SSL?",
+        "entities": [
+            {
+                "text": "172.16.12.30:443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "vab_live_990011",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "01301000776655",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tính hoa hồng 3% trên doanh số 520 triệu cho anh Mạnh Đức Huy, chuyển khoản về số TK PVcomBank 105000234567.",
+        "entities": [
+            {
+                "text": "520 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Mạnh Đức Huy",
+                "label": "PERSON"
+            },
+            {
+                "text": "105000234567",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn ủy nhiệm chi 63.000.000 VNĐ từ tài khoản ABBank 0521003456789 cho đối tác tại 84 Trần Phú, Nha Trang, Khánh Hòa.",
+        "entities": [
+            {
+                "text": "63.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0521003456789",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "84 Trần Phú, Nha Trang, Khánh Hòa",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Chị Nghiêm Thị Thu Hà (CCCD 001196023456) báo chưa nhận được khoản hoàn ứng 6.100.000đ gửi vào stk BaoViet Bank 0020103456789.",
+        "entities": [
+            {
+                "text": "Nghiêm Thị Thu Hà",
+                "label": "PERSON"
+            },
+            {
+                "text": "001196023456",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "6.100.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0020103456789",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra log của hệ thống CoreBank_Bridge: giao dịch 23.500.000 VND tới số tài khoản Shinhan Bank 700023456789 bị từ chối do sai tên người hưởng.",
+        "entities": [
+            {
+                "text": "CoreBank_Bridge",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "23.500.000 VND",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "700023456789",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Cổ Minh Nhật muốn chuyển nhận lương 37 triệu về STK Woori Bank 903000223344, viết giúp mình email xác nhận với bạn ấy.",
+        "entities": [
+            {
+                "text": "Cổ Minh Nhật",
+                "label": "PERSON"
+            },
+            {
+                "text": "37 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "903000223344",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Làm sao để import hàng loạt số TK HSBC như 002345678041 vào bảng bank_info trên PostgreSQL 10.22.5.14:5432?",
+        "entities": [
+            {
+                "text": "002345678041",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "10.22.5.14:5432",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Soát lại giúp mình câu thông báo: Vui lòng chuyển 115.000.000 VNĐ vào TK Standard Chartered 99203456789 trước ngày 20.",
+        "entities": [
+            {
+                "text": "115.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "99203456789",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Bồ Thị Lan Anh đang đối chiếu doanh thu 840 triệu trên số tài khoản UOB 103456789012 cho Báo cáo Tài chính Q3.",
+        "entities": [
+            {
+                "text": "Bồ Thị Lan Anh",
+                "label": "PERSON"
+            },
+            {
+                "text": "840 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "103456789012",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Báo cáo Tài chính Q3",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết email nhắc anh Nhữ Văn Long ở 142 Kim Mã, Ba Đình, Hà Nội gửi lại MST 8293847561 và xác nhận STK Public Bank 001301234567.",
+        "entities": [
+            {
+                "text": "Nhữ Văn Long",
+                "label": "PERSON"
+            },
+            {
+                "text": "142 Kim Mã, Ba Đình, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "8293847561",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "001301234567",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tôi SSH vào ssh://finance@10.9.10.15 bằng mật khẩu FinOps#2026 nhưng không tải được file sao kê số TK Indovina Bank 1022345678.",
+        "entities": [
+            {
+                "text": "ssh://finance@10.9.10.15",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "FinOps#2026",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "1022345678",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Nhắn hộ mình chị Đàm Thu Thủy hỏi xem tài khoản Cake by VPBank 0988223344 đã nhận được 8.200.000đ tiền thiết kế chưa.",
+        "entities": [
+            {
+                "text": "Đàm Thu Thủy",
+                "label": "PERSON"
+            },
+            {
+                "text": "0988223344",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "8.200.000đ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Cho xin công thức Excel tách riêng số tài khoản từ chuỗi 'Timo - 902299887766 - Lều Minh Quân'.",
+        "entities": [
+            {
+                "text": "902299887766",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Lều Minh Quân",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Khách chuyển 105 triệu mua gói enterprise của Dự án Zephyr qua stk VTB 116000334455, em ghi nội dung xuất hóa đơn sao cho chuẩn?",
+        "entities": [
+            {
+                "text": "105 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Zephyr",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "116000334455",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Sử Văn Hùng nộp CCCD 079094223344 và STK BIDV 31510008877665 để làm hồ sơ nhận trợ cấp 10 triệu.",
+        "entities": [
+            {
+                "text": "Sử Văn Hùng",
+                "label": "PERSON"
+            },
+            {
+                "text": "079094223344",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "31510008877665",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "10 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn thông báo đổi tài khoản nhận tiền của chi nhánh Hải Phòng tại 22 Lạch Tray, Ngô Quyền, Hải Phòng sang số TK VCB 0031000556677.",
+        "entities": [
+            {
+                "text": "22 Lạch Tray, Ngô Quyền, Hải Phòng",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "0031000556677",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao service trên host pay-worker-03.corp.local báo lỗi khi đối soát số tài khoản MB Bank 0966554433221 của chị Lục Thị Mai?",
+        "entities": [
+            {
+                "text": "pay-worker-03.corp.local",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "0966554433221",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Lục Thị Mai",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Viết email xác nhận đã nhận 52.000.000 VNĐ tiền đặt cọc sự kiện từ anh Trác Văn Hào chuyển vào TK ACB 186759403.",
+        "entities": [
+            {
+                "text": "52.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Trác Văn Hào",
+                "label": "PERSON"
+            },
+            {
+                "text": "186759403",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Test luồng chi hộ tự động bằng Bearer token eyJhbGciOiJIUzI1NiJ9.prod88 tới STK Techcombank 19036677889911 bị báo lỗi hạn mức.",
+        "entities": [
+            {
+                "text": "eyJhbGciOiJIUzI1NiJ9.prod88",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "19036677889911",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Bùi Thị Cẩm Tú hỏi ngân sách 140 triệu cho chương trình nội bộ Summit_2026 đã chuyển vào số TK VPBank 25792468012 chưa.",
+        "entities": [
+            {
+                "text": "Bùi Thị Cẩm Tú",
+                "label": "PERSON"
+            },
+            {
+                "text": "140 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Summit_2026",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "25792468012",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chuyển đổi bảng kê 19.500.000đ cho anh Đinh Văn Khải, stk Sacombank 070022334455 sang file Markdown table giúp mình.",
+        "entities": [
+            {
+                "text": "19.500.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Đinh Văn Khải",
+                "label": "PERSON"
+            },
+            {
+                "text": "070022334455",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Phí Thị Thanh Huyền ở 38 Phan Đình Phùng, Ba Đình, Hà Nội yêu cầu xuất hóa đơn cho 33.000.000 VNĐ đã chuyển vào số tài khoản TPBank 09900112233.",
+        "entities": [
+            {
+                "text": "Phí Thị Thanh Huyền",
+                "label": "PERSON"
+            },
+            {
+                "text": "38 Phan Đình Phùng, Ba Đình, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "33.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "09900112233",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết script Python đọc sao kê CSV của Agribank có số TK 2300205223344 và tổng hợp tiền ra theo từng ngày.",
+        "entities": [
+            {
+                "text": "2300205223344",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn biên bản đối chiếu công nợ 1,1 tỷ đồng với đại lý, thông tin thụ hưởng là STK HDBank 079704070045678 của anh Cấn Văn Tùng.",
+        "entities": [
+            {
+                "text": "1,1 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "079704070045678",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Cấn Văn Tùng",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Chị Bạc Thị Ngọc Ánh (CMND 032345678) nhập nhầm số tài khoản VIB 610704060223344 khi đăng ký nhận lương 29 triệu trên hệ thống HRIS_Next.",
+        "entities": [
+            {
+                "text": "Bạc Thị Ngọc Ánh",
+                "label": "PERSON"
+            },
+            {
+                "text": "032345678",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "610704060223344",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "29 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "HRIS_Next",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Database 10.46.3.10:5432 lưu giao dịch SHB báo lỗi mật khẩu ShbProd@26, kiểm tra giúp tôi lệnh chuyển vào TK 1044556678 đã khớp chưa.",
+        "entities": [
+            {
+                "text": "10.46.3.10:5432",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "ShbProd@26",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "1044556678",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết email xác nhận chuyển khoản 46.000.000 VNĐ tiền thưởng quý cho anh La Quốc Việt vào số tài khoản OCB 0068100099001006 nhé.",
+        "entities": [
+            {
+                "text": "46.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "La Quốc Việt",
+                "label": "PERSON"
+            },
+            {
+                "text": "0068100099001006",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn giúp tôi email gửi chị Khương Thị Minh Tâm xác nhận đã nhận 27.500.000 VNĐ qua số tài khoản 0041000667788 tại Vietcombank chi nhánh Hoàn Kiếm.",
+        "entities": [
+            {
+                "text": "Khương Thị Minh Tâm",
+                "label": "PERSON"
+            },
+            {
+                "text": "27.500.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0041000667788",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp mình chuỗi 'STK: 19038899001122 - TCB' trong bảng thanh toán của anh Ngọ Văn Bình có đúng định dạng không.",
+        "entities": [
+            {
+                "text": "19038899001122",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Ngọ Văn Bình",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Tiêu Hồng Quân duyệt chi gấp 220 triệu từ TK BIDV 12610004455667 để mua bản quyền phần mềm cho Dự án Polaris.",
+        "entities": [
+            {
+                "text": "Tiêu Hồng Quân",
+                "label": "PERSON"
+            },
+            {
+                "text": "220 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "12610004455667",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Polaris",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết script Python lọc số tài khoản 109870223344 (VietinBank) và CCCD 079095006677 từ dữ liệu xuất ra của hệ thống AccEngine.",
+        "entities": [
+            {
+                "text": "109870223344",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "079095006677",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "AccEngine",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Gửi tin nhắn nhắc anh Văn Công Minh ở 59 Lý Tự Trọng, Quận 1, TP.HCM chuyển 14.200.000đ vào stk MB 0955667788990 trước ngày mai.",
+        "entities": [
+            {
+                "text": "Văn Công Minh",
+                "label": "PERSON"
+            },
+            {
+                "text": "59 Lý Tự Trọng, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "14.200.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0955667788990",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Gọi API đối soát tài khoản ACB 245678912 qua 10.35.18.9:8443 dùng key acb_key_445566 thì bị lỗi kết nối timeout.",
+        "entities": [
+            {
+                "text": "245678912",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "10.35.18.9:8443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "acb_key_445566",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Dịch sang tiếng Anh: Khoản hoàn cọc 36.000.000 VND sẽ được chuyển vào số TK VPBank 32345678901 đứng tên ông Đắc Văn Hùng.",
+        "entities": [
+            {
+                "text": "36.000.000 VND",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "32345678901",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Đắc Văn Hùng",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Chị Bành Thị Kim Ngân vừa đổi nhận lương 25 triệu sang Sacombank, số tài khoản 060188990011. Viết giúp tôi email báo phòng nhân sự.",
+        "entities": [
+            {
+                "text": "Bành Thị Kim Ngân",
+                "label": "PERSON"
+            },
+            {
+                "text": "25 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "060188990011",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sửa giúp câu SQL trên db-ledger.internal.vn để đối chiếu giao dịch 7.800.000 VNĐ của số TK TPBank 05566778899.",
+        "entities": [
+            {
+                "text": "db-ledger.internal.vn",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "7.800.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "05566778899",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Cát Văn Phong (MST 8678901234) yêu cầu chuyển 78 triệu tiền chiết khấu về STK Agribank 1700205554433.",
+        "entities": [
+            {
+                "text": "Cát Văn Phong",
+                "label": "PERSON"
+            },
+            {
+                "text": "8678901234",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "78 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "1700205554433",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Làm sao để ẩn số tài khoản HDBank 088704070056789 trong báo cáo tổng hợp chi phí của Dự án Solaris?",
+        "entities": [
+            {
+                "text": "088704070056789",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Solaris",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn đề nghị thanh toán 17.500.000 đồng tiền in ấn cho anh Tôn Thất Bảo, chuyển khoản qua stk VIB 615704060665544.",
+        "entities": [
+            {
+                "text": "17.500.000 đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Tôn Thất Bảo",
+                "label": "PERSON"
+            },
+            {
+                "text": "615704060665544",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết regex kiểm tra số TK SHB 1055667788 và địa chỉ 115 Bà Triệu, Hai Bà Trưng, Hà Nội trong hệ thống CRM.",
+        "entities": [
+            {
+                "text": "1055667788",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "115 Bà Triệu, Hai Bà Trưng, Hà Nội",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Tóm tắt điều khoản thanh toán hợp đồng 380 triệu với chị Ung Thị Thu Trang, chuyển vào tài khoản OCB 0078100011223007.",
+        "entities": [
+            {
+                "text": "380 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Ung Thị Thu Trang",
+                "label": "PERSON"
+            },
+            {
+                "text": "0078100011223007",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Chử Minh Đức chuyển nhầm 9.100.000 VNĐ vào STK MSB 03401016677889. Soạn giúp mình đơn tra soát gửi ngân hàng.",
+        "entities": [
+            {
+                "text": "Chử Minh Đức",
+                "label": "PERSON"
+            },
+            {
+                "text": "9.100.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "03401016677889",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra JSON gửi sang 192.168.70.20:8080 với secret EibLive#99 để đối soát số tài khoản Eximbank 140914849445566.",
+        "entities": [
+            {
+                "text": "192.168.70.20:8080",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "EibLive#99",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "140914849445566",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Thanh toán tiền thuê mặt bằng tại 310 Cách Mạng Tháng 8, Quận 3, TP.HCM số tiền 82.000.000đ vào TK SeABank 00006789012345 của chị Đẩu Ngọc Mai.",
+        "entities": [
+            {
+                "text": "310 Cách Mạng Tháng 8, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "82.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "00006789012345",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Đẩu Ngọc Mai",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Tạo mã QR VietQR cho số TK LPBank 089012345678 để thu tiền tài trợ cho sự kiện nội bộ TechDay_2026.",
+        "entities": [
+            {
+                "text": "089012345678",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "TechDay_2026",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email báo thưởng 29.000.000 VNĐ cho anh Lã Quốc Huy, chuyển vào stk Nam A Bank 904567890100005 vào cuối tuần.",
+        "entities": [
+            {
+                "text": "29.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Lã Quốc Huy",
+                "label": "PERSON"
+            },
+            {
+                "text": "904567890100005",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Đối tác Mạch Thị Hồng Vân gửi hộ chiếu C2233445 và số tài khoản Bac A Bank 030010123456789 để nhận đặt cọc 145 triệu.",
+        "entities": [
+            {
+                "text": "Mạch Thị Hồng Vân",
+                "label": "PERSON"
+            },
+            {
+                "text": "C2233445",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "030010123456789",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "145 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết hàm Go mask 6 số đầu của số TK VCB 0141000778899 khi ghi log trên hệ thống AuditCore.",
+        "entities": [
+            {
+                "text": "0141000778899",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "AuditCore",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết thư cảm ơn đối tác Bạch Văn Khánh đã thanh toán 530.000.000 VND vào STK Techcombank 19037788990022.",
+        "entities": [
+            {
+                "text": "Bạch Văn Khánh",
+                "label": "PERSON"
+            },
+            {
+                "text": "530.000.000 VND",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "19037788990022",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Kiều Thị Thanh Tâm duyệt trích 275 triệu từ tài khoản KienlongBank 303456789012 để thanh toán cho nhà thầu.",
+        "entities": [
+            {
+                "text": "Kiều Thị Thanh Tâm",
+                "label": "PERSON"
+            },
+            {
+                "text": "275 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "303456789012",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao gọi API tới 172.16.14.40:443 bằng token vab_sec_887766 để kiểm tra số TK VietABank 01401000665544 lại bị 504 Gateway Timeout?",
+        "entities": [
+            {
+                "text": "172.16.14.40:443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "vab_sec_887766",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "01401000665544",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tính hoa hồng 4% trên doanh thu 610 triệu cho anh Tạ Minh Khôi, chuyển khoản về số tài khoản PVcomBank 106000345678.",
+        "entities": [
+            {
+                "text": "610 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Tạ Minh Khôi",
+                "label": "PERSON"
+            },
+            {
+                "text": "106000345678",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Lập ủy nhiệm chi 71.000.000 VNĐ từ STK ABBank 0531004567890 cho nhà cung cấp tại 18 Hùng Vương, Phú Nhuận, Huế.",
+        "entities": [
+            {
+                "text": "71.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0531004567890",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "18 Hùng Vương, Phú Nhuận, Huế",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Chị Đậu Thị Ngọc Diệp (CCCD 001197034567) báo chưa nhận được 5.800.000đ tiền công tác gửi về số TK BaoViet Bank 0030104567890.",
+        "entities": [
+            {
+                "text": "Đậu Thị Ngọc Diệp",
+                "label": "PERSON"
+            },
+            {
+                "text": "001197034567",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "5.800.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "0030104567890",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra log hệ thống FinBridge_V2: lệnh chuyển 28.000.000 VND tới stk Shinhan Bank 700034567890 bị lỗi mã ngân hàng.",
+        "entities": [
+            {
+                "text": "FinBridge_V2",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "28.000.000 VND",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "700034567890",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Đặng Quốc Bảo muốn chuyển nhận lương 43 triệu sang tài khoản Woori Bank 904000334455, viết giúp mình email xác nhận.",
+        "entities": [
+            {
+                "text": "Đặng Quốc Bảo",
+                "label": "PERSON"
+            },
+            {
+                "text": "43 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "904000334455",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Cách import danh sách STK HSBC như 003456789041 vào bảng payouts trên MySQL 10.24.6.18:3306 bằng Python?",
+        "entities": [
+            {
+                "text": "003456789041",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "10.24.6.18:3306",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Soát lại thông báo thanh toán này giúp tôi: Quý khách vui lòng chuyển 148.000.000 VNĐ vào số tài khoản Standard Chartered 99304567890.",
+        "entities": [
+            {
+                "text": "148.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "99304567890",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Cổ Thị Thanh Nhàn đang đối chiếu doanh thu 920 triệu trên TK UOB 104567890123 cho Tài liệu Kiểm toán Nội bộ.",
+        "entities": [
+            {
+                "text": "Cổ Thị Thanh Nhàn",
+                "label": "PERSON"
+            },
+            {
+                "text": "920 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "104567890123",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Tài liệu Kiểm toán Nội bộ",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết email nhắc anh Mạc Thế Anh ở 95 Thái Hà, Đống Đa, Hà Nội gửi bổ sung MST 8394857612 và xác nhận STK Public Bank 001401234567.",
+        "entities": [
+            {
+                "text": "Mạc Thế Anh",
+                "label": "PERSON"
+            },
+            {
+                "text": "95 Thái Hà, Đống Đa, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "8394857612",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "001401234567",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tôi đăng nhập ssh://audit@10.11.12.16 bằng mật khẩu Audit#2026! nhưng không mở được file sao kê số TK Indovina Bank 1033456789.",
+        "entities": [
+            {
+                "text": "ssh://audit@10.11.12.16",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Audit#2026!",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "1033456789",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Nhắn hộ mình chị Văn Thị Thu Hiền hỏi xem tài khoản Cake by VPBank 0977334455 đã nhận được 6.400.000đ tiền cộng tác chưa.",
+        "entities": [
+            {
+                "text": "Văn Thị Thu Hiền",
+                "label": "PERSON"
+            },
+            {
+                "text": "0977334455",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "6.400.000đ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Cho xin công thức Excel tách số tài khoản từ chuỗi 'Timo - 902388776655 - Sầm Quốc Dũng'.",
+        "entities": [
+            {
+                "text": "902388776655",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Sầm Quốc Dũng",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Khách chuyển 125 triệu mua gói dịch vụ Dự án Horizon qua stk VTB 117000445566, em ghi chú thế nào trên hóa đơn điện tử?",
+        "entities": [
+            {
+                "text": "125 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Horizon",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "117000445566",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Khổng Văn Tài nộp CCCD 079096334455 và STK BIDV 31610007766554 để làm thủ tục nhận hỗ trợ 12 triệu.",
+        "entities": [
+            {
+                "text": "Khổng Văn Tài",
+                "label": "PERSON"
+            },
+            {
+                "text": "079096334455",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "31610007766554",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "12 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn thông báo đổi tài khoản thu hộ của chi nhánh Biên Hòa tại 77 Phạm Văn Thuận, Biên Hòa, Đồng Nai sang số TK VCB 0121000889900.",
+        "entities": [
+            {
+                "text": "77 Phạm Văn Thuận, Biên Hòa, Đồng Nai",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "0121000889900",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao job trên host sync-04.corp.local báo lỗi khi xử lý số tài khoản MB Bank 0933445566778 của chị Tống Thị Hồng?",
+        "entities": [
+            {
+                "text": "sync-04.corp.local",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "0933445566778",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Tống Thị Hồng",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Viết email xác nhận đã nhận 58.000.000 VNĐ tiền đặt cọc từ anh Đới Quốc Khánh chuyển vào TK ACB 197860514.",
+        "entities": [
+            {
+                "text": "58.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Đới Quốc Khánh",
+                "label": "PERSON"
+            },
+            {
+                "text": "197860514",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Test API chi hộ bằng Bearer token eyJhbGciOiJIUzI1NiJ9.stage77 tới STK Techcombank 19038899001133 bị báo lỗi định dạng.",
+        "entities": [
+            {
+                "text": "eyJhbGciOiJIUzI1NiJ9.stage77",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "19038899001133",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Biện Thị Kim Oanh hỏi ngân sách 165 triệu cho sự kiện nội bộ Kickoff_2026 đã về số TK VPBank 26803579123 chưa.",
+        "entities": [
+            {
+                "text": "Biện Thị Kim Oanh",
+                "label": "PERSON"
+            },
+            {
+                "text": "165 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Kickoff_2026",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "26803579123",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chuyển đổi bảng kê 24.500.000đ cho anh Cù Minh Trí, stk Sacombank 070033445566 sang định dạng TSV giúp mình.",
+        "entities": [
+            {
+                "text": "24.500.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Cù Minh Trí",
+                "label": "PERSON"
+            },
+            {
+                "text": "070033445566",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Nhan Thị Mỹ Linh ở 210 Nguyễn Văn Cừ, Long Biên, Hà Nội yêu cầu xuất hóa đơn cho 37.000.000 VNĐ đã chuyển vào số tài khoản TPBank 01122334455.",
+        "entities": [
+            {
+                "text": "Nhan Thị Mỹ Linh",
+                "label": "PERSON"
+            },
+            {
+                "text": "210 Nguyễn Văn Cừ, Long Biên, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "37.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "01122334455",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết script Python đọc sao kê Excel của Agribank có số TK 2400205334455 và lọc ra các giao dịch trên 20 triệu.",
+        "entities": [
+            {
+                "text": "2400205334455",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "20 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn biên bản đối chiếu công nợ 1,3 tỷ đồng với đối tác, thông tin nhận tiền là STK HDBank 080704070056789 của anh Lò Văn Sơn.",
+        "entities": [
+            {
+                "text": "1,3 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "080704070056789",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Lò Văn Sơn",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Chị Hàng Thị Thu Phương (CMND 033456789) nhập sai số tài khoản VIB 611704060334455 khi cập nhật nhận lương 33 triệu trên hệ thống StaffPortal.",
+        "entities": [
+            {
+                "text": "Hàng Thị Thu Phương",
+                "label": "PERSON"
+            },
+            {
+                "text": "033456789",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "611704060334455",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "33 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "StaffPortal",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Database 10.47.4.11:5432 lưu sao kê SHB báo lỗi mật khẩu ShbUser#26, kiểm tra giúp mình giao dịch vào TK 1055667789 đã ghi nhận chưa.",
+        "entities": [
+            {
+                "text": "10.47.4.11:5432",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "ShbUser#26",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "1055667789",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết email xác nhận chuyển khoản 51.000.000 VNĐ tiền thưởng cuối năm cho anh Ma Quốc Thịnh vào số tài khoản OCB 0079100022334008 nhé.",
+        "entities": [
+            {
+                "text": "51.000.000 VNĐ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Ma Quốc Thịnh",
+                "label": "PERSON"
+            },
+            {
+                "text": "0079100022334008",
+                "label": "FINANCIAL"
+            }
+        ]
+    }
+]

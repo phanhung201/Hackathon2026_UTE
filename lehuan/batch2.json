@@ -1,0 +1,660 @@
+[
+    {
+        "text": "Dự án Hydra của công ty mình đang bị lỗi connection refused khi kết nối tới 10.20.31.7:5432, anh chỉ giúp em cách sửa pg_hba.conf với.",
+        "entities": [
+            {
+                "text": "Dự án Hydra",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "10.20.31.7:5432",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Log báo 401 Unauthorized khi gọi API, mình dùng key sk-prod-8Hf3kLq92XzVb7TnWm4Rc1Yd. Bạn xem giúp lỗi này là do đâu nhé.",
+        "entities": [
+            {
+                "text": "sk-prod-8Hf3kLq92XzVb7TnWm4Rc1Yd",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "SSH vào bastion-hcm-02.corp.internal bị Permission denied (publickey), mình đã thử user deploy mà vẫn không được. Fix thế nào ạ?",
+        "entities": [
+            {
+                "text": "bastion-hcm-02.corp.internal",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Đây là đoạn stack trace từ hệ thống Orion Core chưa release: NullPointerException tại PaymentService.java:142. Giúp mình debug với, DB ở jdbc:mysql://172.16.8.24:3306/orion_prod.",
+        "entities": [
+            {
+                "text": "Orion Core",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "jdbc:mysql://172.16.8.24:3306/orion_prod",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Redis trên 192.168.50.12:6379 bị OOM liên tục, password là R3d!s#Hcm2026x. Anh nào biết cách tune maxmemory-policy không?",
+        "entities": [
+            {
+                "text": "192.168.50.12:6379",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "R3d!s#Hcm2026x",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Nguyễn Văn Hùng nhờ mình check lại pipeline CI/CD của Project Zephyr, token Jenkins là jnk_a91f77c20be44d5d8a03 mà build vẫn fail.",
+        "entities": [
+            {
+                "text": "Nguyễn Văn Hùng",
+                "label": "PERSON"
+            },
+            {
+                "text": "Project Zephyr",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "jnk_a91f77c20be44d5d8a03",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kubernetes pod báo CrashLoopBackOff, trong env có DB_PASSWORD=Kx9#mPq2$vLw và host là db-master-01.vn.corp. Mình nên check gì trước?",
+        "entities": [
+            {
+                "text": "Kx9#mPq2$vLw",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "db-master-01.vn.corp",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Em dán log nginx đây: upstream timed out khi gọi 10.8.0.15:8080. Hệ thống Lotus Gateway này chưa công bố, giúp em tối ưu proxy_read_timeout với.",
+        "entities": [
+            {
+                "text": "10.8.0.15:8080",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Lotus Gateway",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "AWS báo AccessDenied dù mình đã set AWS_SECRET_ACCESS_KEY=q8Zt3VnR/m2KdLw9XeYh5Bc0Pf7Ua1NgJs4Oi6Tx. Có phải policy IAM sai không?",
+        "entities": [
+            {
+                "text": "q8Zt3VnR/m2KdLw9XeYh5Bc0Pf7Ua1NgJs4Oi6Tx",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Trần Thị Mai Lan bên DevOps bảo dùng cluster ở 10.50.4.100 nhưng em ping không thông. Bạn giúp em debug firewall với?",
+        "entities": [
+            {
+                "text": "Trần Thị Mai Lan",
+                "label": "PERSON"
+            },
+            {
+                "text": "10.50.4.100",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Webhook Slack của team trả về 404, URL mình đang dùng là https://hooks.slack.com/services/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. Sai ở đâu vậy?",
+        "entities": [
+            {
+                "text": "https://hooks.slack.com/services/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",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần viết script backup cho database của hệ thống Atlas HR, tài khoản root mật khẩu Backup@Hcm#7731, server 10.30.2.18. Giúp mình viết cron job nhé.",
+        "entities": [
+            {
+                "text": "Atlas HR",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Backup@Hcm#7731",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "10.30.2.18",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Terraform apply bị lỗi quota khi tạo VM cho dự án Kỳ Lân Xanh, budget cloud năm nay là 1,2 tỷ đồng. Mình nên xin tăng quota kiểu gì?",
+        "entities": [
+            {
+                "text": "dự án Kỳ Lân Xanh",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "1,2 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Đây là file .env của mình: STRIPE_SECRET=sk_live_51NxQ7bKd9LmPw3ZtVr2Yc8Hf. Bạn giúp mình kiểm tra xem cấu hình webhook có đúng chưa.",
+        "entities": [
+            {
+                "text": "sk_live_51NxQ7bKd9LmPw3ZtVr2Yc8Hf",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "MongoDB connection string của mình là mongodb://admin:Mg0!Pass@10.12.9.33:27017/crm_internal, nhưng báo lỗi authentication failed. Fix giúp mình.",
+        "entities": [
+            {
+                "text": "Mg0!Pass",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "10.12.9.33:27017",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Em là Lê Quang Vinh, vừa nhận bàn giao hệ thống Titan Billing từ anh Phát. Log báo lỗi deadlock ở bảng invoice_items, em nên xử lý sao ạ?",
+        "entities": [
+            {
+                "text": "Lê Quang Vinh",
+                "label": "PERSON"
+            },
+            {
+                "text": "Titan Billing",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Phát",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Sao Jenkins không pull được repo git@gitlab.corp-vn.local:payments/core-ledger.git nhỉ? Mình đã add deploy key rồi.",
+        "entities": [
+            {
+                "text": "gitlab.corp-vn.local",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "core-ledger",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình xin lỗi dán hơi dài: [ERROR] 2026-03-14 Cannot connect to Elasticsearch at 10.77.5.60:9200 with token eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzdmMtc2VhcmNoIn0.Tq8Zp3. Nên check những gì?",
+        "entities": [
+            {
+                "text": "10.77.5.60:9200",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzdmMtc2VhcmNoIn0.Tq8Zp3",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Datacenter của công ty ở Lô C5, Khu Công nghệ cao, Quận 9, TP. Hồ Chí Minh đang mất kết nối với rack 12. Mình nên viết thông báo cho khách hàng thế nào?",
+        "entities": [
+            {
+                "text": "Lô C5, Khu Công nghệ cao, Quận 9, TP. Hồ Chí Minh",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình viết lại câu lệnh psql để restore dump của Project Nebula lên host pg-replica-03.hcm.internal, user dba_ro, mật khẩu Ne8ul@Rep#2026 nhé.",
+        "entities": [
+            {
+                "text": "Project Nebula",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "pg-replica-03.hcm.internal",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Ne8ul@Rep#2026",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình bị lỗi SSL handshake khi gọi https://api.hrm-internal.corp.vn/v2/payroll. Đây là API key: pk_9Tz4Wm7Xc2Lq8Vn1Bd5Hj3Ry. Bạn xem giúp.",
+        "entities": [
+            {
+                "text": "https://api.hrm-internal.corp.vn/v2/payroll",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "pk_9Tz4Wm7Xc2Lq8Vn1Bd5Hj3Ry",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Phạm Đức Thịnh bảo mình dùng tài khoản service svc-etl, secret là vT5#nQ8!zLm2 để chạy job ETL, nhưng Airflow báo auth failed. Bạn chỉ mình cách debug.",
+        "entities": [
+            {
+                "text": "Phạm Đức Thịnh",
+                "label": "PERSON"
+            },
+            {
+                "text": "vT5#nQ8!zLm2",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Grafana của mình hiện cảnh báo CPU 98% trên node 10.99.1.21. Hệ thống Sapphire Monitor mới triển khai nội bộ thôi, bạn gợi ý cách tuning giúp mình.",
+        "entities": [
+            {
+                "text": "10.99.1.21",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Sapphire Monitor",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình đang làm tài liệu 'Quy trình xử lý sự cố SEC-OPS-2026-v3' cho team, đoạn này mình paste từ file nội bộ. Bạn giúp mình viết lại cho gọn nhé.",
+        "entities": [
+            {
+                "text": "Quy trình xử lý sự cố SEC-OPS-2026-v3",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Docker login vào registry registry.hcm-corp.internal:5000 bị unauthorized, mình dùng password Dkr#Reg9Zt!48. Có cần cấu hình insecure-registries không?",
+        "entities": [
+            {
+                "text": "registry.hcm-corp.internal:5000",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Dkr#Reg9Zt!48",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Hợp đồng thuê server với nhà cung cấp trị giá 450 triệu đồng/năm, mình cần so sánh chi phí với AWS. Dự án Bạch Dương dự kiến cần 20 instance, bạn tính giúp.",
+        "entities": [
+            {
+                "text": "450 triệu đồng/năm",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Bạch Dương",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Script này lỗi ở dòng 37: requests.post(url, headers={'Authorization': 'Bearer ghp_Qw8Er3Ty7Ui1Op5As9Df2Gh4Jk6Lz0Xc'}). Giải thích giúp mình với.",
+        "entities": [
+            {
+                "text": "ghp_Qw8Er3Ty7Ui1Op5As9Df2Gh4Jk6Lz0Xc",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Hoàng Thị Thu Hà báo không đăng nhập được app, CCCD đăng ký là 079301004567. Mình đang tra log trong bảng users trên 10.14.3.9, query thế nào cho nhanh?",
+        "entities": [
+            {
+                "text": "Hoàng Thị Thu Hà",
+                "label": "PERSON"
+            },
+            {
+                "text": "079301004567",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "10.14.3.9",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Em cần migrate dữ liệu lương từ file Excel sang hệ thống Payroll Hera, ví dụ lương của bạn Đặng Minh Khoa là 32.500.000 VNĐ/tháng. Viết giúp em script Python với.",
+        "entities": [
+            {
+                "text": "Payroll Hera",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Đặng Minh Khoa",
+                "label": "PERSON"
+            },
+            {
+                "text": "32.500.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "ssh -p 2222 ubuntu@203.0.113.57 bị treo ở bước key exchange, có phải do MTU không? Server này là jump host của chi nhánh Đà Nẵng.",
+        "entities": [
+            {
+                "text": "203.0.113.57",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Mình dán nguyên file config: DB_HOST=10.41.6.88, DB_PORT=3307, DB_USER=reporting, DB_PASS=Rp#2026!Hcm@vn. App vẫn không connect được, giúp mình với.",
+        "entities": [
+            {
+                "text": "10.41.6.88",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "3307",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Rp#2026!Hcm@vn",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tên miền nội bộ intranet-erp.vietcorp.local resolve ra IP sai, mình dùng BIND9. Hệ thống ERP Garuda còn đang UAT, bạn chỉ cho mình cách chỉnh zone file nhé.",
+        "entities": [
+            {
+                "text": "intranet-erp.vietcorp.local",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "ERP Garuda",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình là Võ Thanh Tùng, MST cá nhân 8423719056, đang làm form khai báo thuế trên cổng nội bộ Portal Kappa. Bạn giúp mình viết validate input bằng regex.",
+        "entities": [
+            {
+                "text": "Võ Thanh Tùng",
+                "label": "PERSON"
+            },
+            {
+                "text": "8423719056",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "Portal Kappa",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Pipeline GitHub Actions fail ở bước deploy lên 10.120.7.14 vì secret DEPLOY_TOKEN=dpl_7Xk2Mq9Wz4Lt8Vb3Rn6Yc1Hf bị sai format. Bạn xem giúp.",
+        "entities": [
+            {
+                "text": "10.120.7.14",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "dpl_7Xk2Mq9Wz4Lt8Vb3Rn6Yc1Hf",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Báo cáo doanh thu quý 3 của chi nhánh là 18,7 tỷ đồng, mình đang tạo dashboard trên hệ thống Insight Prism chưa công bố. Viết giúp mình truy vấn SQL tổng hợp theo tháng.",
+        "entities": [
+            {
+                "text": "18,7 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Insight Prism",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Làm sao để rotate password cho tài khoản admin trên RabbitMQ ở mq-prod-01.hcm.corp? Mật khẩu hiện tại là Rb!tMq#5521Zx, mình sợ bị lộ.",
+        "entities": [
+            {
+                "text": "mq-prod-01.hcm.corp",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Rb!tMq#5521Zx",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Bùi Hữu Nghĩa nhờ em dọn log trên server văn phòng ở 125 Nguyễn Thị Minh Khai, Quận 3, TP.HCM. Em dùng logrotate nhưng không thấy hiệu lực, anh chị xem giúp.",
+        "entities": [
+            {
+                "text": "Bùi Hữu Nghĩa",
+                "label": "PERSON"
+            },
+            {
+                "text": "125 Nguyễn Thị Minh Khai, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần debug lỗi JWT expired. Secret ký token đang để là jwt_s3cr3t_Hcm$2026_Zk9, còn payload có sub là user nội bộ của Project Valkyrie. Giúp mình đổi sang RS256.",
+        "entities": [
+            {
+                "text": "jwt_s3cr3t_Hcm$2026_Zk9",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Project Valkyrie",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Thằng em mới vào ném cho mình đống log này: FATAL: password authentication failed for user 'etl_user' at host 10.60.15.3 port 5433. Mình nên hướng dẫn nó check những gì?",
+        "entities": [
+            {
+                "text": "10.60.15.3",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "5433",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Cho mình hỏi cách mask thông tin trước khi gửi log cho vendor. Ví dụ dòng: user=guest token=tk_Lp4Zx8Cv2Bn6Mq1Wd9 ip=10.5.77.201. Có tool nào làm tự động không?",
+        "entities": [
+            {
+                "text": "tk_Lp4Zx8Cv2Bn6Mq1Wd9",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "10.5.77.201",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Mình muốn viết runbook cho hệ thống Cobalt Vault, gồm cách khởi động lại service trên vault-node-04.corp.vn và cách lấy unseal key Xu8Rk2Pw9Mz4Ld7Nq3Tb. Giúp mình format cho đẹp.",
+        "entities": [
+            {
+                "text": "Cobalt Vault",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "vault-node-04.corp.vn",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Xu8Rk2Pw9Mz4Ld7Nq3Tb",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Số tài khoản nhận thanh toán của nhà cung cấp là 0071001234567 tại Vietcombank, hợp đồng 2,4 tỷ đồng. Mình đang tích hợp API đối soát, bạn giúp mình parse file CSV sao kê nhé.",
+        "entities": [
+            {
+                "text": "0071001234567",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "2,4 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Config Prometheus của mình scrape target 10.200.3.45:9100 bị down. Mình đã nhờ chị Đỗ Thị Hạnh mở port rồi mà vẫn lỗi, bạn xem giúp.",
+        "entities": [
+            {
+                "text": "10.200.3.45:9100",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Đỗ Thị Hạnh",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Sao pip install từ private repo lại lỗi 403? URL là https://pypi.corp-vn.internal/simple, dùng token pypi-AgEIcHlwaS5vcmcCJGM4Zjk3. Giúp mình nhé.",
+        "entities": [
+            {
+                "text": "https://pypi.corp-vn.internal/simple",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "pypi-AgEIcHlwaS5vcmcCJGM4Zjk3",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Lúc onboarding tôi lưu thông tin nhân viên mới Lý Gia Bảo, hộ chiếu C8472916 trong ticket IT. Cách nào để encrypt cột này trong database cho an toàn?",
+        "entities": [
+            {
+                "text": "Lý Gia Bảo",
+                "label": "PERSON"
+            },
+            {
+                "text": "C8472916",
+                "label": "ID_PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Oracle DB bị ORA-12541 TNS no listener ở ora-fin-01.corp.vn:1521. Đây là hệ thống tài chính Mercury Ledger chưa công bố, bạn chỉ mình cách kiểm tra listener.ora.",
+        "entities": [
+            {
+                "text": "ora-fin-01.corp.vn:1521",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Mercury Ledger",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Tôi nên lưu Azure client secret ở đâu cho an toàn? Hiện tại nó đang nằm trong code: client_secret = 'aZ8~Qk3Lm9.Xv2Nr7Tb5Wc1Hd4Yf6Pj0'. Trên môi trường chạy app là VM 10.88.12.5.",
+        "entities": [
+            {
+                "text": "aZ8~Qk3Lm9.Xv2Nr7Tb5Wc1Hd4Yf6Pj0",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "10.88.12.5",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Chi phí vận hành cluster Hadoop của Dự án Thiên Hà năm nay vượt ngân sách 3,5 tỷ đồng. Bạn giúp mình lập kế hoạch tối ưu chi phí với các node trong dải 10.150.0.0/24.",
+        "entities": [
+            {
+                "text": "Dự án Thiên Hà",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "3,5 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "10.150.0.0/24",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Nhờ bạn xem giúp: kết nối LDAP tới ldap://dc01.hcmcorp.local:389 với bind DN cn=admin và mật khẩu Ld@pBind!8842 bị báo invalid credentials 49.",
+        "entities": [
+            {
+                "text": "ldap://dc01.hcmcorp.local:389",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Ld@pBind!8842",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Em Trương Minh Châu ở văn phòng 45 Lê Lợi, Phường Bến Nghé, Quận 1 báo không truy cập được fs-hr-01.hcm.corp. Mình nên check DNS hay quyền SMB trước?",
+        "entities": [
+            {
+                "text": "Trương Minh Châu",
+                "label": "PERSON"
+            },
+            {
+                "text": "45 Lê Lợi, Phường Bến Nghé, Quận 1",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "fs-hr-01.hcm.corp",
+                "label": "SERVER_INFO"
+            }
+        ]
+    }
+]

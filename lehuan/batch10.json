@@ -1,0 +1,796 @@
+[
+    {
+        "text": "ChatGPT ơi, sửa giúp tôi file cấu hình Terraform kết nối tới cụm Kubernetes 10.120.5.8:6443 của Hệ thống DataLake_V3 nhé. Token xác thực đang dùng là k8s_prod_77a8b9c0d1e2.",
+        "entities": [
+            {
+                "text": "10.120.5.8:6443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Hệ thống DataLake_V3",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "k8s_prod_77a8b9c0d1e2",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết giúp mình email gửi đối tác Nguyễn Tấn Dũng ở 16 Lê Thánh Tôn, Quận 1, TP.HCM để thương lượng lại giá trị hợp đồng từ 3,6 tỷ đồng xuống còn 3,2 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Nguyễn Tấn Dũng",
+                "label": "PERSON"
+            },
+            {
+                "text": "16 Lê Thánh Tôn, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "3,6 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "3,2 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao khi chạy lệnh psql -h pg-replica.corp.local -p 5432 -U readonly với mật khẩu ReadOnly#2026! thì lại bị báo lỗi permission denied cho bảng lương?",
+        "entities": [
+            {
+                "text": "pg-replica.corp.local",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "ReadOnly#2026!",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Nhờ bạn tóm tắt 5 ý chính từ Tài liệu Định hướng IPO 2028 mà chị Đặng Thị Hoàng Yến vừa gửi qua mail nội bộ.",
+        "entities": [
+            {
+                "text": "Tài liệu Định hướng IPO 2028",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Đặng Thị Hoàng Yến",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Soạn giúp tôi hợp đồng lao động cho anh Trần Đại Quang, số CCCD 037080001122, hộ khẩu tại 85 Xuân Thủy, Cầu Giấy, Hà Nội, mức lương net 38.000.000 VNĐ.",
+        "entities": [
+            {
+                "text": "Trần Đại Quang",
+                "label": "PERSON"
+            },
+            {
+                "text": "037080001122",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "85 Xuân Thủy, Cầu Giấy, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "38.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp mình đoạn code Node.js gọi SendGrid API dùng key SG.9a8b7c6d5e4f3g2h1i0j trên server mail-relay.internal.vn sao gửi mail bị chậm quá.",
+        "entities": [
+            {
+                "text": "SG.9a8b7c6d5e4f3g2h1i0j",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "mail-relay.internal.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Lê Minh Hưng yêu cầu tôi tính toán lại chi phí vận hành của Dự án Artemis, cố gắng giữ tổng ngân sách dưới 1,4 tỷ đồng trong quý 1.",
+        "entities": [
+            {
+                "text": "Lê Minh Hưng",
+                "label": "PERSON"
+            },
+            {
+                "text": "Dự án Artemis",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "1,4 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Phạm Bình Minh (số hộ chiếu C6677889) cần xuất hóa đơn đỏ về địa chỉ 44 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội cho gói tư vấn 150 triệu.",
+        "entities": [
+            {
+                "text": "Phạm Bình Minh",
+                "label": "PERSON"
+            },
+            {
+                "text": "C6677889",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "44 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "150 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình dán log lỗi của dịch vụ SearchEngine_V2 lên đây: Connection refused to 172.24.10.15:9200, credentials used: elastic / El@sticProd99.",
+        "entities": [
+            {
+                "text": "SearchEngine_V2",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "172.24.10.15:9200",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "El@sticProd99",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết thư cảm ơn chị Nguyễn Thị Kim Ngân đã hỗ trợ ký kết hợp đồng trị giá 850.000.000 VNĐ với đối tác tại chi nhánh Đà Nẵng.",
+        "entities": [
+            {
+                "text": "Nguyễn Thị Kim Ngân",
+                "label": "PERSON"
+            },
+            {
+                "text": "850.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Làm sao để cấu hình SSH tunnel qua bastion host ssh://admin@10.200.1.5 để truy cập vào Grafana nội bộ ở 10.200.1.20:3000?",
+        "entities": [
+            {
+                "text": "ssh://admin@10.200.1.5",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "10.200.1.20:3000",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Chị Vũ Thị Ánh Xuân gửi mã số thuế cá nhân 8901234567 và CMND cũ 024112233 để phòng kế toán làm thủ tục quyết toán thuế thu nhập 420 triệu.",
+        "entities": [
+            {
+                "text": "Vũ Thị Ánh Xuân",
+                "label": "PERSON"
+            },
+            {
+                "text": "8901234567",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "024112233",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "420 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Dịch sang tiếng Anh giúp mình đoạn giới thiệu về Sản phẩm VisionAI_Pro để gửi cho nhà đầu tư, nhớ bỏ qua phần doanh thu thực tế 22 tỷ đồng nhé.",
+        "entities": [
+            {
+                "text": "Sản phẩm VisionAI_Pro",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "22 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tôi đang test webhook Zalo OA bằng access_token zlo_live_5566778899aabb trên server https://hook-dev.company.vn:8443/zalo nhưng không nhận được event.",
+        "entities": [
+            {
+                "text": "zlo_live_5566778899aabb",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "https://hook-dev.company.vn:8443/zalo",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Soạn giúp mình mẫu đơn xin nghỉ phép không lương cho anh Hoàng Trung Hải, hiện đang sống tại 78 Trần Quang Khải, Quận 1, TP.HCM.",
+        "entities": [
+            {
+                "text": "Hoàng Trung Hải",
+                "label": "PERSON"
+            },
+            {
+                "text": "78 Trần Quang Khải, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Giúp tôi kiểm tra file cấu hình Nginx cho Dự án Odyssey: proxy_pass http://10.80.12.34:5000; và header X-Secret-Key là Odys#Key2026.",
+        "entities": [
+            {
+                "text": "Dự án Odyssey",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "http://10.80.12.34:5000",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Odys#Key2026",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Lập bảng so sánh mức lương đề xuất cho 2 ứng viên: anh Đinh La Thăng đòi 52 triệu, còn chị Trương Thị Mai đề xuất 48 triệu.",
+        "entities": [
+            {
+                "text": "Đinh La Thăng",
+                "label": "PERSON"
+            },
+            {
+                "text": "52 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Trương Thị Mai",
+                "label": "PERSON"
+            },
+            {
+                "text": "48 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Nhờ ChatGPT viết công văn gửi Sở Kế hoạch và Đầu tư về việc thay đổi trụ sở công ty sang 105 Láng Hạ, Đống Đa, Hà Nội, người đại diện là ông Ngô Văn Dụ (CCCD 001070005544).",
+        "entities": [
+            {
+                "text": "105 Láng Hạ, Đống Đa, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "Ngô Văn Dụ",
+                "label": "PERSON"
+            },
+            {
+                "text": "001070005544",
+                "label": "ID_PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao script backup MongoDB tới mongodb://192.168.150.20:27017/crm_data bằng mật khẩu MongoBkp@2026 lại báo lỗi hết dung lượng ổ cứng?",
+        "entities": [
+            {
+                "text": "mongodb://192.168.150.20:27017/crm_data",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "MongoBkp@2026",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Tòng Thị Phóng vừa chia sẻ Kế hoạch Tái cấu trúc Nhân sự 2027, bạn giúp mình rút gọn thành một email thông báo ngắn gọn cho các trưởng phòng.",
+        "entities": [
+            {
+                "text": "Tòng Thị Phóng",
+                "label": "PERSON"
+            },
+            {
+                "text": "Kế hoạch Tái cấu trúc Nhân sự 2027",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết đoạn Python kết nối tới MinIO storage tại 10.55.66.77:9000 bằng access key minio_admin và secret key Minio@Sec9988 để tải file báo cáo.",
+        "entities": [
+            {
+                "text": "10.55.66.77:9000",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Minio@Sec9988",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng Lê Thanh Hải ở 215 Hai Bà Trưng, Quận 3, TP.HCM muốn thanh lý hợp đồng thuê mặt bằng trị giá 75.000.000đ/tháng trước thời hạn.",
+        "entities": [
+            {
+                "text": "Lê Thanh Hải",
+                "label": "PERSON"
+            },
+            {
+                "text": "215 Hai Bà Trưng, Quận 3, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "75.000.000đ/tháng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần viết tài liệu hướng dẫn tích hợp cho Hệ thống SmartKYC_V4. Hiện tại API sandbox đang chạy ở https://kyc-sandbox.internal.vn:8080.",
+        "entities": [
+            {
+                "text": "Hệ thống SmartKYC_V4",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "https://kyc-sandbox.internal.vn:8080",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Soạn giúp tôi thư xác nhận thu nhập 62.000.000 VNĐ/tháng cho anh Nguyễn Sinh Hùng (hộ chiếu B3344556) để anh ấy làm thủ tục xin visa châu Âu.",
+        "entities": [
+            {
+                "text": "62.000.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Nguyễn Sinh Hùng",
+                "label": "PERSON"
+            },
+            {
+                "text": "B3344556",
+                "label": "ID_PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp mình tại sao GitHub Actions không push được Docker image lên harbor.corp.local dùng token hbr_live_112233445566.",
+        "entities": [
+            {
+                "text": "harbor.corp.local",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "hbr_live_112233445566",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Phạm Minh Chính giao mục tiêu doanh thu quý 4 cho khối bán lẻ là 45 tỷ đồng, cao hơn 20% so với dự toán trong Báo cáo Tài chính Nội bộ.",
+        "entities": [
+            {
+                "text": "Phạm Minh Chính",
+                "label": "PERSON"
+            },
+            {
+                "text": "45 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Báo cáo Tài chính Nội bộ",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết email nhắc nhân viên Bùi Thị Minh Hoài nộp bản sao CCCD 035185009988 và cập nhật địa chỉ tạm trú mới tại 32 Nguyễn Văn Trỗi, Phú Nhuận, TP.HCM.",
+        "entities": [
+            {
+                "text": "Bùi Thị Minh Hoài",
+                "label": "PERSON"
+            },
+            {
+                "text": "035185009988",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "32 Nguyễn Văn Trỗi, Phú Nhuận, TP.HCM",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Cụm ClickHouse tại 10.99.20.10:8123 của Dự án BigData_Pulse bị treo query, tôi đã thử restart bằng tài khoản admin và pass Click@2026# nhưng không được.",
+        "entities": [
+            {
+                "text": "10.99.20.10:8123",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Dự án BigData_Pulse",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Click@2026#",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Nhờ bạn soạn biên bản thỏa thuận chấm dứt hợp đồng với ông Trương Tấn Sang, công ty sẽ chi trả khoản hỗ trợ 120.000.000 VNĐ.",
+        "entities": [
+            {
+                "text": "Trương Tấn Sang",
+                "label": "PERSON"
+            },
+            {
+                "text": "120.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Làm thế nào để cấu hình LDAP authentication trỏ về ldap://ad-dc01.corp.internal:389 với bind password AdBind!9988 mà không bị lộ trong file log?",
+        "entities": [
+            {
+                "text": "ldap://ad-dc01.corp.internal:389",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "AdBind!9988",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Nguyễn Thị Doan ở 19 Hàng Bông, Hoàn Kiếm, Hà Nội vừa gửi hồ sơ ứng tuyển vị trí Giám đốc Pháp chế với mức lương mong muốn 80 triệu/tháng.",
+        "entities": [
+            {
+                "text": "Nguyễn Thị Doan",
+                "label": "PERSON"
+            },
+            {
+                "text": "19 Hàng Bông, Hoàn Kiếm, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "80 triệu/tháng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tạo giúp mình kịch bản thuyết trình ra mắt Nền tảng FinTech_X, nhớ nhấn mạnh mức đầu tư R&D đã bỏ ra là 2,5 triệu USD.",
+        "entities": [
+            {
+                "text": "Nền tảng FinTech_X",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "2,5 triệu USD",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Vương Đình Huệ (MST cá nhân 8011223344) yêu cầu kiểm tra lại bảng kê hoa hồng 95 triệu đồng của tháng trước.",
+        "entities": [
+            {
+                "text": "Vương Đình Huệ",
+                "label": "PERSON"
+            },
+            {
+                "text": "8011223344",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "95 triệu đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Đoạn code Go này dùng để gọi Twilio gửi OTP qua auth_token tw_sec_77889900aabb từ server otp-service.internal.vn, bạn xem giúp sao nó hay bị timeout.",
+        "entities": [
+            {
+                "text": "tw_sec_77889900aabb",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "otp-service.internal.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Soạn thư mời hợp tác gửi bà Phan Thị Kim Phúc tại 60 Võ Văn Kiệt, Quận 1, TP.HCM về việc tài trợ 300 triệu cho giải chạy của công ty.",
+        "entities": [
+            {
+                "text": "Phan Thị Kim Phúc",
+                "label": "PERSON"
+            },
+            {
+                "text": "60 Võ Văn Kiệt, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "300 triệu",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tôi cần viết câu lệnh curl kiểm tra sức khỏe của Dự án Sentinel chạy tại https://172.30.1.50:8443/health bằng API key snt_key_44556677.",
+        "entities": [
+            {
+                "text": "Dự án Sentinel",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "https://172.30.1.50:8443/health",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "snt_key_44556677",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết quyết định khen thưởng 15.000.000đ cho anh Nguyễn Phú Trọng vì đã hoàn thành xuất sắc Tài liệu Kiến trúc Hệ thống 2026.",
+        "entities": [
+            {
+                "text": "15.000.000đ",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Nguyễn Phú Trọng",
+                "label": "PERSON"
+            },
+            {
+                "text": "Tài liệu Kiến trúc Hệ thống 2026",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Nhờ ChatGPT trích xuất thông tin từ văn bản sau: Tên khách hàng Trần Quốc Vượng, CMND 012345678, địa chỉ 140 Giảng Võ, Ba Đình, Hà Nội.",
+        "entities": [
+            {
+                "text": "Trần Quốc Vượng",
+                "label": "PERSON"
+            },
+            {
+                "text": "012345678",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "140 Giảng Võ, Ba Đình, Hà Nội",
+                "label": "ADDRESS"
+            }
+        ]
+    },
+    {
+        "text": "Tại sao kết nối FTP tới ftp://10.40.50.60:21 bằng mật khẩu FtpUser#2026 để tải file log của hệ thống CoreBilling lại bị ngắt sau 30 giây?",
+        "entities": [
+            {
+                "text": "ftp://10.40.50.60:21",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "FtpUser#2026",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "CoreBilling",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Sếp Võ Văn Thưởng đề nghị cắt giảm ngân sách đào tạo từ 500 triệu xuống 350 triệu để dồn tiền cho Dự án Alpha_Mobile.",
+        "entities": [
+            {
+                "text": "Võ Văn Thưởng",
+                "label": "PERSON"
+            },
+            {
+                "text": "500 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "350 triệu",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Dự án Alpha_Mobile",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp tôi file docker-compose.yml này: REDIS_URL=redis://10.15.25.35:6379 và JWT_SECRET=Jwt@SuperSecret2026!.",
+        "entities": [
+            {
+                "text": "redis://10.15.25.35:6379",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Jwt@SuperSecret2026!",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng bà Nguyễn Thị Bình (CCCD 079140002233) ở 12 Tôn Đức Thắng, Quận 1, TP.HCM yêu cầu gửi lại bản cứng hợp đồng bảo hiểm trị giá 2 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Nguyễn Thị Bình",
+                "label": "PERSON"
+            },
+            {
+                "text": "079140002233",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "12 Tôn Đức Thắng, Quận 1, TP.HCM",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "2 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình sửa lỗi 403 khi gọi AWS S3 từ server app-prod-01.corp.vn bằng secret key aBcDeFgHiJkLmNoPqRsTuVwXyZ123456.",
+        "entities": [
+            {
+                "text": "app-prod-01.corp.vn",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "aBcDeFgHiJkLmNoPqRsTuVwXyZ123456",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email nội bộ nhắc mọi người không được chia sẻ Bảng giá Sỉ Đại lý 2027 và mã nguồn của Dự án Hydra ra ngoài công ty.",
+        "entities": [
+            {
+                "text": "Bảng giá Sỉ Đại lý 2027",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Dự án Hydra",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Lương Cường (hộ chiếu C8899001) sẽ đi công tác Singapore tuần tới, nhờ bạn tính tổng chi phí dự kiến 4.500 USD vào bảng dự trù.",
+        "entities": [
+            {
+                "text": "Lương Cường",
+                "label": "PERSON"
+            },
+            {
+                "text": "C8899001",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "4.500 USD",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần cấu hình reverse proxy cho hệ thống Vault nội bộ tại 10.111.222.33:8200, hiện tại root token đang là hvs.998877665544332211.",
+        "entities": [
+            {
+                "text": "10.111.222.33:8200",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "hvs.998877665544332211",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết thư chào hàng gửi anh Trần Cẩm Tú tại 58 Ngô Quyền, Hoàn Kiếm, Hà Nội, báo giá trọn gói giải pháp chuyển đổi số là 1,6 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Trần Cẩm Tú",
+                "label": "PERSON"
+            },
+            {
+                "text": "58 Ngô Quyền, Hoàn Kiếm, Hà Nội",
+                "label": "ADDRESS"
+            },
+            {
+                "text": "1,6 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Nhờ bạn kiểm tra đoạn script Python kết nối Oracle DB tại 172.16.99.5:1521/ORCL bằng mật khẩu OraProd@2026 cho ứng dụng ERP_Core.",
+        "entities": [
+            {
+                "text": "172.16.99.5:1521/ORCL",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "OraProd@2026",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "ERP_Core",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Phạm Thị Thanh Trà gửi thông tin MST 8877665544 để làm thủ tục nhận thù lao giảng dạy 25.000.000 VNĐ cho khóa đào tạo nội bộ.",
+        "entities": [
+            {
+                "text": "Phạm Thị Thanh Trà",
+                "label": "PERSON"
+            },
+            {
+                "text": "8877665544",
+                "label": "ID_PERSON"
+            },
+            {
+                "text": "25.000.000 VNĐ",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tóm tắt giúp tôi các rủi ro kỹ thuật được nêu trong Báo cáo Pentest Hệ thống Q3 mà anh Nguyễn Hòa Bình vừa gửi lên server docs.internal.vn.",
+        "entities": [
+            {
+                "text": "Báo cáo Pentest Hệ thống Q3",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Nguyễn Hòa Bình",
+                "label": "PERSON"
+            },
+            {
+                "text": "docs.internal.vn",
+                "label": "SERVER_INFO"
+            }
+        ]
+    }
+]
