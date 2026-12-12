@@ -1,0 +1,688 @@
+[
+    {
+        "text": "Viết lại email này cho chuyên nghiệp hơn: Trong quý 1/2027 chúng ta ra mắt cổng thanh toán Nova Pay và module Helios Analytics, cả hai chưa công bố với khách hàng.",
+        "entities": [
+            {
+                "text": "Nova Pay",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Helios Analytics",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Tóm tắt giúp mình nội dung Tài liệu thiết kế kiến trúc SAD-2026-014 thành 5 gạch đầu dòng để họp sáng mai.",
+        "entities": [
+            {
+                "text": "Tài liệu thiết kế kiến trúc SAD-2026-014",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Test API trên https://staging-nova.corp-vn.internal:8443 trả về 502 Bad Gateway, bạn xem giúp mình có phải do cấu hình reverse proxy không?",
+        "entities": [
+            {
+                "text": "https://staging-nova.corp-vn.internal:8443",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Mình đang kết nối thử tới jdbc:postgresql://10.70.9.21:5432/nova_stg nhưng báo lỗi SSL, key staging là stg_4Fh7Jk2Ln9Qw5Zx8Bv3Mc1Td. Giúp mình debug với.",
+        "entities": [
+            {
+                "text": "jdbc:postgresql://10.70.9.21:5432/nova_stg",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "stg_4Fh7Jk2Ln9Qw5Zx8Bv3Mc1Td",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Đinh Thế Anh yêu cầu bổ sung vào roadmap mục tiêu doanh thu năm đầu 40 tỷ đồng. Soạn giúp mình đoạn mô tả để dán vào slide.",
+        "entities": [
+            {
+                "text": "Đinh Thế Anh",
+                "label": "PERSON"
+            },
+            {
+                "text": "40 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết thông cáo báo chí nháp cho sản phẩm Lumina Wallet, dự kiến ra mắt tháng 3/2027 và vẫn đang giữ kín. Giọng văn trẻ trung.",
+        "entities": [
+            {
+                "text": "Lumina Wallet",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Đây là danh sách tính năng bản beta Project Kraken, còn mật đến hết quý 1: thanh toán QR offline, hạn mức tự động và chia hóa đơn. Sắp xếp theo mức ưu tiên giúp mình.",
+        "entities": [
+            {
+                "text": "Project Kraken",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Lập kế hoạch sprint 2 tuần cho squad làm module Sigma Insights, dự toán nhân lực 480 triệu đồng/tháng, chị Phạm Thị Ái Vân làm Product Owner.",
+        "entities": [
+            {
+                "text": "Sigma Insights",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "480 triệu đồng/tháng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Phạm Thị Ái Vân",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Viết tài liệu hướng dẫn tích hợp giúp mình, ví dụ gọi endpoint https://api-sandbox.paynext.corp-vn.internal/v1/charges với header Authorization: Bearer sbx_7Gh2Kp9Lw4Qz8Xc3Vn6Bm1Ty.",
+        "entities": [
+            {
+                "text": "https://api-sandbox.paynext.corp-vn.internal/v1/charges",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "sbx_7Gh2Kp9Lw4Qz8Xc3Vn6Bm1Ty",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Feature flag của Tiger Checkout đang bật sai trên môi trường 10.70.12.40:3000, mình nên rollback thế nào? Tính năng này chưa công bố nên đừng đoán tên đối thủ.",
+        "entities": [
+            {
+                "text": "Tiger Checkout",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "10.70.12.40:3000",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Viết lại release note nội bộ cho bản v0.9.3 của hệ thống Delta Mobile: thêm đăng nhập sinh trắc học, sửa lỗi đồng bộ. Đừng nhắc tên khách hàng pilot Trần Gia Khiêm.",
+        "entities": [
+            {
+                "text": "Delta Mobile",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Trần Gia Khiêm",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Giai đoạn 1 của Dự án Hồng Ngọc có ngân sách 9,6 tỷ đồng, trong đó 2,1 tỷ đồng dành cho bảo mật. Giúp mình trình bày dưới dạng bảng chi phí.",
+        "entities": [
+            {
+                "text": "Dự án Hồng Ngọc",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "9,6 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "2,1 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình dán file docker-compose của môi trường thử nghiệm: DB_URL=postgres://qa_user:Qa#Nova2026x@10.71.3.15:5432/qa_db. Bạn kiểm tra có gì sai cú pháp không?",
+        "entities": [
+            {
+                "text": "Qa#Nova2026x",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "10.71.3.15:5432",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Viết test case cho luồng đăng nhập của Falcon Auth bản nội bộ, backend chạy ở staging-falcon.corp-vn.internal:8080 và dùng token thử nghiệm tok_stg_5Rm8Qz2Lp7Wx4Vc1Bn9Hd.",
+        "entities": [
+            {
+                "text": "Falcon Auth",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "staging-falcon.corp-vn.internal:8080",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "tok_stg_5Rm8Qz2Lp7Wx4Vc1Bn9Hd",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Triệu Thị Thu Sương trong team Growth muốn mình viết bản mô tả tính năng điểm thưởng Mango Loyalty cho landing page, nhưng mới chỉ nội bộ biết, chưa được phép lộ.",
+        "entities": [
+            {
+                "text": "Triệu Thị Thu Sương",
+                "label": "PERSON"
+            },
+            {
+                "text": "Mango Loyalty",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Roadmap quý 2/2027: ra mắt Orbit Search vào tháng 4, Pulse Chat vào tháng 6. Giúp mình vẽ lại thành timeline dạng bảng cho slide báo cáo lãnh đạo.",
+        "entities": [
+            {
+                "text": "Orbit Search",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Pulse Chat",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Em viết script migrate dữ liệu sang cụm mới, kết nối tới redis://:Rd!Stg2026Lm@10.72.5.19:6379/2 nhưng bị NOAUTH. Anh chỉ giúp em cách truyền password đúng.",
+        "entities": [
+            {
+                "text": "Rd!Stg2026Lm",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "10.72.5.19:6379",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình soạn câu hỏi phỏng vấn người dùng thử nghiệm cho Jade Cloud, sản phẩm lưu trữ chưa công bố, người phụ trách nghiên cứu là anh Cung Văn Hậu.",
+        "entities": [
+            {
+                "text": "Jade Cloud",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Cung Văn Hậu",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Pipeline deploy của Cypress CRM lỗi ở bước push image lên registry reg-stg.corp-vn.internal:5000, biến REG_PASS đang là Rg#Cyp2026!wX. Bạn xem giúp mình.",
+        "entities": [
+            {
+                "text": "Cypress CRM",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "reg-stg.corp-vn.internal:5000",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Rg#Cyp2026!wX",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Hợp đồng thử nghiệm với đối tác trị giá 780 triệu đồng, phạm vi gồm tích hợp Vega Notify vào ứng dụng của họ. Tóm tắt điều khoản giúp mình.",
+        "entities": [
+            {
+                "text": "780 triệu đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Vega Notify",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần đổi tên hiển thị cho PRD-2026-021 và RFC-INT-0087 trong wiki nội bộ cho thống nhất. Bạn gợi ý quy ước đặt tên tài liệu kỹ thuật nhé.",
+        "entities": [
+            {
+                "text": "PRD-2026-021",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "RFC-INT-0087",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn email gửi Giám đốc Công nghệ Nghiêm Xuân Bách để xin duyệt lịch freeze code cho bản Maple Scheduler vào ngày 15/01/2027.",
+        "entities": [
+            {
+                "text": "Nghiêm Xuân Bách",
+                "label": "PERSON"
+            },
+            {
+                "text": "Maple Scheduler",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Log báo ECONNREFUSED 10.72.8.33:9092 khi producer của Ember Mail đẩy message. Kafka này chỉ chạy trong staging, bạn chỉ mình cách kiểm tra listener nhé.",
+        "entities": [
+            {
+                "text": "10.72.8.33:9092",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Ember Mail",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Dự báo doanh thu năm đầu của Quartz Pay là 26 tỷ đồng, năm hai là 61 tỷ đồng. Hãy viết đoạn mô tả mô hình tăng trưởng cho bản trình bày nội bộ.",
+        "entities": [
+            {
+                "text": "Quartz Pay",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "26 tỷ đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "61 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình đang viết README cho repo nội bộ nova-core, cần hướng dẫn cài đặt cho dev mới: clone từ git@git.corp-vn.internal:product/nova-core.git rồi chạy make setup.",
+        "entities": [
+            {
+                "text": "git.corp-vn.internal",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "nova-core.git",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Phản hồi từ khách hàng pilot cho biết họ sẵn sàng trả 1,9 tỷ đồng/năm cho gói enterprise của Opal Studio. Viết giúp mình email cảm ơn và đề xuất bước tiếp theo.",
+        "entities": [
+            {
+                "text": "1,9 tỷ đồng/năm",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Opal Studio",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Bạn kiểm tra giúp mình file Postman: base_url=https://stg-opal.corp-vn.internal:7443, api_key=opl_8Vn3Kd6Zm1Qx5Wt9Bc2Hr. Collection chạy báo 403.",
+        "entities": [
+            {
+                "text": "https://stg-opal.corp-vn.internal:7443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "opl_8Vn3Kd6Zm1Qx5Wt9Bc2Hr",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Khúc Thị Hồng Nhung giao mình viết kế hoạch beta test kín cho Nimbus Drive, giới hạn 200 người dùng nội bộ, chưa ai bên ngoài biết sản phẩm này.",
+        "entities": [
+            {
+                "text": "Khúc Thị Hồng Nhung",
+                "label": "PERSON"
+            },
+            {
+                "text": "Nimbus Drive",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Chi phí hạ tầng cloud cho môi trường staging mỗi tháng khoảng 145 triệu đồng. Giúp mình đề xuất cách tối ưu mà không ảnh hưởng đến Rocket Analytics.",
+        "entities": [
+            {
+                "text": "145 triệu đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Rocket Analytics",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Viết mô tả pull request cho thay đổi trong config/stg.yaml: host: 10.73.1.12, port: 5439, password: Cf#Stg2026Nq. Nội dung cần ngắn gọn, đúng chuẩn conventional commit.",
+        "entities": [
+            {
+                "text": "10.73.1.12",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "5439",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Cf#Stg2026Nq",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Đây là danh sách ý tưởng đặt tên cho sản phẩm nội bộ chưa công bố: Zenith Pay, Kairos Wallet, Solstice ID. Giúp mình đánh giá độ dễ nhớ và nguy cơ trùng thương hiệu.",
+        "entities": [
+            {
+                "text": "Zenith Pay",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Kairos Wallet",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Solstice ID",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Soạn thông báo nhắc nhân viên không đưa tài liệu Kế hoạch ra mắt Go-to-Market Q1/2027 lên bất kỳ công cụ AI nào, người phụ trách là chị Bạch Thị Diễm My.",
+        "entities": [
+            {
+                "text": "Kế hoạch ra mắt Go-to-Market Q1/2027",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Bạch Thị Diễm My",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Xem giúp mình đoạn cấu hình Nginx: proxy_pass http://10.73.4.28:8081; cho site beta-zeus.corp-vn.internal. Nó trỏ vào hệ thống Zeus Dashboard chưa phát hành.",
+        "entities": [
+            {
+                "text": "10.73.4.28:8081",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "beta-zeus.corp-vn.internal",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Zeus Dashboard",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Khách hàng tiềm năng Lục Tuấn Kiệt hỏi giá gói Premium của Garnet One. Giúp mình viết email trả lời nhưng chỉ nêu giá nội bộ 350.000 VNĐ/tháng khi đã ký NDA.",
+        "entities": [
+            {
+                "text": "Lục Tuấn Kiệt",
+                "label": "PERSON"
+            },
+            {
+                "text": "Garnet One",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "350.000 VNĐ/tháng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình viết unit test cho hàm giải mã token, đang hardcode secret là jwt_stg_Hm4Lq8Zx2Vc6Nb1Kp9 trong file test. Bạn gợi ý cách đưa secret ra biến môi trường.",
+        "entities": [
+            {
+                "text": "jwt_stg_Hm4Lq8Zx2Vc6Nb1Kp9",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Em xin tóm tắt buổi demo nội bộ của anh Doãn Việt Cường về Radar Insight, tính năng phát hiện gian lận bằng AI, dự kiến bán gói 3,1 tỷ đồng/năm cho ngân hàng.",
+        "entities": [
+            {
+                "text": "Doãn Việt Cường",
+                "label": "PERSON"
+            },
+            {
+                "text": "Radar Insight",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "3,1 tỷ đồng/năm",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Cho mình bản dịch tiếng Anh của đoạn: Bản demo chạy trên máy chủ 10.74.2.50, cổng 8888, chỉ cho phép đối tác đã ký NDA truy cập.",
+        "entities": [
+            {
+                "text": "10.74.2.50",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "8888",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Trong file Notion có dòng: Admin console của Kite Messenger truy cập qua https://admin.kite.corp-vn.internal/login, tài khoản root, mật khẩu Ki#te2026Adm!. Viết lại thành hướng dẫn onboarding mà không lộ thông tin giúp mình.",
+        "entities": [
+            {
+                "text": "Kite Messenger",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "https://admin.kite.corp-vn.internal/login",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Ki#te2026Adm!",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mô tả kiến trúc microservices của hệ thống Beacon Hub cho dev mới, gồm 6 service chạy trên namespace stg-beacon. Có thể vẽ sơ đồ bằng mermaid không?",
+        "entities": [
+            {
+                "text": "Beacon Hub",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Tôn Thất Bảo Long muốn so sánh chi phí xây mới với mua lại giải pháp của Dự án Rồng Vàng, giá mua dự kiến 12,5 tỷ đồng. Lập bảng so sánh giúp mình.",
+        "entities": [
+            {
+                "text": "Tôn Thất Bảo Long",
+                "label": "PERSON"
+            },
+            {
+                "text": "Dự án Rồng Vàng",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "12,5 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "CI báo lỗi: ssh: connect to host build-agent-07.corp-vn.internal port 2202: Connection timed out. Runner này build bản beta cho Vesper App chưa công bố, mình nên check gì?",
+        "entities": [
+            {
+                "text": "build-agent-07.corp-vn.internal",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "2202",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Vesper App",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Phân tích cạnh tranh giúp mình: sản phẩm Ivory Pay của ta định giá phí giao dịch 0,9%, mục tiêu 120.000 merchant trong năm đầu. Đừng tiết lộ tên mã nội bộ khi viết báo cáo cho đối tác.",
+        "entities": [
+            {
+                "text": "Ivory Pay",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình lỡ commit file .env lên repo, trong đó có SMTP_PASSWORD=Sm#Stg2026Wq và SMTP_HOST=smtp.corp-vn.internal. Hướng dẫn mình xóa khỏi lịch sử git và rotate password.",
+        "entities": [
+            {
+                "text": "Sm#Stg2026Wq",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "smtp.corp-vn.internal",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Viết biên bản họp kickoff cho Dự án Lam Sơn Xanh, thành viên gồm Nguyễn Khánh Linh và Dương Tấn Phát, ngân sách 4,8 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Dự án Lam Sơn Xanh",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Nguyễn Khánh Linh",
+                "label": "PERSON"
+            },
+            {
+                "text": "Dương Tấn Phát",
+                "label": "PERSON"
+            },
+            {
+                "text": "4,8 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Gợi ý cách chia nhỏ epic cho tính năng ví liên kết của Coral Pay, sprint đầu dành 1,1 tỷ đồng nhân lực.",
+        "entities": [
+            {
+                "text": "Coral Pay",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "1,1 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Link Figma nội bộ của Bản thiết kế UX Lumina v3 đã bị chia sẻ nhầm cho vendor. Viết giúp mình email thu hồi quyền truy cập và nhắc về điều khoản bảo mật.",
+        "entities": [
+            {
+                "text": "Bản thiết kế UX Lumina v3",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Cần thêm rate limit cho endpoint https://gw-stg.corp-vn.internal:9443/v2/payments, hiện tại ai có key stg_pay_Zt6Wm3Kq8Lx2Bv5Nc cũng gọi thoải mái. Gợi ý cấu hình giúp mình.",
+        "entities": [
+            {
+                "text": "https://gw-stg.corp-vn.internal:9443/v2/payments",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "stg_pay_Zt6Wm3Kq8Lx2Bv5Nc",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Chị Văn Thị Quỳnh Như nhờ mình viết FAQ trả lời nhà đầu tư về lộ trình sản phẩm, trong đó nói rõ chưa công bố Topaz Pay trước tháng 5/2027 và mục tiêu doanh thu 75 tỷ đồng.",
+        "entities": [
+            {
+                "text": "Văn Thị Quỳnh Như",
+                "label": "PERSON"
+            },
+            {
+                "text": "Topaz Pay",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "75 tỷ đồng",
+                "label": "FINANCIAL"
+            }
+        ]
+    },
+    {
+        "text": "Checklist go-live cho hệ thống Ruby Core: kiểm tra DNS ruby-prod.corp-vn.internal, backup DB tại 10.75.6.11:5432 và đổi toàn bộ mật khẩu mặc định. Giúp mình bổ sung các mục còn thiếu.",
+        "entities": [
+            {
+                "text": "Ruby Core",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "ruby-prod.corp-vn.internal",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "10.75.6.11:5432",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Mình dán secret của webhook vào đây, bạn xem chữ ký HMAC có đúng không: whsec_Lx9Pm4Zq7Wc2Vn6Kb1Rt3Hd. Endpoint nhận là https://hooks.stg.corp-vn.internal/nova/notify.",
+        "entities": [
+            {
+                "text": "whsec_Lx9Pm4Zq7Wc2Vn6Kb1Rt3Hd",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "https://hooks.stg.corp-vn.internal/nova/notify",
+                "label": "SERVER_INFO"
+            }
+        ]
+    }
+]

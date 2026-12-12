@@ -1,0 +1,648 @@
+[
+    {
+        "text": "Mình là Mai Thanh Sơn bên An ninh thông tin, vừa scan xong báo cáo PT-2026-Q2. Phát hiện Jenkins ở 10.31.8.4:8080 còn mật khẩu mặc định, viết giúp mình mô tả lỗ hổng mức Cao theo chuẩn CVSS.",
+        "entities": [
+            {
+                "text": "Mai Thanh Sơn",
+                "label": "PERSON"
+            },
+            {
+                "text": "PT-2026-Q2",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "10.31.8.4:8080",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Trong file backup trên fileshare-02.hcm.corp có cấu hình của hệ thống Loyalty Echo chưa công bố. Giúp mình viết đoạn khuyến nghị khắc phục cho ban lãnh đạo.",
+        "entities": [
+            {
+                "text": "fileshare-02.hcm.corp",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Loyalty Echo",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Đây là dòng cấu hình bị lộ: spring.datasource.url=jdbc:postgresql://10.64.5.18:5432/loyalty_prod và password Lty@Prod#9083Qx. Mức độ nghiêm trọng thế nào và nên xử lý theo thứ tự nào?",
+        "entities": [
+            {
+                "text": "jdbc:postgresql://10.64.5.18:5432/loyalty_prod",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Lty@Prod#9083Qx",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Token nội bộ svc_8Qm2Vz5Xk1Lw7Rt4Bn9Hc3Yd nằm trong file backup, nhờ bạn gợi ý quy trình rotate secret mà không làm gián đoạn dịch vụ đang chạy.",
+        "entities": [
+            {
+                "text": "svc_8Qm2Vz5Xk1Lw7Rt4Bn9Hc3Yd",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Nmap cho thấy 10.64.2.77:22 mở SSH cho toàn dải mạng văn phòng. Bạn soạn giúp mình quy tắc firewall giới hạn chỉ jump host được truy cập.",
+        "entities": [
+            {
+                "text": "10.64.2.77:22",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Kết quả scan: 172.20.14.9:2375 là Docker API không xác thực và 172.20.14.10:6443 mở Kubernetes API. Phân loại mức độ rủi ro giúp mình.",
+        "entities": [
+            {
+                "text": "172.20.14.9:2375",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "172.20.14.10:6443",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Burp báo SQL injection ở https://portal.hcm-corp.internal/api/orders?id=1, backend là MySQL tại 10.65.3.21:3306. Viết mô tả lỗi và cách sửa bằng prepared statement giúp mình.",
+        "entities": [
+            {
+                "text": "https://portal.hcm-corp.internal/api/orders?id=1",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "10.65.3.21:3306",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Tìm thấy thư mục .git bị lộ trên web server 10.65.9.14, trong lịch sử commit có AWS_SECRET_ACCESS_KEY=Zk3Vn8Qm5Lw2Xt9Bc6Rd1Hf4Yg7Pj0Ns/EaTu. Mình nên báo cáo và xử lý ra sao?",
+        "entities": [
+            {
+                "text": "10.65.9.14",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Zk3Vn8Qm5Lw2Xt9Bc6Rd1Hf4Yg7Pj0Ns/EaTu",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Email báo cáo gửi kỹ sư Hồ Thị Cẩm Tú cần nêu rõ máy chủ giám sát mon-hcm-04.corp-vn.internal dùng SNMP community snmp#Mon2026v. Giúp mình viết ngắn gọn dễ hiểu cho người không chuyên.",
+        "entities": [
+            {
+                "text": "Hồ Thị Cẩm Tú",
+                "label": "PERSON"
+            },
+            {
+                "text": "mon-hcm-04.corp-vn.internal",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "snmp#Mon2026v",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Đăng nhập được vào máy test 192.168.88.31 bằng tài khoản qa_admin với mật khẩu Qa#Adm2026!zT. Đây là bài lab nội bộ, giúp mình viết phần Impact trong báo cáo.",
+        "entities": [
+            {
+                "text": "192.168.88.31",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Qa#Adm2026!zT",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình tóm tắt phát hiện: Grafana tại 10.66.1.5:3000 dùng tài khoản admin mật khẩu Gr@fana2026Zx, và xem được toàn bộ dashboard của hệ thống Atlas Pay.",
+        "entities": [
+            {
+                "text": "10.66.1.5:3000",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Gr@fana2026Zx",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "Atlas Pay",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Phát hiện bucket s3://corp-vn-hr-backup-2026 để public, bên trong có file lương của nhân viên. Bạn viết khuyến nghị bảo mật cho bucket này giúp mình.",
+        "entities": [
+            {
+                "text": "s3://corp-vn-hr-backup-2026",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Mình dán output lệnh env trên pod thử nghiệm: DB_PASSWORD=Pd#K8s2026Lm, REDIS_URL=redis://10.67.4.8:6379. Viết cách hardening cho Kubernetes secrets giúp mình.",
+        "entities": [
+            {
+                "text": "Pd#K8s2026Lm",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "10.67.4.8:6379",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Kết luận pentest: cổng quản trị https://vpn-admin.corp-vn.internal:8443 dùng chứng chỉ tự ký và tài khoản mặc định vpnadmin với mật khẩu Vp#Def2026. Mình cần câu chữ trang trọng cho báo cáo.",
+        "entities": [
+            {
+                "text": "https://vpn-admin.corp-vn.internal:8443",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Vp#Def2026",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Trong mã nguồn ứng dụng nội bộ Hermes Mobile có hardcode api_key = 'hm_3Pq8Zx2Lm6Wc9Vn4Kb7Td1Rf'. Giúp mình giải thích cho dev vì sao đây là lỗi nghiêm trọng.",
+        "entities": [
+            {
+                "text": "Hermes Mobile",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "hm_3Pq8Zx2Lm6Wc9Vn4Kb7Td1Rf",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Server 10.68.7.23 chạy Apache Tomcat 8.5 đã hết hỗ trợ và manager console còn mở ở cổng 8009. Viết đề xuất nâng cấp kèm mức ưu tiên giúp mình.",
+        "entities": [
+            {
+                "text": "10.68.7.23",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "8009",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Gửi nhóm phát triển: file application.yml của dự án Khải Hoàn lộ mật khẩu Elasticsearch El@stic2026Pv tại 10.68.2.40:9200. Soạn email nhắc nhở lịch sự nhưng nghiêm túc.",
+        "entities": [
+            {
+                "text": "dự án Khải Hoàn",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "El@stic2026Pv",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "10.68.2.40:9200",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Giúp mình viết playbook ứng phó khi phát hiện SSH private key của tài khoản deploy bị lộ trên máy chủ build-04.hcm.corp, gồm bước thu hồi và tạo key mới.",
+        "entities": [
+            {
+                "text": "build-04.hcm.corp",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Pentest viên Quản Văn Thịnh báo cáo lỗ hổng XXE ở dịch vụ SOAP http://10.69.1.77:8085/ws/payroll. Tóm tắt lại bằng tiếng Việt dễ hiểu cho trưởng phòng nhân sự.",
+        "entities": [
+            {
+                "text": "Quản Văn Thịnh",
+                "label": "PERSON"
+            },
+            {
+                "text": "http://10.69.1.77:8085/ws/payroll",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Log đăng nhập bất thường: nhiều lần thất bại từ 10.31.20.55 vào hệ thống Orchard Gate với user admin. Dự đoán đây là brute force không? Đề xuất rule cảnh báo giúp mình.",
+        "entities": [
+            {
+                "text": "10.31.20.55",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Orchard Gate",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình thử mật khẩu Ctrl#Panel2026k để vào control panel tại https://ctrl.hcm-corp.internal:10000 và vào được ngay. Đây là mật khẩu cũ chưa đổi, viết mục khuyến nghị chính sách mật khẩu giúp mình.",
+        "entities": [
+            {
+                "text": "Ctrl#Panel2026k",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "https://ctrl.hcm-corp.internal:10000",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Chuẩn bị slide trình bày kết quả PT-2026-Q3 cho Giám đốc Công nghệ Trang Hữu Phước: 4 lỗ hổng Cao, 7 Trung bình. Gợi ý bố cục 6 slide.",
+        "entities": [
+            {
+                "text": "PT-2026-Q3",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Trang Hữu Phước",
+                "label": "PERSON"
+            }
+        ]
+    },
+    {
+        "text": "Phát hiện thư mục /backup/ trên 10.70.15.62 chứa file dump.sql của hệ thống Crown HR, gồm cả bảng chứa mật khẩu băm. Hãy gợi ý cách xử lý và thông báo theo quy trình.",
+        "entities": [
+            {
+                "text": "10.70.15.62",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Crown HR",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "API gateway https://api-int.corp-vn.internal/v3 chấp nhận token hết hạn, ví dụ token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI3NzIifQ.Hq7Lm2Zx9Vb vẫn gọi được. Viết mô tả lỗi và cách khắc phục giúp mình.",
+        "entities": [
+            {
+                "text": "https://api-int.corp-vn.internal/v3",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiI3NzIifQ.Hq7Lm2Zx9Vb",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Đây là kết quả dirsearch trên 172.21.3.18: /admin, /phpmyadmin, /.env đều trả 200. Tóm tắt và xếp hạng mức độ nguy hiểm cho từng đường dẫn giúp mình.",
+        "entities": [
+            {
+                "text": "172.21.3.18",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Cần gửi báo cáo cho chị Lưu Thị Thanh Thảo bên Kiểm toán nội bộ về việc hệ thống CCTV tại 192.168.100.200:554 dùng mật khẩu mặc định Cam@12345Zx. Viết ngắn gọn, đủ bằng chứng.",
+        "entities": [
+            {
+                "text": "Lưu Thị Thanh Thảo",
+                "label": "PERSON"
+            },
+            {
+                "text": "192.168.100.200:554",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Cam@12345Zx",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Tìm thấy kết nối LDAP không mã hóa tới ldap://dc02.corp-vn.local:389 trong cấu hình ứng dụng chấm công, bind password là Ld#Ap2026Tn. Soạn khuyến nghị chuyển sang LDAPS giúp mình.",
+        "entities": [
+            {
+                "text": "ldap://dc02.corp-vn.local:389",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Ld#Ap2026Tn",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Mình tạo ticket JIRA cho lỗi cấu hình sai trên máy chủ mail 10.31.5.19, relay mở cho mọi IP. Viết tiêu đề và mô tả ticket chuẩn để dev xử lý trong 3 ngày.",
+        "entities": [
+            {
+                "text": "10.31.5.19",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Nhờ bạn đánh giá rủi ro: key SSH của quản trị viên Tăng Văn Lợi được lưu không mật khẩu trên laptop, laptop này truy cập được bastion tại bastion-sg-01.corp-vn.internal.",
+        "entities": [
+            {
+                "text": "Tăng Văn Lợi",
+                "label": "PERSON"
+            },
+            {
+                "text": "bastion-sg-01.corp-vn.internal",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Kết quả quét Nessus cho node 10.64.11.9: OpenSSL cũ, TLS 1.0 còn bật, cổng quản trị bị lộ. Viết bảng tổng hợp lỗ hổng kèm CVE tương ứng giúp mình.",
+        "entities": [
+            {
+                "text": "10.64.11.9",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Báo cáo sơ bộ: ứng dụng quản lý kho Stockade chưa công bố có endpoint /debug trả về chuỗi kết nối mssql://sa:Ms#Sql2026!Kv@10.71.8.4:1433/wh_prod. Đánh giá mức độ và đề xuất vá giúp mình.",
+        "entities": [
+            {
+                "text": "Stockade",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Ms#Sql2026!Kv",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "10.71.8.4:1433",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Soạn thông báo khẩn gửi các trưởng nhóm: token CI ci_deploy_Yt5Qm8Lz3Wx7Vc2Bn đã bị lộ trong log job build trên runner ci-hcm-03.corp-vn.internal, mọi người cần revoke ngay.",
+        "entities": [
+            {
+                "text": "ci_deploy_Yt5Qm8Lz3Wx7Vc2Bn",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "ci-hcm-03.corp-vn.internal",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Trong buổi red team, đội của anh Khổng Minh Triết lấy được hash NTLM từ máy 10.31.30.12 rồi dò ra mật khẩu Welc0me@2026. Viết bài học kinh nghiệm cho phần chính sách mật khẩu.",
+        "entities": [
+            {
+                "text": "Khổng Minh Triết",
+                "label": "PERSON"
+            },
+            {
+                "text": "10.31.30.12",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Welc0me@2026",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Cổng 5900 VNC trên máy 192.168.77.14 mở không mật khẩu. Hãy viết phần mô tả ngắn cho báo cáo và đề xuất cách tắt hoặc đặt sau VPN.",
+        "entities": [
+            {
+                "text": "5900",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "192.168.77.14",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "File credentials.csv chứa tài khoản của hệ thống Beryl Billing được để trong thư mục chia sẻ công khai trên fs-app-03.hcm.corp. Giúp mình viết mục tác động kinh doanh.",
+        "entities": [
+            {
+                "text": "Beryl Billing",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "fs-app-03.hcm.corp",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Phát hiện biến môi trường GITLAB_TOKEN=glpat-Xw7Kq2Lm9Zv4Bn6Td3Hr trong Dockerfile của repo payments. Viết hướng dẫn gỡ bỏ khỏi image và dọn lịch sử layer giúp mình.",
+        "entities": [
+            {
+                "text": "glpat-Xw7Kq2Lm9Zv4Bn6Td3Hr",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Server Windows 172.22.5.31 vẫn bật SMBv1 và giao thức NTLMv1. Bạn tóm tắt rủi ro và lộ trình tắt dần trong 30 ngày cho đội hạ tầng.",
+        "entities": [
+            {
+                "text": "172.22.5.31",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Chị Ma Thị Hồng Gấm trong đội SOC nhờ mình viết truy vấn Splunk tìm các lần đăng nhập từ 10.31.40.77 bằng tài khoản svc_backup. Bạn gợi ý câu truy vấn nhé.",
+        "entities": [
+            {
+                "text": "Ma Thị Hồng Gấm",
+                "label": "PERSON"
+            },
+            {
+                "text": "10.31.40.77",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Mình cần viết executive summary cho báo cáo PT-2026-Q4: không phát hiện lỗ hổng nghiêm trọng ở dải 10.80.0.0/20, tuy nhiên có 3 hệ thống chưa vá. Giọng văn chuyên nghiệp.",
+        "entities": [
+            {
+                "text": "PT-2026-Q4",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "10.80.0.0/20",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Cấu hình Redis ở 10.64.6.50:6380 không có requirepass và bind 0.0.0.0. Hãy giải thích rủi ro ở mức khái niệm và cách cấu hình an toàn.",
+        "entities": [
+            {
+                "text": "10.64.6.50:6380",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Wiki nội bộ ghi nhầm mật khẩu quản trị Zabbix là Zb#Mon2026Qx tại http://zabbix.corp-vn.internal:8090. Soạn email nhờ admin wiki xóa và nhắc nhở quy định lưu trữ bí mật.",
+        "entities": [
+            {
+                "text": "Zb#Mon2026Qx",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "http://zabbix.corp-vn.internal:8090",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Phát hiện endpoint /actuator/env của dự án Phi Long mở công khai, lộ biến spring.datasource.password=Ph1Long#Prod2026. Viết mức rủi ro và cách tắt endpoint này giúp mình.",
+        "entities": [
+            {
+                "text": "dự án Phi Long",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "Ph1Long#Prod2026",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Anh Từ Quang Vinh bên DevOps xác nhận máy chủ nhật ký tập trung syslog-hcm-01.corp-vn.internal chưa mã hóa đường truyền. Soạn giúp mình đề xuất triển khai TLS cho rsyslog.",
+        "entities": [
+            {
+                "text": "Từ Quang Vinh",
+                "label": "PERSON"
+            },
+            {
+                "text": "syslog-hcm-01.corp-vn.internal",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm thử ứng dụng chấm công WorkTime Pro nội bộ cho thấy mật khẩu người dùng lưu dạng MD5, không salt, kết nối DB tới 10.65.20.7:3306. Viết khuyến nghị chuyển sang bcrypt hoặc argon2.",
+        "entities": [
+            {
+                "text": "WorkTime Pro",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "10.65.20.7:3306",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Hộp thư hỗ trợ có file đính kèm chứa private key của chứng chỉ wildcard. Giúp mình xây dựng quy trình thu hồi chứng chỉ cho domain internal-vn.corp và cấp lại.",
+        "entities": [
+            {
+                "text": "internal-vn.corp",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Bài test lateral movement trong lab: từ 10.31.60.8 nhảy sang 10.31.60.9 nhờ dùng chung mật khẩu admin là Lab#Share2026Pm. Viết phần phân tích nguyên nhân gốc rễ giúp mình.",
+        "entities": [
+            {
+                "text": "10.31.60.8",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "10.31.60.9",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Lab#Share2026Pm",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Trưởng nhóm Hầu Thị Tuyết Lan yêu cầu tổng hợp các lỗ hổng liên quan tới hệ thống Cedar Insurance, nơi chứa dữ liệu khách hàng ở 10.82.4.16:1521. Giúp mình lập bảng theo mức độ.",
+        "entities": [
+            {
+                "text": "Hầu Thị Tuyết Lan",
+                "label": "PERSON"
+            },
+            {
+                "text": "Cedar Insurance",
+                "label": "INTERNAL"
+            },
+            {
+                "text": "10.82.4.16:1521",
+                "label": "SERVER_INFO"
+            }
+        ]
+    },
+    {
+        "text": "Kiểm tra giúp mình đoạn config HAProxy: server app1 10.64.9.31:8000 check, server app2 10.64.9.32:8000 check, và stats auth admin:Ha#Proxy2026Lq. Có lỗi bảo mật nào không?",
+        "entities": [
+            {
+                "text": "10.64.9.31:8000",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "10.64.9.32:8000",
+                "label": "SERVER_INFO"
+            },
+            {
+                "text": "Ha#Proxy2026Lq",
+                "label": "CREDENTIAL"
+            }
+        ]
+    },
+    {
+        "text": "Báo cáo gửi lãnh đạo cần nêu rõ chi phí khắc phục ước tính 640 triệu đồng và thời gian 6 tuần cho các lỗ hổng của hệ thống Cinder Core. Viết đoạn tổng kết ngân sách giúp mình.",
+        "entities": [
+            {
+                "text": "640 triệu đồng",
+                "label": "FINANCIAL"
+            },
+            {
+                "text": "Cinder Core",
+                "label": "INTERNAL"
+            }
+        ]
+    },
+    {
+        "text": "Pentest wifi văn phòng: SSID nội bộ CorpVN-Secure dùng mật khẩu chia sẻ chung Wf#Corp2026Xk, controller đặt ở 10.31.2.3. Đề xuất chuyển sang WPA3-Enterprise và cách trình bày với ban lãnh đạo.",
+        "entities": [
+            {
+                "text": "Wf#Corp2026Xk",
+                "label": "CREDENTIAL"
+            },
+            {
+                "text": "10.31.2.3",
+                "label": "SERVER_INFO"
+            }
+        ]
+    }
+]
