@@ -90,7 +90,6 @@ def _is_noisy_ai_entity(text: str, label: str, full_text: str = "", start: int =
 
     return False
 
-
 # Bật True để xuất 2 file debug (AI & Regex đọc được gì) phục vụ quá trình dev; tắt False khi demo chính thức
 DEBUG_SAVE_DETECTIONS = True
 DEBUG_DIR = Path(__file__).resolve().parent / "debug_logs"
@@ -508,3 +507,61 @@ async def redact_file(
         content=redact_image_bytes(file_bytes, texts, blocked_spans=spans),
         media_type="image/png",
     )
+
+
+@app.post("/scan-regex")
+async def scan_regex_file(
+    file: UploadFile = File(...),
+    mode: str = Form("placeholder"),
+):
+    """Extract text from any supported file (.docx, .png, .pdf, .xlsx, .txt) and run Regex-only detection."""
+    file_bytes = await file.read()
+    filename = file.filename or "upload.txt"
+    extracted = extract_text(file_bytes, filename=filename)
+    entities = detect_by_regex(extracted)
+    risk = analyze_risk(entities)
+    masked = mask_text(extracted, entities, mode=mode if mode in {"placeholder", "stars", "partial"} else "placeholder")
+    return {
+        "filename": filename,
+        "extracted_text": extracted,
+        "entities": entities,
+        "risk": risk,
+        "masked_text": masked["masked_text"],
+        "mapping": masked["mapping"],
+        "masked_count": masked["masked_count"],
+    }
+
+
+@app.post("/scan-regex-text")
+async def scan_regex_text(req: TextRequest):
+    """Run Regex-only detection on raw text."""
+    entities = detect_by_regex(req.text)
+    risk = analyze_risk(entities)
+    masked = mask_text(
+        req.text,
+        entities,
+        mode=req.mode if req.mode in {"placeholder", "stars", "partial"} else "placeholder",
+        selected_indices=req.selected_indices,
+    )
+    return {
+        "extracted_text": req.text,
+        "entities": entities,
+        "risk": risk,
+        "masked_text": masked["masked_text"],
+        "mapping": masked["mapping"],
+        "masked_count": masked["masked_count"],
+    }
+
+
+@app.get("/regex-tester")
+async def regex_tester_page():
+    """Serve the interactive Regex Tester HTML page."""
+    html_path = Path(__file__).resolve().parent / "web" / "regex_tester.html"
+    return FileResponse(html_path, media_type="text/html")
+
+
+@app.get("/regex-only")
+async def regex_only_page():
+    """Serve the minimal Regex-only Inspector HTML page."""
+    html_path = Path(__file__).resolve().parent / "web" / "regex_only.html"
+    return FileResponse(html_path, media_type="text/html")

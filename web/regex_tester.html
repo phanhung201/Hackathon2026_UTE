@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DLP Regex Tester — Word, PDF, Ảnh OCR & 6 Nhãn Format Cứng</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131a2e;
+      --panel-2: #19223c;
+      --border: #283456;
+      --text: #e6ecf8;
+      --muted: #93a1c2;
+      --accent: #5b8cff;
+      --safe: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+
+      --c-CREDENTIAL: #ef4444;
+      --c-SERVER_INFO: #a855f7;
+      --c-FINANCIAL: #f59e0b;
+      --c-ID_PERSON: #3b82f6;
+      --c-ADDRESS: #14b8a6;
+      --c-PERSON: #22c55e;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 { margin: 0; font-size: 1.45rem; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+
+    .api-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+    .api-bar input, select {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 20px;
+    }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      text-align: center;
+      background: var(--panel-2);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(91, 140, 255, 0.1);
+    }
+    .dropzone p { margin: 6px 0; color: var(--muted); font-size: 0.88rem; }
+    .file-name { margin-top: 8px; font-weight: 600; color: var(--accent); font-size: 0.88rem; }
+
+    .preview-wrap {
+      margin-top: 12px;
+      display: none;
+      text-align: center;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .preview-wrap img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 155px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 12px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.86rem;
+      resize: vertical;
+      margin-top: 10px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    button:hover { opacity: 0.92; }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 500;
+      font-size: 0.79rem;
+      padding: 5px 10px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-CREDENTIAL { background: rgba(239,68,68,.16); color: #fca5a5; border-color: rgba(239,68,68,.4); }
+    .badge-SERVER_INFO { background: rgba(168,85,247,.16); color: #d8b4fe; border-color: rgba(168,85,247,.4); }
+    .badge-FINANCIAL { background: rgba(245,158,11,.16); color: #fcd34d; border-color: rgba(245,158,11,.4); }
+    .badge-ID_PERSON { background: rgba(59,130,246,.16); color: #93c5fd; border-color: rgba(59,130,246,.4); }
+    .badge-ADDRESS { background: rgba(20,184,166,.16); color: #5eead4; border-color: rgba(20,184,166,.4); }
+    .badge-PERSON { background: rgba(34,197,94,.16); color: #86efac; border-color: rgba(34,197,94,.4); }
+
+    .domain-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      background: rgba(255,255,255,.07);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .risk-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .risk-SAFE { background: rgba(34,197,94,.15); border: 1px solid rgba(34,197,94,.4); color: #86efac; }
+    .risk-WARNING { background: rgba(245,158,11,.15); border: 1px solid rgba(245,158,11,.4); color: #fcd34d; }
+    .risk-DANGER { background: rgba(239,68,68,.15); border: 1px solid rgba(239,68,68,.4); color: #fca5a5; }
+
+    .highlight-box, .masked-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.86rem;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    mark.ent {
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: help;
+      border-bottom: 2px solid;
+    }
+    mark.ent-CREDENTIAL { background: rgba(239,68,68,.24); color: #fecaca; border-color: var(--c-CREDENTIAL); }
+    mark.ent-SERVER_INFO { background: rgba(168,85,247,.24); color: #e9d5ff; border-color: var(--c-SERVER_INFO); }
+    mark.ent-FINANCIAL { background: rgba(245,158,11,.24); color: #fde68a; border-color: var(--c-FINANCIAL); }
+    mark.ent-ID_PERSON { background: rgba(59,130,246,.24); color: #bfdbfe; border-color: var(--c-ID_PERSON); }
+    mark.ent-ADDRESS { background: rgba(20,184,166,.24); color: #99f6e4; border-color: var(--c-ADDRESS); }
+    mark.ent-PERSON { background: rgba(34,197,94,.24); color: #bbf7d0; border-color: var(--c-PERSON); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td {
+      text-align: left;
+      padding: 8px 9px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    code {
+      background: rgba(255,255,255,.06);
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 0.81rem;
+    }
+
+    .reasons {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .status { font-size: 0.85rem; color: var(--muted); margin-left: auto; }
+    .error-msg {
+      color: #fca5a5;
+      background: rgba(239,68,68,.12);
+      border: 1px solid rgba(239,68,68,.35);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>DLP Regex Tester — Word, PDF, Ảnh OCR & 6 Nhãn Format Cứng</h1>
+        <div class="subtitle">Upload file bất kỳ (.docx, .png, .jpg, .pdf, .xlsx, .txt) hoặc nhập văn bản để xem kết quả trích xuất, phân loại nhãn & lĩnh vực từ Regex</div>
+      </div>
+      <div class="api-bar">
+        <label for="apiBase">Backend API:</label>
+        <input id="apiBase" type="text" value="" style="width: 220px;" />
+      </div>
+    </header>
+
+    <div class="legend">
+      <span class="badge badge-CREDENTIAL">CREDENTIAL (Key/Pass/OTP/Wi-Fi)</span>
+      <span class="badge badge-SERVER_INFO">SERVER_INFO (DB/Host/IP/MAC)</span>
+      <span class="badge badge-FINANCIAL">FINANCIAL (Thẻ/STK/HĐ VAT/GD)</span>
+      <span class="badge badge-ID_PERSON">ID_PERSON (CCCD/GPLX/MSSV/BHYT/Sổ đỏ/ISBN)</span>
+      <span class="badge badge-ADDRESS">ADDRESS (Địa chỉ/Thửa đất)</span>
+      <span class="badge badge-PERSON">PERSON (Email/SĐT/Bản quyền)</span>
+    </div>
+
+    <div class="grid">
+      <!-- Left Column -->
+      <div>
+        <div class="card">
+          <h2>1. Chọn File (.docx, .png, .pdf, ...)</h2>
+          <div id="dropzone" class="dropzone">
+            <input id="fileInput" type="file" hidden accept=".docx,.doc,.pdf,.png,.jpg,.jpeg,.webp,.bmp,.xlsx,.txt,.csv,.json,.log,.md,.env" />
+            <strong>Kéo thả file vào đây hoặc bấm để chọn</strong>
+            <p>Hỗ trợ OCR ảnh (.png, .jpg, .webp), PDF scan/text (.pdf), Word (.docx), Excel (.xlsx), Text</p>
+            <div id="fileName" class="file-name"></div>
+          </div>
+          <div id="previewWrap" class="preview-wrap">
+            <img id="imgPreview" alt="Xem trước ảnh" />
+          </div>
+          <div class="controls">
+            <label for="maskMode" style="font-size:0.85rem; color:var(--muted);">Chế độ che:</label>
+            <select id="maskMode">
+              <option value="placeholder">Placeholder ([LABEL_1])</option>
+              <option value="partial">Che một phần theo format (partial)</option>
+              <option value="stars">Dấu sao (***)</option>
+            </select>
+            <button id="scanFileBtn" class="btn-primary" disabled>Quét File bằng Regex</button>
+            <span id="statusText" class="status"></span>
+          </div>
+          <div id="errorBox" class="error-msg"></div>
+        </div>
+
+        <div class="card">
+          <h2>2. Hoặc kiểm thử nhanh bằng Văn bản / OCR mẫu</h2>
+          <div class="controls" style="margin-top:0; margin-bottom:6px;">
+            <button class="btn-ghost" onclick="loadSample('all')">Tổng hợp 6 nhãn</button>
+            <button class="btn-ghost" onclick="loadSample('disambiguate')">Phân biệt số trùng</button>
+            <button class="btn-ghost" onclick="loadSample('mssv')">MSSV các trường</button>
+            <button class="btn-ghost" onclick="loadSample('personal')">Ảnh: Giấy tờ & Xe</button>
+            <button class="btn-ghost" onclick="loadSample('financial')">Ảnh: Hóa đơn & GD</button>
+            <button class="btn-ghost" onclick="loadSample('medical')">Ảnh: Y tế & BHYT</button>
+            <button class="btn-ghost" onclick="loadSample('legal')">Ảnh: Pháp lý & Sổ đỏ</button>
+            <button class="btn-ghost" onclick="loadSample('copyright')">Ảnh: Bản quyền & OTP</button>
+          </div>
+          <textarea id="rawText" placeholder="Dán văn bản hoặc text OCR cần kiểm tra vào đây..."></textarea>
+          <div class="controls">
+            <button id="scanTextBtn" class="btn-primary">Quét Văn bản bằng Regex</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <div class="card">
+          <h2>Kết quả đánh giá rủi ro</h2>
+          <div id="riskBanner" class="risk-banner risk-SAFE">
+            <span id="riskLevel">Chưa quét</span>
+            <span id="riskScore">Điểm: 0/100</span>
+          </div>
+          <div id="labelCounts" class="legend"></div>
+          <ul id="riskReasons" class="reasons"></ul>
+        </div>
+
+        <div class="card">
+          <h2>Văn bản trích xuất & Highlight nhãn <span id="matchCount" style="font-size:0.85rem;color:var(--muted);">0 mục</span></h2>
+          <div id="highlightBox" class="highlight-box">Chưa có dữ liệu. Hãy upload file hoặc bấm quét văn bản mẫu.</div>
+        </div>
+
+        <div class="card">
+          <h2>Danh sách thực thể Regex bắt được</h2>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Giá trị bắt được</th>
+                  <th>Label</th>
+                  <th>Subtype</th>
+                  <th>Lĩnh vực</th>
+                  <th>Chi tiết format</th>
+                  <th>Vị trí</th>
+                </tr>
+              </thead>
+              <tbody id="entityTableBody">
+                <tr><td colspan="7" style="color:var(--muted);text-align:center;">Chưa có kết quả</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Văn bản sau khi che (Preview)</h2>
+          <div id="maskedBox" class="masked-box">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const apiBaseInput = document.getElementById("apiBase");
+    apiBaseInput.value = window.location.protocol.startsWith("http")
+      ? window.location.origin
+      : "http://127.0.0.1:8000";
+
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const fileNameEl = document.getElementById("fileName");
+    const previewWrap = document.getElementById("previewWrap");
+    const imgPreview = document.getElementById("imgPreview");
+    const scanFileBtn = document.getElementById("scanFileBtn");
+    const scanTextBtn = document.getElementById("scanTextBtn");
+    const maskModeEl = document.getElementById("maskMode");
+    const rawTextEl = document.getElementById("rawText");
+    const statusText = document.getElementById("statusText");
+    const errorBox = document.getElementById("errorBox");
+
+    let selectedFile = null;
+
+    const SAMPLES = {
+      all: [
+        "Họ tên: Nguyễn Văn An, SĐT Viettel: 0987654321, Hotline: 1900 633 326, Email: an.nguyen@ute.edu.vn",
+        "Địa chỉ: 01 Võ Văn Ngân, Phường Linh Chiểu, Thành phố Thủ Đức, TP.HCM",
+        "CCCD: 079201001234 | Hộ chiếu: P0123456 | MSSV UTE: 20126124 | MSSV FPT: SE171234",
+        "STK Vietcombank: 0711000261892 | Thẻ Visa: 4111-2222-3333-4444",
+        "DB: postgres://admin:Secret123@10.0.0.5:5432/prod_db | API: http://internal.ute.local:8080/api",
+        "OpenAI Key: sk-proj1234567890abcdef | password=\"Admin@2026\""
+      ].join("\n"),
+      disambiguate: [
+        "1) STK MB Bank trùng đầu số điện thoại: STK MB: 0912345678 -> FINANCIAL",
+        "2) SĐT VinaPhone bình thường: Liên hệ 0912345678 -> PERSON",
+        "3) STK VietinBank 12 số trùng độ dài CCCD: VietinBank: 102001234567 -> FINANCIAL",
+        "4) CCCD 12 số: 079201001234 -> ID_PERSON",
+        "5) Số thường không phải nhạy cảm: Đơn hàng #123456789 tổng tiền 50000000 đồng."
+      ].join("\n"),
+      mssv: [
+        "FPT: SE150871, HE170123 | CTU: B2006741 | UEH: 31211024022",
+        "UIT: 24521526 | HaUI: 2023600857",
+        "HCMUTE: MSSV: 20126124 | HUST: Mã sinh viên: 202517012 | HCMUT: MSSV: 2310456"
+      ].join("\n"),
+      personal: [
+        "Số CCCD:\n079 201 001 234",
+        "Hộ chiếu MRZ: P<VNMNGUYEN<<VAN<AN<<<<<<<<<<<<<<<<<<<<<<<<<",
+        "GPLX số: 790 123 456 789",
+        "Biển số xe: 51F-123.45 | Số khung: RLHJA3904JY123456"
+      ].join("\n"),
+      financial: [
+        "Mã giao dịch: FT24123456789012",
+        "STK:\n0711 0002 61892",
+        "Thẻ: 4111-2222-3333-4444 | Valid Thru: 08/28 | CVV: 412",
+        "Hóa đơn điện tử ký hiệu: 1C24TAA | Số hóa đơn: 00012345 | Mã số doanh nghiệp: 0312345678"
+      ].join("\n"),
+      medical: [
+        "Mã thẻ BHYT: DN4791234567890 | Mã số BHXH: 7912345678",
+        "Mã bệnh nhân: BN-2025-00891 | Chẩn đoán ICD-10: E11.9"
+      ].join("\n"),
+      legal: [
+        "Số phát hành: CX 123456 | Số vào sổ: CH01234",
+        "Thửa đất số: 145, Tờ bản đồ số: 22",
+        "Quyết định số: 123/2024/QĐ-UBND"
+      ].join("\n"),
+      copyright: [
+        "© 2025 Nhà xuất bản Đại học Quốc gia TP.HCM",
+        "ISBN-13: 978-604-73-1234-5 | ISSN: 1859-1234",
+        "DOI: 10.1109/ACCESS.2025.1234567 | Bằng sáng chế: VN 1-2023-01234",
+        "Mật khẩu Wi-Fi: UTE_Hackathon@2026 | Mã OTP của bạn là: 482910"
+      ].join("\n")
+    };
+
+    function loadSample(key) {
+      rawTextEl.value = SAMPLES[key] || "";
+    }
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = msg ? "block" : "none";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderHighlightedText(text, entities) {
+      if (!text) return "<em>(Không trích xuất được văn bản từ file)</em>";
+      if (!entities || entities.length === 0) return escapeHtml(text);
+
+      const sorted = [...entities].sort((a, b) => a.start - b.start);
+      let html = "";
+      let cursor = 0;
+
+      for (const ent of sorted) {
+        if (ent.start < cursor) continue;
+        html += escapeHtml(text.slice(cursor, ent.start));
+        const tip = `${ent.label} (${ent.subtype || "unknown"}) — ${ent.domain_vi || ent.domain || ""}${ent.detail ? " | " + ent.detail : ""}`;
+        html += `<mark class="ent ent-${escapeHtml(ent.label)}" title="${escapeHtml(tip)}">${escapeHtml(text.slice(ent.start, ent.end))}</mark>`;
+        cursor = ent.end;
+      }
+      html += escapeHtml(text.slice(cursor));
+      return html;
+    }
+
+    function renderResult(data) {
+      const text = data.extracted_text || "";
+      const entities = data.entities || [];
+      const risk = data.risk || {};
+
+      const riskBanner = document.getElementById("riskBanner");
+      riskBanner.className = `risk-banner risk-${risk.level || "SAFE"}`;
+      document.getElementById("riskLevel").textContent = `${risk.level || "SAFE"} — ${risk.level_vi || ""}`;
+      document.getElementById("riskScore").textContent = `Điểm: ${risk.score ?? 0}/100`;
+
+      const countsEl = document.getElementById("labelCounts");
+      countsEl.innerHTML = "";
+      for (const [label, cnt] of Object.entries(risk.counts || {})) {
+        const span = document.createElement("span");
+        span.className = `badge badge-${label}`;
+        span.textContent = `${label}: ${cnt}`;
+        countsEl.appendChild(span);
+      }
+
+      const reasonsEl = document.getElementById("riskReasons");
+      reasonsEl.innerHTML = (risk.reasons || []).map(r => `<li>${escapeHtml(r)}</li>`).join("");
+
+      document.getElementById("matchCount").textContent = `${entities.length} mục`;
+      document.getElementById("highlightBox").innerHTML = renderHighlightedText(text, entities);
+
+      const tbody = document.getElementById("entityTableBody");
+      if (entities.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);text-align:center;">Không phát hiện dữ liệu khớp format cứng</td></tr>`;
+      } else {
+        tbody.innerHTML = entities.map((e, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><code>${escapeHtml(e.text)}</code></td>
+            <td><span class="badge badge-${escapeHtml(e.label)}">${escapeHtml(e.label)}</span></td>
+            <td><code>${escapeHtml(e.subtype || "—")}</code></td>
+            <td><span class="domain-pill">${escapeHtml(e.domain_vi || e.domain || "—")}</span></td>
+            <td>${escapeHtml(e.detail || "—")}</td>
+            <td>${e.start}–${e.end}</td>
+          </tr>
+        `).join("");
+      }
+
+      document.getElementById("maskedBox").textContent = data.masked_text || "—";
+    }
+
+    function handleFileSelected(file) {
+      selectedFile = file;
+      fileNameEl.textContent = `Đã chọn: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+      scanFileBtn.disabled = false;
+
+      if (file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          imgPreview.src = ev.target.result;
+          previewWrap.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      } else {
+        previewWrap.style.display = "none";
+      }
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files.length > 0) handleFileSelected(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length > 0) handleFileSelected(fileInput.files[0]);
+    });
+
+    scanFileBtn.addEventListener("click", async () => {
+      if (!selectedFile) return;
+      showError("");
+      statusText.textContent = "Đang trích xuất & quét Regex...";
+      scanFileBtn.disabled = true;
+
+      try {
+        const form = new FormData();
+        form.append("file", selectedFile);
+        form.append("mode", maskModeEl.value);
+
+        const base = apiBaseInput.value.replace(/\/+$/, "");
+        const res = await fetch(`${base}/scan-regex`, { method: "POST", body: form });
+        if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+        const data = await res.json();
+        rawTextEl.value = data.extracted_text || "";
+        renderResult(data);
+        statusText.textContent = "Hoàn tất!";
+      } catch (err) {
+        showError(`Lỗi gọi API (${err.message}). Hãy chắc chắn backend FastAPI đang chạy.`);
+        statusText.textContent = "";
+      } finally {
+        scanFileBtn.disabled = false;
+      }
+    });
+
+    scanTextBtn.addEventListener("click", async () => {
+      const text = rawTextEl.value;
+      if (!text.trim()) return;
+      showError("");
+      statusText.textContent = "Đang quét Regex...";
+      scanTextBtn.disabled = true;
+
+      try {
+        const base = apiBaseInput.value.replace(/\/+$/, "");
+        const res = await fetch(`${base}/scan-regex-text`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, mode: maskModeEl.value })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+        const data = await res.json();
+        renderResult(data);
+        statusText.textContent = "Hoàn tất!";
+      } catch (err) {
+        showError(`Lỗi gọi API (${err.message}). Hãy chắc chắn backend FastAPI đang chạy.`);
+        statusText.textContent = "";
+      } finally {
+        scanTextBtn.disabled = false;
+      }
+    });
+
+    loadSample("all");
+  </script>
+</body>
+</html>

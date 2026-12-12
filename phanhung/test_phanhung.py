@@ -184,5 +184,84 @@ class TestEndToEndPipeline(unittest.TestCase):
         self.assertEqual(unmask_text(result["masked_text"], result["mapping"]), text)
 
 
+class TestHardFormats(unittest.TestCase):
+    def test_phone_carriers_landline_and_hotline(self):
+        text = "Viettel 0987654321, HN 024 3825 1234, Hotline 1900 633 326, iTel 0871234567."
+        entities = detect_by_regex(text)
+        phones = [e for e in entities if e["label"] == "PERSON" and e["subtype"] == "phone"]
+        self.assertEqual(len(phones), 4)
+        self.assertIn("Viettel", phones[0].get("detail", ""))
+        self.assertIn("024", phones[1].get("detail", ""))
+        self.assertIn("1900", phones[2].get("detail", ""))
+        self.assertIn("iTel", phones[3].get("detail", ""))
+
+    def test_disambiguate_bank_account_vs_phone_and_cccd(self):
+        text = "STK MB: 0912345678, VietinBank: 102001234567, SĐT: 0912345678, CCCD: 079201001234."
+        entities = detect_by_regex(text)
+        labels_by_sub = [(e["label"], e["subtype"], e["text"]) for e in entities]
+        self.assertIn(("FINANCIAL", "bank_account", "0912345678"), labels_by_sub)
+        self.assertIn(("FINANCIAL", "bank_account", "102001234567"), labels_by_sub)
+        self.assertIn(("PERSON", "phone", "0912345678"), labels_by_sub)
+        self.assertIn(("ID_PERSON", "cccd", "079201001234"), labels_by_sub)
+
+    def test_mssv_universities_and_passport_address(self):
+        text = (
+            "FPT SE150871, CTU B2006741, UEH 31211024022, UIT 24521526, HaUI 2023600857, "
+            "MSSV: 20126124, Hộ chiếu: P0123456, MST: 0123456789, "
+            "Địa chỉ: 01 Võ Văn Ngân, Phường Linh Chiểu, Thành phố Thủ Đức."
+        )
+        entities = detect_by_regex(text)
+        mssvs = [e["text"] for e in entities if e["label"] == "ID_PERSON" and e["subtype"] == "mssv"]
+        self.assertEqual(mssvs, ["SE150871", "B2006741", "31211024022", "24521526", "2023600857", "20126124"])
+        self.assertTrue(any(e["subtype"] == "passport" and e["text"] == "P0123456" for e in entities))
+        self.assertTrue(any(e["subtype"] == "tax_id" and e["text"] == "0123456789" for e in entities))
+        self.assertTrue(any(e["label"] == "ADDRESS" for e in entities))
+
+    def test_partial_mask_hard_formats(self):
+        text = "Thẻ 4111-2222-3333-4444, VCB 0711000261892, CCCD 079201001234."
+        entities = detect_by_regex(text)
+        masked = mask_text(text, entities, mode="partial")["masked_text"]
+        self.assertIn("****-****-****-4444", masked)
+        self.assertIn("*********1892", masked)
+        self.assertIn("079******234", masked)
+
+    def test_merged_image_ocr_domains(self):
+        text = (
+            "Số CCCD:\n079 201 001 234\n"
+            "Hộ chiếu MRZ: P<VNMNGUYEN<<VAN<AN<<<<<<<<<<<<<<<<<<<<<<<<<\n"
+            "GPLX số: 790 123 456 789 | Biển số: 51F-123.45 | Số khung: RLHJA3904JY123456\n"
+            "Mã giao dịch: FT24123456789012 | Valid Thru: 08/28 | CVV: 412 | Ký hiệu: 1C24TAA\n"
+            "Mã thẻ BHYT: DN4791234567890 | ICD-10: E11.9\n"
+            "Số phát hành: CX 123456 | Số vào sổ: CH01234 | Thửa đất số: 145, Tờ bản đồ số: 22\n"
+            "Quyết định số: 123/2024/QĐ-UBND | ISBN-13: 978-604-73-1234-5 | DOI: 10.1109/ACCESS.2025.1234567\n"
+            "© 2025 ĐHQG TP.HCM | Mật khẩu Wi-Fi: UTE_Hackathon@2026 | Mã OTP: 482910"
+        )
+        entities = detect_by_regex(text)
+        subtypes = {e["subtype"] for e in entities}
+        for expected in (
+            "cccd_ocr",
+            "passport_mrz",
+            "gplx",
+            "license_plate",
+            "vin_chassis",
+            "bank_tx_id",
+            "card_expiry",
+            "card_cvv",
+            "vat_invoice_serial",
+            "bhyt_code",
+            "icd10_code",
+            "land_cert_serial",
+            "land_book_no",
+            "land_parcel",
+            "legal_doc_no",
+            "isbn",
+            "doi",
+            "copyright_notice",
+            "wifi_password",
+            "otp_code",
+        ):
+            self.assertIn(expected, subtypes)
+
+
 if __name__ == "__main__":
     unittest.main()
