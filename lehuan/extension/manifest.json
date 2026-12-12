@@ -1,0 +1,30 @@
+{
+    "manifest_version": 3,
+    "name": "ABC Company DLP Guard",
+    "version": "1.0",
+    "description": "Cảnh báo thông tin nhạy cảm trong ảnh trước khi gửi lên AI",
+    "host_permissions": [
+        "http://localhost:8000/*"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "page_hook.js"
+            ],
+            "run_at": "document_start",
+            "world": "MAIN"
+        },
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_start"
+        }
+    ]
+}

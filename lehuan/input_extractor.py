@@ -1,4 +1,5 @@
 import io
+import re
 from pathlib import Path
 from typing import Union
 
@@ -7,7 +8,7 @@ import easyocr
 import fitz  # PyMuPDF
 import numpy as np
 import openpyxl
-from PIL import Image
+from PIL import Image, ImageDraw
 
 # Khởi tạo OCR 1 lần (lazy load) để không bị chậm khi gọi nhiều lần
 _ocr_reader = None
@@ -72,7 +73,6 @@ def _from_xlsx_bytes(data: bytes) -> str:
                 lines.append(" | ".join(cells))
     return "\n".join(lines).strip()
 
-
 # Bảng ánh xạ đuôi file -> hàm xử lý
 EXTRACTORS = {
     ".txt": _from_text_bytes,
@@ -119,3 +119,57 @@ def extract_text(input_data: Union[str, Path, bytes], filename: str = "") -> str
         return input_data.strip()
 
     raise TypeError(f"Kiểu dữ liệu không hợp lệ: {type(input_data)}")   
+def redact_image_bytes(data: bytes, blocked_texts: list[str]) -> bytes:
+    """Tìm tọa độ các chuỗi cần che trên ảnh và tô đen đè lên."""
+    img = Image.open(io.BytesIO(data)).convert("RGB")
+    if not blocked_texts:
+        out = io.BytesIO()
+        img.save(out, format="PNG")
+        return out.getvalue()
+
+    draw = ImageDraw.Draw(img)
+    # detail=1 trả về cả tọa độ khung chữ (bbox) và nội dung chữ
+    results = _get_ocr_reader().readtext(np.array(img), detail=1)
+    blocked_lower = [t.strip().lower() for t in blocked_texts if t.strip()]
+
+    for bbox, ocr_text, _conf in results:
+        ocr_lower = ocr_text.lower()
+        if any(b in ocr_lower for b in blocked_lower):
+            xs = [p[0] for p in bbox]
+            ys = [p[1] for p in bbox]
+            # Tô đen có nới rộng 4px để che kín chữ
+            draw.rounded_rectangle(
+                [min(xs) - 2, min(ys) - 2, max(xs) + 2, max(ys) + 2],
+                radius=8,
+                fill="#1e293b",
+            )
+
+    out = io.BytesIO()
+    img.save(out, format="PNG")
+    return out.getvalue()
+def redact_docx_bytes(data: bytes, blocked_texts: list[str]) -> bytes:
+    """Thay thế các thông tin nhạy cảm trong file Word (.docx) thành [ĐÃ CHE]."""
+    document = docx.Document(io.BytesIO(data))
+    targets = sorted([t for t in blocked_texts if t.strip()], key=len, reverse=True)
+
+    def _mask_paragraph(paragraph):
+        for t in targets:
+            pattern = re.compile(re.escape(t), re.IGNORECASE)
+            if pattern.search(paragraph.text):
+                for run in paragraph.runs:
+                    if pattern.search(run.text):
+                        run.text = pattern.sub("[ĐÃ CHE]", run.text)
+                if pattern.search(paragraph.text):
+                    paragraph.text = pattern.sub("[ĐÃ CHE]", paragraph.text)
+
+    for p in document.paragraphs:
+        _mask_paragraph(p)
+    for table in document.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                for p in cell.paragraphs:
+                    _mask_paragraph(p)
+
+    out = io.BytesIO()
+    document.save(out)
+    return out.getvalue()
