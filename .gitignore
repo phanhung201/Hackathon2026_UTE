@@ -20,3 +20,7 @@ obj/
 target/
 build/
 dist/
+
+# Model AI nặng (>100MB, không push trực tiếp lên GitHub)
+AI/
+*.safetensors

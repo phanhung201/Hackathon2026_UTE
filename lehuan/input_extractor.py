@@ -173,3 +173,31 @@ def redact_docx_bytes(data: bytes, blocked_texts: list[str]) -> bytes:
     out = io.BytesIO()
     document.save(out)
     return out.getvalue()
+def redact_pdf_bytes(data: bytes, blocked_texts: list[str]) -> bytes:
+    """Bôi đen các đoạn text nhạy cảm trực tiếp trên file PDF."""
+    doc = fitz.open(stream=data, filetype="pdf")
+    for page in doc:
+        for text in blocked_texts:
+            if not text.strip():
+                continue
+            for rect in page.search_for(text):
+                page.add_redact_annot(rect, fill=(0.12, 0.16, 0.23))
+        page.apply_redactions()
+    return doc.tobytes()
+
+
+def redact_xlsx_bytes(data: bytes, blocked_texts: list[str]) -> bytes:
+    """Thay thế nội dung nhạy cảm trong các ô Excel (.xlsx) thành [ĐÃ CHE]."""
+    wb = openpyxl.load_workbook(io.BytesIO(data))
+    targets = sorted([t for t in blocked_texts if t.strip()], key=len, reverse=True)
+    for ws in wb.worksheets:
+        for row in ws.iter_rows():
+            for cell in row:
+                if isinstance(cell.value, str):
+                    val = cell.value
+                    for t in targets:
+                        val = re.compile(re.escape(t), re.IGNORECASE).sub("[ĐÃ CHE]", val)
+                    cell.value = val
+    out = io.BytesIO()
+    wb.save(out)
+    return out.getvalue()
