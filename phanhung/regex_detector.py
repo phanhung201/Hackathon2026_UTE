@@ -6,23 +6,41 @@ import re
 from typing import Iterable
 
 STANDARD_LABELS: tuple[str, ...] = (
+<<<<<<< HEAD
     "PERSON",
     "ADDRESS",
     "ID_PERSON",
     "FINANCIAL",
     "SERVER_INFO",
     "CREDENTIAL",
+=======
+    "Person",
+    "Address",
+    "ID_Person",
+    "Financial",
+    "Server_Info",
+    "Credential",
+>>>>>>> dc4ea73 (cap nhat giao dien)
 )
 
 LABEL_ALIASES: dict[str, str] = {label.lower(): label for label in STANDARD_LABELS}
 
 LABEL_PRIORITY: dict[str, int] = {
+<<<<<<< HEAD
     "CREDENTIAL": 6,
     "SERVER_INFO": 5,
     "FINANCIAL": 4,
     "ID_PERSON": 3,
     "ADDRESS": 2,
     "PERSON": 1,
+=======
+    "Credential": 7,
+    "Server_Info": 6,
+    "Financial": 5,
+    "ID_Person": 4,
+    "Address": 2,
+    "Person": 1,
+>>>>>>> dc4ea73 (cap nhat giao dien)
 }
 
 _BIO_PREFIX_RE = re.compile(r"^[BIES]-", re.IGNORECASE)
@@ -54,15 +72,25 @@ _RAW_RULES: list[tuple[str, str, re.Pattern[str], int]] = [
         ),
         1,
     ),
+<<<<<<< HEAD
     # --- SERVER_INFO ---
     (
         "SERVER_INFO",
+=======
+    # --- Server_Info ---
+    (
+        "Server_Info",
+>>>>>>> dc4ea73 (cap nhat giao dien)
         "db_uri",
         re.compile(r"(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis)://[^\s'\"<>]+", re.IGNORECASE),
         0,
     ),
     (
+<<<<<<< HEAD
         "SERVER_INFO",
+=======
+        "Server_Info",
+>>>>>>> dc4ea73 (cap nhat giao dien)
         "internal_host",
         re.compile(
             r"(?:"
@@ -75,7 +103,11 @@ _RAW_RULES: list[tuple[str, str, re.Pattern[str], int]] = [
         0,
     ),
     (
+<<<<<<< HEAD
         "SERVER_INFO",
+=======
+        "Server_Info",
+>>>>>>> dc4ea73 (cap nhat giao dien)
         "ip_port",
         re.compile(
             r"(?<!\d)"
