@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABC Company — DLP Guard</title>
+  <style>
+    :root {
+      --bg: #F5F1E8;
+      --surface: #FBF9F4;
+      --surface-alt: #EFEAE0;
+      --border: #D8D0C0;
+      --text: #2C2621;
+      --muted: #6E655B;
+      --accent: #8B5E3C;
+      --accent-hover: #734C2F;
+      --accent-text: #FBF9F4;
+
+      --crit-bg: #F9EAEA;
+      --crit-fg: #A63A3A;
+      --high-bg: #FDF2E6;
+      --high-fg: #B56A24;
+      --med-bg: #FBF6E2;
+      --med-fg: #8E7423;
+      --low-bg: #EAF4ED;
+      --low-fg: #3D6B4C;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover {
+      background: #E7E0D2;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    textarea, input[type="text"], select {
+      width: 100%;
+      background: #FFFFFF;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      resize: vertical;
+    }
+
+    textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #E5DDD0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 2px;
+      border: 1px solid transparent;
+      text-transform: uppercase;
+    }
+
+    .badge-CRITICAL { background: var(--crit-bg); color: var(--crit-fg); border-color: #E5C2C2; }
+    .badge-HIGH { background: var(--high-bg); color: var(--high-fg); border-color: #EBD2B7; }
+    .badge-MEDIUM { background: var(--med-bg); color: var(--med-fg); border-color: #E2D6A8; }
+    .badge-LOW { background: var(--low-bg); color: var(--low-fg); border-color: #BBD6C3; }
+
+    .entity-list {
+      margin-top: 10px;
+      max-height: 250px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 2px;
+    }
+
+    .entity-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--surface-alt);
+      font-size: 13px;
+      gap: 10px;
+    }
+
+    .entity-item:last-child {
+      border-bottom: none;
+    }
+
+    .entity-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .entity-text {
+      font-family: Consolas, monospace;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 2px;
+      word-break: break-all;
+    }
+
+    .entity-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .label-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .file-drop {
+      border: 1px dashed var(--accent);
+      background: var(--surface-alt);
+      padding: 18px;
+      text-align: center;
+      border-radius: 2px;
+      margin-bottom: 12px;
+    }
+
+    .status-line {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    pre.code-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 12px;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>ABC Company — DLP Guard</h1>
+        <p>Phát hiện, che giấu và khôi phục dữ liệu nhạy cảm</p>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tab-text">Quét văn bản</button>
+        <button class="tab-btn" data-tab="tab-unmask">Khôi phục (Unmask)</button>
+        <button class="tab-btn" data-tab="tab-file">Quét &amp; Che tài liệu</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: QUÉT VĂN BẢN -->
+    <section id="tab-text" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Văn bản đầu vào</div>
+          <textarea id="input-text" rows="10" placeholder="Dán nội dung cần kiểm tra dữ liệu nhạy cảm vào đây..."></textarea>
+          <div class="controls">
+            <select id="mask-mode" style="width: auto; min-width: 170px;">
+              <option value="placeholder">Chế độ: Placeholder ([PERSON_1])</option>
+              <option value="stars">Chế độ: Dấu sao (****)</option>
+              <option value="partial">Chế độ: Che một phần</option>
+            </select>
+            <button id="btn-scan-text" class="btn">Quét &amp; Che</button>
+          </div>
+          <div id="text-status" class="status-line"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Văn bản đã che</span>
+            <span id="risk-badge"></span>
+          </div>
+          <textarea id="masked-text" rows="10" readonly placeholder="Kết quả sau khi che sẽ hiển thị ở đây..."></textarea>
+          <div class="controls">
+            <button id="btn-copy-masked" class="btn btn-secondary">Sao chép kết quả</button>
+            <button id="btn-send-unmask" class="btn btn-secondary">Đưa sang tab Khôi phục</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 16px;">
+        <div class="card">
+          <div class="card-title">
+            <span>Thực thể phát hiện</span>
+            <button id="btn-remask-selected" class="btn btn-secondary" style="padding: 4px 10px; font-size: 12px;">Áp dụng lại các mục đã chọn</button>
+          </div>
+          <div id="text-entities" class="entity-list">
+            <div class="empty-state">Chưa có dữ liệu quét.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Bảng ánh xạ (Mapping JSON)</div>
+          <pre id="mapping-preview" class="code-box">{}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KHÔI PHỤC -->
+    <section id="tab-unmask" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Văn bản đã che</div>
+          <textarea id="unmask-input" rows="8" placeholder="Dán văn bản chứa placeholder (ví dụ [PERSON_1])..."></textarea>
+          <div class="card-title" style="margin-top: 12px;">Mapping JSON</div>
+          <textarea id="unmask-mapping" rows="6" placeholder='{"[PERSON_1]": "Nguyễn Văn A"}'></textarea>
+          <div class="controls">
+            <button id="btn-unmask" class="btn">Khôi phục văn bản</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Văn bản gốc sau khi khôi phục</div>
+          <textarea id="unmask-output" rows="16" readonly placeholder="Kết quả khôi phục sẽ hiển thị ở đây..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUÉT & CHE TÀI LIỆU -->
+    <section id="tab-file" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Tải lên tài liệu hoặc hình ảnh</div>
+          <div class="file-drop">
+            <input type="file" id="file-input" />
+            <div class="status-line">Hỗ trợ: PNG, JPG, PDF, DOCX, XLSX, TXT, ENV, JSON...</div>
+          </div>
+          <div class="controls">
+            <button id="btn-scan-file" class="btn">Quét tài liệu</button>
+            <button id="btn-redact-file" class="btn btn-secondary" disabled>Tải về file đã che</button>
+          </div>
+          <div id="file-status" class="status-line"></div>
+
+          <div class="card-title" style="margin-top: 16px;">
+            <span>Thực thể cần che trong file</span>
+            <span id="file-risk-badge"></span>
+          </div>
+          <div id="file-entities" class="entity-list">
+            <div class="empty-state">Chưa quét tài liệu nào.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Nội dung trích xuất từ tài liệu</div>
+          <textarea id="file-extracted" rows="20" readonly placeholder="Nội dung OCR / trích xuất từ file sẽ hiển thị ở đây..."></textarea>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function renderRiskBadge(el, risk) {
+      if (!risk || !risk.level) { el.innerHTML = ""; return; }
+      el.innerHTML = `<span class="badge badge-${risk.level}">${risk.level} (${risk.score ?? 0})</span>`;
+    }
+
+    let lastScanResult = null;
+
+    async function runScanText(selectedIndices = null) {
+      const text = document.getElementById("input-text").value;
+      const mode = document.getElementById("mask-mode").value;
+      const status = document.getElementById("text-status");
+      if (!text.trim()) {
+        status.textContent = "Vui lòng nhập văn bản trước khi quét.";
+        return;
+      }
+
+      status.textContent = "Đang quét...";
+      try {
+        const res = await fetch("/scan-text", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, mode, selected_indices: selectedIndices })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        lastScanResult = data;
+
+        document.getElementById("masked-text").value = data.masked_text || "";
+        document.getElementById("mapping-preview").textContent = JSON.stringify(data.mapping || {}, null, 2);
+        renderRiskBadge(document.getElementById("risk-badge"), data.risk);
+
+        const listEl = document.getElementById("text-entities");
+        const entities = data.entities || [];
+        if (entities.length === 0) {
+          listEl.innerHTML = '<div class="empty-state">Không phát hiện dữ liệu nhạy cảm.</div>';
+        } else {
+          listEl.innerHTML = entities.map((e, idx) => {
+            const checked = selectedIndices === null || selectedIndices.includes(idx) ? "checked" : "";
+            return `
+              <div class="entity-item">
+                <label class="entity-left">
+                  <input type="checkbox" class="text-ent-cb" data-idx="${idx}" ${checked} />
+                  <span class="entity-text">${escapeHtml(e.text)}</span>
+                </label>
+                <div class="entity-meta">
+                  <span class="label-tag">${escapeHtml(e.label)}</span>
+                  <span class="label-tag">${escapeHtml(e.source || "regex")}</span>
+                </div>
+              </div>`;
+          }).join("");
+        }
+        status.textContent = `Hoàn tất: phát hiện ${entities.length} thực thể.`;
+      } catch (err) {
+        status.textContent = "Lỗi khi gọi API: " + err.message;
+      }
+    }
+
+    document.getElementById("btn-scan-text").addEventListener("click", () => runScanText(null));
+    document.getElementById("btn-remask-selected").addEventListener("click", () => {
+      const indices = Array.from(document.querySelectorAll(".text-ent-cb:checked")).map(cb => Number(cb.dataset.idx));
+      runScanText(indices);
+    });
+
+    document.getElementById("btn-copy-masked").addEventListener("click", () => {
+      const val = document.getElementById("masked-text").value;
+      if (val) navigator.clipboard.writeText(val);
+    });
+
+    document.getElementById("btn-send-unmask").addEventListener("click", () => {
+      document.getElementById("unmask-input").value = document.getElementById("masked-text").value;
+      document.getElementById("unmask-mapping").value = document.getElementById("mapping-preview").textContent;
+      document.querySelector('[data-tab="tab-unmask"]').click();
+    });
+
+    // Unmask
+    document.getElementById("btn-unmask").addEventListener("click", async () => {
+      const text = document.getElementById("unmask-input").value;
+      let mapping = {};
+      try {
+        mapping = JSON.parse(document.getElementById("unmask-mapping").value || "{}");
+      } catch {
+        alert("Mapping JSON không hợp lệ.");
+        return;
+      }
+      const res = await fetch("/unmask-text", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, mapping })
+      });
+      const data = await res.json();
+      document.getElementById("unmask-output").value = data.restored_text || "";
+    });
+
+    // Scan & Redact File
+    let currentFile = null;
+    document.getElementById("btn-scan-file").addEventListener("click", async () => {
+      const input = document.getElementById("file-input");
+      const status = document.getElementById("file-status");
+      if (!input.files || !input.files[0]) {
+        status.textContent = "Vui lòng chọn một file.";
+        return;
+      }
+      currentFile = input.files[0];
+      const form = new FormData();
+      form.append("file", currentFile);
+
+      status.textContent = "Đang trích xuất và quét tài liệu...";
+      try {
+        const res = await fetch("/scan-file", { method: "POST", body: form });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        document.getElementById("file-extracted").value = data.extracted_text || "";
+        renderRiskBadge(document.getElementById("file-risk-badge"), data.risk);
+
+        const entities = data.entities || [];
+        const listEl = document.getElementById("file-entities");
+        if (entities.length === 0) {
+          listEl.innerHTML = '<div class="empty-state">Không phát hiện dữ liệu nhạy cảm.</div>';
+        } else {
+          listEl.innerHTML = entities.map(e => `
+            <div class="entity-item">
+              <label class="entity-left">
+                <input type="checkbox" class="file-ent-cb" value="${escapeAttr(e.text)}" checked />
+                <span class="entity-text">${escapeHtml(e.text)}</span>
+              </label>
+              <span class="label-tag">${escapeHtml(e.label)}</span>
+            </div>`).join("");
+        }
+        document.getElementById("btn-redact-file").disabled = false;
+        status.textContent = `Đã quét xong: ${entities.length} thực thể.`;
+      } catch (err) {
+        status.textContent = "Lỗi quét file: " + err.message;
+      }
+    });
+
+    document.getElementById("btn-redact-file").addEventListener("click", async () => {
+      if (!currentFile) return;
+      const blocked = Array.from(document.querySelectorAll(".file-ent-cb:checked")).map(cb => cb.value);
+      const form = new FormData();
+      form.append("file", currentFile);
+      form.append("blocked_texts", JSON.stringify(blocked));
+
+      const res = await fetch("/redact-file", { method: "POST", body: form });
+      if (!res.ok) {
+        alert("Lỗi khi che tài liệu.");
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "redacted_" + currentFile.name;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+  </script>
+</body>
+</html>

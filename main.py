@@ -1,5 +1,7 @@
 from datetime import datetime
 import json
+import os
+import urllib.request
 from pathlib import Path
 from fastapi import FastAPI, File, Form, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -64,6 +66,11 @@ app.add_middleware(
 )
 
 
+@app.get("/")
+async def serve_ui():
+    return FileResponse(Path(__file__).resolve().parent / "static" / "index.html")
+
+
 def _load_ai_pipeline():
     """Lazy-load model NER XLM-RoBERTa trong thư mục AI/."""
     global _ai_pipeline
@@ -91,12 +98,65 @@ def _load_ai_pipeline():
 
 
 _ai_pipeline = None
+DEFAULT_AI_AGENT_URL = "https://corporations-frog-tracker-grove.trycloudflare.com/predict"
+
+
+def _predict_remote_ai_entities(text: str, min_score: float = 0.5) -> list[dict] | None:
+    """Gọi AI Agent từ xa (qua Cloudflare Tunnel) để nhận diện thực thể nhạy cảm."""
+    agent_url = os.getenv("AI_AGENT_URL", DEFAULT_AI_AGENT_URL).strip()
+    if not agent_url:
+        return None
+
+    payload = json.dumps({"text": text}).encode("utf-8")
+    req = urllib.request.Request(
+        agent_url,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        print(f"[AI Agent] Không thể gọi {agent_url}, fallback về local/Regex: {exc}")
+        return None
+
+    raw_entities = data.get("entities", data) if isinstance(data, dict) else data
+    if not isinstance(raw_entities, list):
+        return None
+
+    entities: list[dict] = []
+    for item in raw_entities:
+        if not isinstance(item, dict):
+            continue
+        score = float(item.get("score", 1.0))
+        if score < min_score:
+            continue
+        ent_text = (item.get("text") or item.get("word") or "").strip()
+        label = item.get("label") or item.get("entity_group") or ""
+        if not ent_text or not label:
+            continue
+        entities.append(
+            {
+                "text": ent_text,
+                "label": label,
+                "start": item.get("start"),
+                "end": item.get("end"),
+                "score": round(score, 4),
+                "source": "ai",
+            }
+        )
+    return entities
 
 
 def predict_ai_entities(text: str, min_score: float = 0.5) -> list[dict] | None:
-    """Chạy model AI NER trên văn bản (có chia đoạn để không bị cắt 512 token)."""
+    """Chạy model AI NER trên văn bản (ưu tiên AI Agent từ xa, fallback về local AI/)."""
     if not text or not text.strip():
         return []
+
+    remote_entities = _predict_remote_ai_entities(text, min_score=min_score)
+    if remote_entities is not None:
+        return remote_entities
 
     try:
         nlp = _load_ai_pipeline()
